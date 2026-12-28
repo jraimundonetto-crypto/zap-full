@@ -134,6 +134,17 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 #novaObjForm{padding:12px 14px}
 #novaObjForm textarea{min-height:150px}
 
+/* Projetos: cada funil separado, cor própria */
+#projeto{max-width:400px;margin:0 auto;padding:8vh 22px 40px;text-align:center;animation:surge .35s ease both}
+#projeto .logo{width:72px;height:72px;margin:0 auto 14px}
+#projeto .logo svg{border-radius:28%}
+#projeto h1{font-size:21px;letter-spacing:3px}
+.proj.neolpro{background:linear-gradient(135deg,#8a2447,#5c1530 60%,#3d0e22)}
+.proj.lojas{background:linear-gradient(135deg,#2563eb,#1e3a8a 65%,#172554)}
+.proj.show{background:linear-gradient(135deg,#b45309,#92400e 60%,#451a03)}
+.proj.palestras{background:linear-gradient(135deg,#0f766e,#115e59 60%,#042f2e)}
+.proj svg{stroke:#fff;fill:none}
+.vazio{color:#9fb3a4;text-align:center;padding:26px 16px;line-height:1.55;font-size:14.5px}
 </style></head><body>
 <section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP FULL</h1>
@@ -156,6 +167,12 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 
 <section id="inicio" class="oculto">
  <div class="logo" id="logoInicio"></div><h1>ZAP FULL</h1>
+ <p class="sub">Qual projeto você quer trabalhar agora?</p>
+ <div class="areas" id="listaProjetos"></div>
+</section>
+<section id="projeto" class="oculto">
+ <button class="voltarTopo" onclick="mostrarInicio()">← Projetos</button>
+ <div class="logo" id="logoProjeto" style="margin-top:18px"></div><h1 id="nomeProjeto">Projeto</h1>
  <p class="sub">Onde você quer trabalhar agora?</p>
  <div class="areas">
   <button class="area wa" id="abrirWhats"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28"/></svg><span><b>WhatsApp</b><small id="resumoWhats">Funil de vendas</small></span></button>
@@ -164,7 +181,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
  </div>
 </section>
 <div id="app" class="oculto">
-<header><button class="voltarTopo" onclick="mostrarInicio()">← Início</button><div class="logo" id="logoTopo"></div><h1>WhatsApp</h1></header>
+<header><button class="voltarTopo" onclick="mostrarProjeto()">← Projeto</button><div class="logo" id="logoTopo"></div><h1>WhatsApp</h1></header>
 <p class="sub" id="resumo"></p>
 <main>
  <section id="aba-contatos"><input class="busca" id="busca" placeholder="Buscar pelo nome"><div id="lista"></div></section>
@@ -188,7 +205,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 </div>
 
 <div id="instagram" class="oculto">
-<header><button class="voltarTopo" onclick="mostrarInicio()">← Início</button><h1>Instagram</h1></header>
+<header><button class="voltarTopo" onclick="mostrarProjeto()">← Projeto</button><h1>Instagram</h1></header>
 <p class="sub" id="resumoIg"></p>
 <main>
  <section id="ig-aba-profissionais">
@@ -221,7 +238,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 </nav>
 </div>
 <div id="objecoes" class="oculto">
-<header><button class="voltarTopo" onclick="mostrarInicio()">← Início</button><h1>Quebra de objeções</h1></header>
+<header><button class="voltarTopo" onclick="mostrarProjeto()">← Projeto</button><h1>Quebra de objeções</h1></header>
 <p class="sub" id="resumoObj"></p>
 <main>
  <input class="busca" id="buscaObj" placeholder="Buscar objeção">
@@ -237,7 +254,7 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 <script src="config.js"></script>
 <script>
 const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="38%" r="85%"><stop offset="0%" stop-color="#191a20"/><stop offset="58%" stop-color="#0c0d10"/><stop offset="100%" stop-color="#060607"/></radialGradient><linearGradient id="raio" gradientUnits="userSpaceOnUse" x1="300" y1="72" x2="215" y2="440"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#ffffff"/><stop offset="55%" stop-color="#25d366"/><stop offset="80%" stop-color="#e1306c"/><stop offset="100%" stop-color="#f77737"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><polygon points="315,72 165,300 245,300 205,440 365,205 278,205" fill="url(#raio)"/></svg>';
-logoLogin.innerHTML=LOGO;logoTopo.innerHTML=LOGO;logoInicio.innerHTML=LOGO;
+logoLogin.innerHTML=LOGO;logoTopo.innerHTML=LOGO;logoInicio.innerHTML=LOGO;logoProjeto.innerHTML=LOGO;
 const GRUPO='https://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2';
 const PADRAO={mensagens:[
 {titulo:"Mensagem 1 — Convite grupo Mentoria",texto:"Oi, {nome}! Tudo bem? 👋\n\nAqui é *José Raimundo Netto*, criador do *Neol Pro*.\n\nCriei um grupo fechado para profissionais da beleza, o *Neol Pro Mentoria* 💅\n\nLá eu compartilho conteúdo para você ter *controle de verdade* da sua agenda e do seu negócio, sem perder cliente enquanto atende.\n\nÉ só clicar no link abaixo e entrar no grupo:\nhttps://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2"},
@@ -256,7 +273,28 @@ const PADRAO={mensagens:[
 {titulo:"Mensagem 14 — Pergunta de persuasão",texto:"{nome}, posso te fazer uma pergunta sincera? 💬\n\nHoje, no seu atendimento, o que mais te atrapalha: *cliente chamando enquanto você atende outra*, *agenda de papel* ou *não saber quanto faturou no mês*?\n\nMe responde aqui, quero entender sua realidade."}],
 contatos:[]};
 const clonar=o=>window.structuredClone?structuredClone(o):JSON.parse(JSON.stringify(o));
-let estado=clonar(PADRAO);
+const PROJETOS=[
+ {id:'neolpro',nome:'Neol Pro',desc:'Funil das profissionais da beleza'},
+ {id:'lojas',nome:'Lojas de Roupa',desc:'Parcerias com lojas de roupa'},
+ {id:'show',nome:'Show Gospel',desc:'Convites para cantar em igrejas'},
+ {id:'palestras',nome:'Palestras',desc:'Palestras motivacionais'}];
+function projetoVazio(){return {mensagens:[],contatos:[],mensagensIg:[],instagram:[],objecoes:[],propostaIg:{}}}
+let projetoAtual='neolpro';
+let raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};
+let estado=raiz.projetos.neolpro;
+// Migra o formato antigo (tudo solto) para dentro do Neol Pro, sem apagar nada.
+// Formato novo ja tem .projetos; cada projeto guarda contatos/mensagens/objeções proprios.
+function adotarRaiz(d){
+ if(!d||typeof d!=='object'||Array.isArray(d))return false;
+ if(d.projetos&&typeof d.projetos==='object'&&!Array.isArray(d.projetos))raiz=d;
+ else raiz={versaoProjetos:1,projetos:{neolpro:d}};
+ if(!raiz.projetos||typeof raiz.projetos!=='object')raiz.projetos={};
+ for(const pr of PROJETOS)if(!raiz.projetos[pr.id]||typeof raiz.projetos[pr.id]!=='object'||Array.isArray(raiz.projetos[pr.id]))raiz.projetos[pr.id]=pr.id==='neolpro'?clonar(PADRAO):projetoVazio();
+ if(!PROJETOS.some(pr=>pr.id===projetoAtual))projetoAtual='neolpro';
+ estado=raiz.projetos[projetoAtual];
+ return true;
+}
+function zerarEstado(){projetoAtual='neolpro';raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};estado=raiz.projetos.neolpro}
 // Confidencial: limpa sessões/dados de versões antigas e exige senha a cada abertura.
 try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}
 let pin='',confirmando='',abaAtual='contatos',migracoesFeitas=false;
@@ -282,9 +320,9 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 let salvarTimer;function salvar(){clearTimeout(salvarTimer);salvarTimer=setTimeout(()=>{sincronizar()},700)}
 async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
 let token='';
-let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:estado})}catch(e){console.warn('sync',e)}}
-function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj()}catch(e){console.warn('tela',e)}}
-async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(d&&typeof d==='object'&&!Array.isArray(d)){estado=d;migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
+let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
+function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj()}catch(e){console.warn('tela',e)}}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
 function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
 const teclado=document.getElementById('teclado');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
@@ -328,7 +366,7 @@ async function confirmarPinInterno(){
 }
 async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');inicio.classList.remove('oculto')}}
 mostrarEscolha();
-function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;estado=clonar(PADRAO);migracoesFeitas=false;try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
+function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('#app nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 function moverParaFimDaFila(lista,i){const item=lista.splice(i,1)[0];if(item)lista.push(item);return item}
 // Fila por etapa: quem ainda não recebeu a mensagem 1 fica no topo; quem já recebeu
@@ -434,9 +472,11 @@ function normalizarEstado(){
  estado.objecoes=estado.objecoes.filter(o=>o&&typeof o==='object').map(o=>({objecao:txt(o.objecao),resposta:txt(o.resposta)})).filter(o=>o.objecao||o.resposta);
  if(!estado.propostaIg||typeof estado.propostaIg!=='object'||Array.isArray(estado.propostaIg))estado.propostaIg={};
  for(const k in estado.propostaIg){const v=estado.propostaIg[k];if(!v||typeof v!=='object'){delete estado.propostaIg[k];continue}v.etapa=txt(v.etapa);v.data=txt(v.data);v.situacao=txt(v.situacao);v.proximo=txt(v.proximo)}
+ if(raiz&&raiz.projetos)raiz.projetos[projetoAtual]=estado;
  return estado;
 }
 function garantirWhatsApp(){
+ if(projetoAtual!=='neolpro'){normalizarEstado();return false}
  normalizarEstado();
  if(!Array.isArray(estado.contatos))estado.contatos=[];estado.contatos=estado.contatos.filter(c=>c&&typeof c==='object');
  if(estado.versaoWhats===2&&estado.mensagens.length)return false;
@@ -447,6 +487,7 @@ function garantirWhatsApp(){
  return true;
 }
 function garantirObjecoes(){
+ if(projetoAtual!=='neolpro'){normalizarEstado();return false}
  normalizarEstado();
  if(!Array.isArray(estado.objecoes)){estado.objecoes=clonar(PADRAO_OBJ);estado.versaoObj=2;return true}
  if(estado.versaoObj===2&&estado.objecoes.length)return false;
@@ -457,6 +498,7 @@ function garantirObjecoes(){
  return true;
 }
 function garantirInstagram(){
+ if(projetoAtual!=='neolpro'){normalizarEstado();return false}
  normalizarEstado();
  if(!Array.isArray(estado.instagram))estado.instagram=[];estado.instagram=estado.instagram.filter(p=>p&&typeof p==='object');for(const p of estado.instagram)if(typeof p.handle!=='string')p.handle=String(p.handle||'');
  let mudouMsg=false;
@@ -482,18 +524,40 @@ function garantirInstagram(){
 }
 function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.pendenteSeguir='';let filtroIg='todos';let abaIgAtual='profissionais';
+function contagemProjeto(id){
+ const e=(raiz&&raiz.projetos&&raiz.projetos[id])||{};
+ const wa=Array.isArray(e.contatos)?e.contatos.length:0;
+ const ig=Array.isArray(e.instagram)?e.instagram.length:0;
+ if(!wa&&!ig)return 'Começar do zero · prospecção nova';
+ return wa+' no WhatsApp · '+ig+' no Instagram';
+}
 function mostrarInicio(){
  if(!migracoesFeitas){try{garantirWhatsApp()}catch(e){console.warn(e)}try{garantirInstagram()}catch(e){console.warn(e)}try{garantirObjecoes()}catch(e){console.warn(e)}migracoesFeitas=true}normalizarEstado();
- login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.remove('oculto');
+ login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');projeto.classList.add('oculto');inicio.classList.remove('oculto');
+ listaProjetos.innerHTML=PROJETOS.map(pr=>'<button class="area proj '+pr.id+'" onclick="abrirProjeto(\''+pr.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M15 3v5h5"/></svg><span><b>'+esc(pr.nome)+'</b><small>'+esc(pr.desc)+' · '+contagemProjeto(pr.id)+'</small></span></button>').join('');
+ window.scrollTo(0,0);
+}
+window.abrirProjeto=id=>{
+ if(!PROJETOS.some(pr=>pr.id===id))return;
+ if(raiz&&raiz.projetos)raiz.projetos[projetoAtual]=estado;
+ projetoAtual=id;estado=raiz.projetos[id];normalizarEstado();
+ busca.value='';buscaIg.value='';buscaObj.value='';filtroIg='todos';limiteWhats=40;limiteIg=40;limiteObj=12;objAberta=null;window.pendenteSeguir='';
+ mostrarProjeto();
+};
+function mostrarProjeto(){
+ normalizarEstado();
+ const pr=PROJETOS.find(x=>x.id===projetoAtual)||PROJETOS[0];
+ nomeProjeto.textContent=pr.nome.toUpperCase();
+ login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.remove('oculto');
  const seg=estado.instagram.filter(p=>p.seguiu).length;
  resumoWhats.textContent=estado.contatos.length+' contatos no funil';
- resumoInsta.textContent=estado.instagram.length+' profissionais · '+seg+' já segue';
+ resumoInsta.textContent=estado.instagram.length+(projetoAtual==='neolpro'?' profissionais · ':' contatos · ')+seg+' já segue';
  resumoObjecoes.textContent=estado.objecoes.length+' respostas prontas para copiar';
  window.scrollTo(0,0);
 }
-abrirWhats.onclick=()=>{inicio.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');app.classList.remove('oculto');render();window.scrollTo(0,0)};
-abrirInsta.onclick=()=>{inicio.classList.add('oculto');app.classList.add('oculto');objecoes.classList.add('oculto');instagram.classList.remove('oculto');renderIg();window.scrollTo(0,0)};
-abrirObjecoes.onclick=()=>{inicio.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.remove('oculto');renderObj();window.scrollTo(0,0)};
+abrirWhats.onclick=()=>{projeto.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');app.classList.remove('oculto');render();window.scrollTo(0,0)};
+abrirInsta.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');objecoes.classList.add('oculto');instagram.classList.remove('oculto');renderIg();window.scrollTo(0,0)};
+abrirObjecoes.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.remove('oculto');renderObj();window.scrollTo(0,0)};
 let limiteObj=12,objAberta=null,buscaObjTimer;buscaObj.oninput=()=>{clearTimeout(buscaObjTimer);buscaObjTimer=setTimeout(()=>{limiteObj=12;objAberta=null;renderObj()},160)};window.maisObj=()=>{limiteObj+=18;renderObj()};window.alternarObj=i=>{objAberta=objAberta===i?null:i;renderObj()};
 function renderObj(){
  if(!migracoesFeitas){try{garantirObjecoes()}catch(e){console.warn(e)}}normalizarEstado();
@@ -614,6 +678,6 @@ window.addEventListener('focus',()=>{
  if(p&&!p.seguiu){p.seguiu=true;salvar();if(!instagram.classList.contains('oculto'))renderIg()}
 });
 
-window.addEventListener('pageshow',e=>{if(e.persisted){token='';puxado=false;estado=clonar(PADRAO);migracoesFeitas=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}});
+window.addEventListener('pageshow',e=>{if(e.persisted){token='';puxado=false;zerarEstado();migracoesFeitas=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 </script></body></html>
