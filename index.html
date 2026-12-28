@@ -4,43 +4,46 @@ header{padding:18px 16px 8px;display:flex;align-items:center;gap:10px}.logo{widt
 h1{font-size:22px;letter-spacing:2px;margin:0}.sub{color:#9fb3a4;font-size:13px;margin:2px 16px 10px}
 main{padding:0 14px 96px;max-width:560px;margin:auto}
 .busca{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #263129;background:#141a16;color:#fff;font-size:15px;margin:6px 0 12px}
-.card{background:#141a16;border:1px solid #223028;border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.card{background:linear-gradient(160deg,#161e18,#111713);border:1px solid #223028;border-radius:16px;padding:12px 14px;margin:0 0 10px;animation:surge .28s ease both}@keyframes surge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .linha{display:flex;align-items:center;justify-content:space-between;gap:10px}.nome{font-weight:700;font-size:16px;cursor:pointer}
-.enviar{background:#22c55e;color:#04150a;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.enviar{background:linear-gradient(135deg,#4ade80,#22c55e);color:#04150a;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;transition:transform .15s ease,filter .15s ease}.enviar:active{transform:scale(.95);filter:brightness(1.1)}
 .enviar:disabled{background:#2a352d;color:#8fa396}
 .trilha{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .bol{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#232b25;color:#7d8f83;border:2px solid transparent}
 .bol.feita{background:#22c55e;color:#04150a}.bol.proxima{border-color:#22c55e;color:#22c55e;background:#12241a}
 .estado{font-size:12px;color:#9fb3a4;margin-left:4px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#0e130f;border-top:1px solid #223028;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;border:0;color:#9fb3a4;font-size:13px;font-weight:700;padding:10px 4px;border-radius:12px;cursor:pointer}
+nav{gap:4px}nav button{flex:1;background:none;border:0;color:#9fb3a4;font-size:12.5px;font-weight:700;padding:9px 2px;border-radius:14px;cursor:pointer;transition:all .22s ease;display:flex;flex-direction:column;align-items:center;gap:3px}nav button svg{width:21px;height:21px}nav button:active{transform:scale(.96)}nav button.sair{color:#c98a8a}nav button.sair.ativo{background:#2a1717;color:#fca5a5}
 nav button.ativo{background:#17301f;color:#4ade80}
 .msg{background:#141a16;border:1px solid #223028;border-radius:16px;margin:0 0 10px;overflow:hidden}
 .msgtopo{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;font-size:16px;font-weight:800;padding:15px;cursor:pointer;text-align:left}
-.msgcorpo{display:none;padding:0 15px 15px}.msg.aberta .msgcorpo{display:block}
+.msgcorpo{display:none;padding:0 15px 15px}.msg.aberta .msgcorpo{display:block;animation:surge .25s ease both}.msgtopo span:last-child{transition:transform .25s ease}.msg.aberta .msgtopo span:last-child{transform:rotate(180deg)}
 textarea,input[type=text],input[type=tel]{width:100%;background:#0e130f;border:1px solid #263129;color:#fff;border-radius:12px;padding:12px;font-size:15px;margin:0 0 10px}
 textarea{min-height:170px;white-space:pre-wrap}
 .btn{background:#22c55e;color:#04150a;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;width:100%;margin:4px 0}
 .btn.sec{background:#1c2620;color:#d7e5db}.btn.perigo{background:#3a1717;color:#fca5a5}
-#login{max-width:360px;margin:0 auto;padding:9vh 22px 32px;text-align:center}
-#login .logo{width:104px;height:104px;margin:0 auto 16px}
-#login .logo svg{border-radius:26%}
-#login h1{font-size:24px;letter-spacing:3px;margin:0}
-#login .sub{margin:8px 0 0;font-size:14px}
-.escolha{display:grid;gap:10px;max-width:300px;margin:30px auto 0}
-.escolha button{border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:800;letter-spacing:.5px;cursor:pointer}
-.escolha small{display:block;font-size:12px;font-weight:600;letter-spacing:0;margin-top:3px;opacity:.8}
-#btnEntrar{background:#22c55e;color:#04150a}
-#btnCadastrar{background:#161d18;color:#e8f0ea;border:1px solid #2b3a30}
-.voltar{background:none;border:0;color:#9fb3a4;font-size:14px;font-weight:700;padding:10px;cursor:pointer}
-.pin{display:flex;gap:9px;justify-content:center;margin:22px 0 20px}
-.pin i{width:12px;height:12px;border-radius:50%;border:2px solid #35503e}
-.pin i.cheio{background:#22c55e;border-color:#22c55e}
-.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:242px;margin:auto}
-.teclado button{background:#121713;border:1px solid #202a23;color:#f2f5f2;font-size:20px;font-weight:700;border-radius:14px;padding:13px 0;cursor:pointer}
-.teclado button:active{background:#1b2a20}
+body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fixed,#0b0f0c}
+#login{max-width:380px;margin:0 auto;padding:7vh 22px 36px;text-align:center;animation:surge .35s ease both}
+#login .logo{width:128px;height:128px;margin:0 auto 18px;filter:drop-shadow(0 14px 34px rgba(34,197,94,.35))}
+#login .logo svg{border-radius:28%}
+#login h1{font-size:27px;letter-spacing:4px;margin:0}
+#login .sub{margin:9px 0 0;font-size:14px;color:#a9bfae}
+#escolha,#acesso{animation:surge .3s ease both}
+.escolha{display:grid;gap:12px;max-width:308px;margin:34px auto 0}
+.escolha button{border:0;border-radius:17px;padding:16px;font-size:16.5px;font-weight:800;letter-spacing:.6px;cursor:pointer;transition:transform .16s ease,filter .16s ease}
+.escolha button:active{transform:scale(.97);filter:brightness(1.08)}
+.escolha small{display:block;font-size:12.5px;font-weight:600;letter-spacing:0;margin-top:4px;opacity:.82}
+#btnEntrar{background:linear-gradient(135deg,#4ade80,#22c55e 60%,#16a34a);color:#04150a;box-shadow:0 10px 26px rgba(34,197,94,.28)}
+#btnCadastrar{background:rgba(22,29,24,.85);color:#e8f0ea;border:1px solid #2f4234}
+.voltar{background:none;border:0;color:#9fb3a4;font-size:14px;font-weight:700;padding:12px;cursor:pointer}
+.pin{display:flex;gap:10px;justify-content:center;margin:24px 0 22px}
+.pin i{width:13px;height:13px;border-radius:50%;border:2px solid #35503e;transition:all .16s ease}
+.pin i.cheio{background:#22c55e;border-color:#22c55e;transform:scale(1.18);box-shadow:0 0 12px rgba(34,197,94,.55)}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:252px;margin:auto}
+.teclado button{background:rgba(20,27,22,.9);border:1px solid #243228;color:#f2f5f2;font-size:21px;font-weight:700;border-radius:16px;padding:14px 0;cursor:pointer;transition:all .14s ease}
+.teclado button:active{background:#1e3324;border-color:#22c55e;transform:scale(.95)}
 #loginErro{color:#c9d6cc;min-height:20px;margin:16px auto 2px;max-width:300px;line-height:1.45}
-#criarNova{max-width:242px;padding:11px 16px;font-size:14px}
+#criarNova{max-width:252px;padding:11px 16px;font-size:14px;border-radius:14px}
 .oculto{display:none!important}.mini{font-size:12px;color:#9fb3a4}
 .acoes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acoes button{background:#1c2620;color:#d7e5db;border:0;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
 </style></head><body>
@@ -74,11 +77,16 @@ textarea{min-height:170px;white-space:pre-wrap}
   <button class="btn" id="addContato">Adicionar</button></div>
   <div class="card"><b>Conta</b><p class="mini" id="syncInfo"></p>
   <button class="btn sec" id="trocarSenha">Trocar senha</button>
-  <button class="btn sec" id="sair">Sair</button></div>
+</div>
   <div id="gerenciarLista"></div>
  </section>
 </main>
-<nav><button data-aba="contatos" class="ativo">Contatos</button><button data-aba="mensagens">Mensagens</button><button data-aba="gerenciar">Gerenciar</button></nav>
+<nav>
+<button data-aba="contatos" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.7M17.8 14.8c1.5.7 2.4 2.1 2.7 4.2"/></svg>Contatos</button>
+<button data-aba="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Mensagens</button>
+<button data-aba="gerenciar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Gerenciar</button>
+<button data-aba="sair" class="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sair</button>
+</nav>
 </div>
 <script src="config.js"></script>
 <script>
@@ -159,7 +167,8 @@ async function confirmarPin(){
 }
 async function entrar(){login.classList.add('oculto');app.classList.remove('oculto');sessionStorage.setItem('zapfull-dentro','1');render()}
 mostrarEscolha();
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{abaAtual=b.dataset.aba;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
+function sairApp(){if(!confirm('Sair do Zap Full?'))return;sessionStorage.removeItem('zapfull-dentro');token='';localStorage.removeItem('zapfull-token');app.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 busca.oninput=render;
 function proxima(c){return c.etapa<estado.mensagens.length?c.etapa:-1}
 function render(){
@@ -187,6 +196,5 @@ novaMsg.onclick=()=>{estado.mensagens.push({titulo:'Mensagem '+(estado.mensagens
 addContato.onclick=()=>{const nome=novoNome.value.trim();let tel=novoTel.value.replace(/\D/g,'');if(!nome||!tel)return alert('Preencha nome e WhatsApp');if(tel.length<=11)tel='55'+tel;estado.contatos.push({nome,telefone:tel,etapa:0,situacao:''});novoNome.value=novoTel.value='';salvar();render()};
 window.excluirContato=i=>{if(confirm('Excluir '+estado.contatos[i].nome+'?')){estado.contatos.splice(i,1);salvar();render()}};
 trocarSenha.onclick=async()=>{const atual=prompt('Digite sua senha atual de 6 números');if(!atual)return;const nova=prompt('Digite a nova senha de 6 números');if(!nova||nova.length!==6||!/^\d{6}$/.test(nova))return alert('A nova senha precisa ter 6 números.');const conf=prompt('Confirme a nova senha');if(conf!==nova)return alert('As senhas não bateram.');try{const t=await rpc('zap_trocar_senha',{p_atual:await sha(atual),p_novo:await sha(nova)});if(t){token=t;localStorage.setItem('zapfull-token',t)}senhaHash=await sha(nova);localStorage.setItem('zapfull-hash',senhaHash);alert('Senha trocada.')}catch(e){alert('Não deu para trocar. Confira a senha atual. Se continuar, peça para o Muse conferir o banco.')}};
-sair.onclick=()=>{sessionStorage.removeItem('zapfull-dentro');location.reload()};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 </script></body></html>
