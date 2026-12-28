@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Zap Full</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f0c"><link rel="icon" href="icon.svg"><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Zap Full</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070907"><link rel="icon" href="icon.svg"><style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f0c;color:#f2f5f2}
 header{padding:18px 16px 8px;display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;flex:none}.logo svg{width:100%;height:100%;display:block;border-radius:22%}
 h1{font-size:22px;letter-spacing:2px;margin:0}.sub{color:#9fb3a4;font-size:13px;margin:2px 16px 10px}
@@ -320,6 +320,44 @@ main{padding-bottom:118px}
  #inicio .areas{margin-top:12px;gap:12px}
  #login{padding:18px 20px}
 }
+
+/* v32: correcao dos prints de 28/12 20:56. Causas da v31:
+   1) body flex + overflow-x:hidden em html/body + alturas travadas em 100dvh
+      prendiam a rolagem (mensagens nao desciam) e esticavam o botao Projetos
+      (flex stretch = pilula grandona de ponta a ponta, empurrando o conteudo).
+   2) background-attachment:fixed + blur pesado + content-visibility faziam
+      travar no aparelho; fundo terminava antes do rodape = risca com faixa preta.
+   Regra agora: SO o login e fixo/centralizado; todo o resto rola normal,
+   sem barra lateral visivel. */
+html{background:#070907;overflow-x:clip}
+body{display:block;overflow-x:clip;overscroll-behavior:auto;background-color:#070907;background-attachment:scroll;-webkit-tap-highlight-color:transparent}
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+button{touch-action:manipulation}
+.card{content-visibility:visible}
+/* Login: fixo, centralizado, sem rolar, sem risca; pagina atras parada so aqui */
+body:has(#login:not(.oculto)){overflow:hidden}
+#login{position:fixed;inset:0;z-index:60;height:fit-content;max-height:calc(100dvh - 24px);margin:auto;overflow:hidden;backdrop-filter:none;background:rgba(18,24,20,.92)}
+/* Projetos e tipos: altura natural, rola se precisar, nada travado */
+#inicio{height:auto;min-height:100dvh;padding:calc(18px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom))}
+#inicio .areas{flex:none;grid-auto-rows:auto}
+#inicio .area{height:112px;min-height:112px}
+#clientes:has(#cli-tipos:not(.oculto)){height:auto;min-height:100dvh;display:block}
+#clientes:has(#cli-tipos:not(.oculto))>main{flex:none;min-height:0}
+#cli-tipos{height:auto}
+#clientes:has(#cli-tipos:not(.oculto)) #listaTiposCliente{height:auto;grid-auto-rows:auto}
+#clientes:has(#cli-tipos:not(.oculto)) #listaTiposCliente .area{height:96px;min-height:96px}
+/* Dentro do projeto: botao Projetos pequeno no topo, grupo harmonico no meio */
+#projeto{height:auto;min-height:100dvh;justify-content:flex-start;padding:calc(14px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom))}
+#projeto .voltarTopo{align-self:flex-start;width:auto;padding:8px 14px;font-size:13.5px;line-height:1.2;background:rgba(28,38,32,.9);border:1px solid rgba(255,255,255,.08)}
+#projeto .logo{margin-top:auto}
+#projeto .areas{margin-bottom:auto}
+.voltarTopo{width:auto}
+/* Barra inferior flutuante mantida, sem blur pesado (travava) */
+nav{backdrop-filter:none;background:rgba(13,18,15,.97)}
+#app>header,#instagram>header,#objecoes>header,#clientes>header{backdrop-filter:none;background:rgba(7,9,7,.97)}
+main{padding-bottom:118px}
+@media (max-height:720px){#inicio .area{height:100px;min-height:100px}}
 </style></head><body>
 <section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP <span>FULL</span></h1><span class="central">Central de funis</span>
