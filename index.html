@@ -148,6 +148,43 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 .proj.palestras{background:linear-gradient(135deg,#0f766e,#115e59 60%,#042f2e)}
 .proj svg{stroke:#fff;fill:none}
 .vazio{color:#9fb3a4;text-align:center;padding:26px 16px;line-height:1.55;font-size:14.5px}
+
+/* v29: refinamento neon profissional + Meus Clientes */
+body{background:radial-gradient(130% 65% at 50% -12%,#1d3a28 0%,#0b0f0c 58%) fixed,#0b0f0c}
+#login{background:rgba(16,22,18,.55);border:1px solid rgba(255,255,255,.08);border-radius:28px;margin-top:4vh;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+nav{background:rgba(13,18,15,.82);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.09)}
+.card{box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.area{box-shadow:0 14px 34px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.22);min-height:86px}
+.area b{font-size:18px}
+.proj.neolpro{background:linear-gradient(135deg,#c2184f,#7a1030 58%,#3d0e22)}
+.proj.lojas{background:linear-gradient(135deg,#2f7bff,#1d4ed8 58%,#172554)}
+.proj.show{background:linear-gradient(135deg,#f59e0b,#b45309 58%,#451a03)}
+.proj.palestras{background:linear-gradient(135deg,#14b8a6,#0f766e 58%,#042f2e)}
+.proj.clientes{background:linear-gradient(135deg,#f6c453,#b8860b 58%,#4a3200);color:#fff}
+#clientes header h1{color:#f6d47c}
+#clientes .card{border-color:#4a3a14;background:linear-gradient(160deg,#211a0d,#14110a)}
+#clientes .btn{background:linear-gradient(135deg,#f6c453,#d99a16);color:#241a00}
+#clientes .btn.sec{background:#2a2110;color:#f3e2b3}
+#clientes .busca:focus{border-color:#d99a16;outline:none}
+.tipoCliente.neolpro{background:linear-gradient(135deg,#c2184f,#7a1030 58%,#3d0e22)}
+.tipoCliente.pagode{background:linear-gradient(135deg,#f59e0b,#b45309 58%,#451a03)}
+.tipoCliente.parcerias{background:linear-gradient(135deg,#2f7bff,#1d4ed8 58%,#172554)}
+.tipoCliente.palestras{background:linear-gradient(135deg,#14b8a6,#0f766e 58%,#042f2e)}
+.tipoCliente.outro{background:linear-gradient(135deg,#f6c453,#b8860b 58%,#4a3200)}
+.cliAcoes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.cliAcoes button,.cliAcoes a{height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;padding:0 8px}
+.btnCliWhats{background:linear-gradient(135deg,#25d366,#128c4b);color:#fff}
+.btnCliDirect{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff}
+.cliSec{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.cliSec button{flex:1;background:transparent;color:#d8c690;border:1px solid #4a3a14;border-radius:999px;padding:8px 10px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cliSec button.excluirCli{color:#f0a8b8;border-color:#4a1f28}
+.bol.cli{cursor:pointer;padding:0;font-family:inherit}
+.bol.cli.enviada{background:linear-gradient(135deg,#f6c453,#d99a16);color:#241a00}
+.bol.cli.selecionada{border-color:#f6c453;color:#f6d47c;background:#2a2110;box-shadow:0 0 0 2px rgba(246,196,83,.35)}
+.bol.cli.enviada.selecionada{color:#241a00}
+.rotulo{display:block;font-size:12.5px;font-weight:800;color:#d8c690;margin:2px 2px 5px}
+#navClientes button.ativo{background:rgba(246,196,83,.18);color:#f6d47c}
+.aviso{background:#241a20;border:1px solid #3d2230;border-radius:12px;padding:9px 11px;margin-top:10px;font-size:12.5px;color:#e6dde1;line-height:1.45}
 </style></head><body>
 <section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP FULL</h1>
@@ -254,6 +291,38 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
  <button class="btn sec" id="cancelarObj">Cancelar</button></div>
 </main>
 </div>
+
+<div id="clientes" class="oculto">
+<header><button class="voltarTopo" id="voltarClientes">← Voltar</button><h1 id="tituloClientes">Meus Clientes</h1></header>
+<p class="sub" id="resumoClientes"></p>
+<main>
+ <section id="cli-tipos"><div class="areas" id="listaTiposCliente" style="margin-top:6px"></div></section>
+ <section id="cli-lista" class="oculto">
+  <button class="btn" id="abrirNovoCliente" style="padding:16px;font-size:16px">+ Adicionar cliente</button>
+  <div class="card oculto" id="formCliente" style="margin-top:12px">
+   <label class="rotulo">Nome</label><input type="text" id="cliNome" placeholder="Nome do cliente">
+   <label class="rotulo">WhatsApp com DDD</label><input type="tel" id="cliTel" placeholder="Ex.: 34 99999-9999">
+   <label class="rotulo">Instagram (opcional)</label><input type="text" id="cliHandle" placeholder="@ do Instagram">
+   <label class="rotulo">Link de agendamento (opcional)</label><input type="text" id="cliLink" placeholder="Link dela no Neol Pro">
+   <label class="rotulo">Observação (opcional)</label><input type="text" id="cliObs" placeholder="Observação">
+   <button class="btn" id="salvarCliente">Salvar cliente</button>
+   <button class="btn sec" id="cancelarCliente">Cancelar</button>
+  </div>
+  <input class="busca" id="buscaCliente" placeholder="Buscar cliente" style="margin-top:12px">
+  <div id="listaClientes"></div>
+ </section>
+ <section id="cli-mensagens" class="oculto">
+  <p class="mini" style="margin:4px 2px 12px">Escreva as mensagens deste tipo. Cada uma vira uma bolinha livre no card do cliente: clicou na bolinha, envia aquela. Use {nome} e {link}.</p>
+  <div id="mensagensCliente"></div>
+  <button class="btn" id="novaMsgCliente">+ Nova mensagem</button>
+ </section>
+</main>
+<nav id="navClientes">
+<button data-cliaba="clientes" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.7M17.8 14.8c1.5.7 2.4 2.1 2.7 4.2"/></svg>Clientes</button>
+<button data-cliaba="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Mensagens</button>
+<button data-cliaba="sair" class="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sair</button>
+</nav>
+</div>
 <script src="config.js"></script>
 <script>
 const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="38%" r="85%"><stop offset="0%" stop-color="#191a20"/><stop offset="58%" stop-color="#0c0d10"/><stop offset="100%" stop-color="#060607"/></radialGradient><linearGradient id="raio" gradientUnits="userSpaceOnUse" x1="300" y1="72" x2="215" y2="440"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#ffffff"/><stop offset="55%" stop-color="#25d366"/><stop offset="80%" stop-color="#e1306c"/><stop offset="100%" stop-color="#f77737"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><polygon points="315,72 165,300 245,300 205,440 365,205 278,205" fill="url(#raio)"/></svg>';
@@ -285,6 +354,35 @@ function projetoVazio(){return {mensagens:[],contatos:[],mensagensIg:[],instagra
 let projetoAtual='neolpro';
 let raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};
 let estado=raiz.projetos.neolpro;
+const TIPOS_CLIENTE=[
+ {id:'neolpro',nome:'Cliente Neol Pro',desc:'Quem já usa o Neol Pro'},
+ {id:'pagode',nome:'Cliente Pagode',desc:'Shows e convites'},
+ {id:'parcerias',nome:'Cliente Parcerias',desc:'Lojas e parceiros'},
+ {id:'palestras',nome:'Cliente Palestras',desc:'Palestras motivacionais'},
+ {id:'outro',nome:'Outro',desc:'Outros clientes'}];
+const MSG_CLIENTE_NEOLPRO=[
+{titulo:'Mensagem padrão do WhatsApp Business',texto:'Oi! Obrigada por chamar 💅\n\nPara agendar seu horário, é só clicar no link abaixo e escolher o melhor dia e horário para você:\n{link}\n\nQualquer dúvida, me chama aqui.'},
+{titulo:'Boas-vindas',texto:'Oi, {nome}! Seja bem-vinda ao Neol Pro 💅\n\nAqui é José Raimundo Netto. Qualquer dúvida no uso, me chama aqui que eu te ajudo.'},
+{titulo:'Como colocar a mensagem padrão',texto:'{nome}, para a mensagem automática com seu link de agendamento sair sozinha:\n\n1. Abra o WhatsApp Business\n2. Toque nos três pontinhos > Ferramentas comerciais\n3. Toque em Mensagem de saudação e ative\n4. Cole a mensagem com o seu link: {link}\n\nPronto: quem chamar recebe o link na hora.'},
+{titulo:'Acompanhamento',texto:'Oi, {nome}! Como está indo com o Neol Pro?\n\nEstá conseguindo usar no dia a dia? Me conta o que está achando.'},
+{titulo:'Renovação',texto:'Oi, {nome}! Seu plano do Neol Pro está perto de vencer.\n\nQuer renovar para continuar com sua agenda organizada? Me chama aqui que eu te passo como fazer.'},
+{titulo:'Agradecimento',texto:'{nome}, obrigado pela confiança no Neol Pro 🙏\n\nÉ uma alegria ter você com a gente.'},
+{titulo:'Pedido de indicação',texto:'Oi, {nome}! Se o Neol Pro está te ajudando, indica para uma colega da área?\n\nEla testa 7 dias grátis, sem cartão:\nhttps://neolpro.netlify.app'}];
+function clientesVazio(){const o={};for(const t of TIPOS_CLIENTE)o[t.id]={clientes:[],mensagens:t.id==='neolpro'?clonar(MSG_CLIENTE_NEOLPRO):[]};return o}
+function garantirClientes(){
+ if(!raiz.clientes||typeof raiz.clientes!=='object'||Array.isArray(raiz.clientes))raiz.clientes=clientesVazio();
+ let mudou=false;
+ for(const t of TIPOS_CLIENTE){
+  const g=raiz.clientes[t.id];
+  if(!g||typeof g!=='object'||Array.isArray(g)){raiz.clientes[t.id]={clientes:[],mensagens:t.id==='neolpro'?clonar(MSG_CLIENTE_NEOLPRO):[]};mudou=true;continue}
+  if(!Array.isArray(g.clientes)){g.clientes=[];mudou=true}
+  if(!Array.isArray(g.mensagens)){g.mensagens=t.id==='neolpro'?clonar(MSG_CLIENTE_NEOLPRO):[];mudou=true}
+  g.mensagens=g.mensagens.filter(m=>m&&typeof m==='object').map((m,i)=>({titulo:txt(m.titulo)||('Mensagem '+(i+1)),texto:txt(m.texto)}));
+  g.clientes=g.clientes.filter(c=>c&&typeof c==='object').map(c=>({nome:txt(c.nome)||'Sem nome',telefone:txt(c.telefone).replace(/\D/g,''),handle:txt(c.handle).replace(/^@/,'').trim(),link:txt(c.link),obs:txt(c.obs),enviadas:Array.isArray(c.enviadas)?[...new Set(c.enviadas.map(x=>num(x)).filter(x=>x<g.mensagens.length))]:[],sel:Math.min(num(c.sel),Math.max(0,g.mensagens.length-1))}));
+ }
+ if(raiz.versaoClientes!==1){raiz.versaoClientes=1;mudou=true}
+ return mudou;
+}
 // Migra o formato antigo (tudo solto) para dentro do Neol Pro, sem apagar nada.
 // Formato novo ja tem .projetos; cada projeto guarda contatos/mensagens/objeções proprios.
 function adotarRaiz(d){
@@ -293,11 +391,12 @@ function adotarRaiz(d){
  else raiz={versaoProjetos:1,projetos:{neolpro:d}};
  if(!raiz.projetos||typeof raiz.projetos!=='object')raiz.projetos={};
  for(const pr of PROJETOS)if(!raiz.projetos[pr.id]||typeof raiz.projetos[pr.id]!=='object'||Array.isArray(raiz.projetos[pr.id]))raiz.projetos[pr.id]=pr.id==='neolpro'?clonar(PADRAO):projetoVazio();
+ garantirClientes();
  if(!PROJETOS.some(pr=>pr.id===projetoAtual))projetoAtual='neolpro';
  estado=raiz.projetos[projetoAtual];
  return true;
 }
-function zerarEstado(){projetoAtual='neolpro';raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};estado=raiz.projetos.neolpro}
+function zerarEstado(){projetoAtual='neolpro';raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};garantirClientes();estado=raiz.projetos.neolpro;tipoClienteAtual=null;abaClientes='clientes'}
 // Confidencial: limpa sessões/dados de versões antigas e exige senha a cada abertura.
 try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}
 let pin='',confirmando='',abaAtual='contatos',migracoesFeitas=false;
@@ -324,8 +423,8 @@ let salvarTimer;function salvar(){clearTimeout(salvarTimer);salvarTimer=setTimeo
 async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
 let token='';
 let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
-function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj()}catch(e){console.warn('tela',e)}}
-async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
+function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes()}catch(e){console.warn('tela',e)}}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
 function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
 const teclado=document.getElementById('teclado');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
@@ -367,9 +466,9 @@ async function confirmarPinInterno(){
    return;
  }
 }
-async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');inicio.classList.remove('oculto')}}
+async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');inicio.classList.remove('oculto')}}
 mostrarEscolha();
-function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
+function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('#app nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 function moverParaFimDaFila(lista,i){const item=lista.splice(i,1)[0];if(item)lista.push(item);return item}
 // Fila por etapa: quem ainda não recebeu a mensagem 1 fica no topo; quem já recebeu
@@ -536,8 +635,9 @@ function contagemProjeto(id){
 }
 function mostrarInicio(){
  if(!migracoesFeitas){try{garantirWhatsApp()}catch(e){console.warn(e)}try{garantirInstagram()}catch(e){console.warn(e)}try{garantirObjecoes()}catch(e){console.warn(e)}migracoesFeitas=true}normalizarEstado();
- login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');projeto.classList.add('oculto');inicio.classList.remove('oculto');
- listaProjetos.innerHTML=PROJETOS.map(pr=>'<button class="area proj '+pr.id+'" onclick="abrirProjeto(\''+pr.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M15 3v5h5"/></svg><span><b>'+esc(pr.nome)+'</b><small>'+esc(pr.desc)+' · '+contagemProjeto(pr.id)+'</small></span></button>').join('');
+ garantirClientes();login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');projeto.classList.add('oculto');inicio.classList.remove('oculto');
+ const totalClientes=TIPOS_CLIENTE.reduce((a,t)=>a+raiz.clientes[t.id].clientes.length,0);
+ listaProjetos.innerHTML=PROJETOS.map(pr=>'<button class="area proj '+pr.id+'" onclick="abrirProjeto(\''+pr.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M15 3v5h5"/></svg><span><b>'+esc(pr.nome)+'</b><small>'+esc(pr.desc)+' · '+contagemProjeto(pr.id)+'</span></button>').join('')+'<button class="area proj clientes" onclick="abrirClientes()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.7M17.8 14.8c1.5.7 2.4 2.1 2.7 4.2"/></svg><span><b>Meus Clientes</b><small>'+totalClientes+' cliente'+(totalClientes===1?'':'s')+' · mensagens prontas</small></span></button>';
  window.scrollTo(0,0);
 }
 window.abrirProjeto=id=>{
@@ -551,16 +651,16 @@ function mostrarProjeto(){
  normalizarEstado();
  const pr=PROJETOS.find(x=>x.id===projetoAtual)||PROJETOS[0];
  nomeProjeto.textContent=pr.nome.toUpperCase();
- login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.remove('oculto');
+ login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.remove('oculto');
  const seg=estado.instagram.filter(p=>p.seguiu).length;
  resumoWhats.textContent=estado.contatos.length+' contatos no funil';
  resumoInsta.textContent=estado.instagram.length+(projetoAtual==='neolpro'?' profissionais · ':' contatos · ')+seg+' já segue';
  resumoObjecoes.textContent=estado.objecoes.length+' respostas prontas para copiar';
  window.scrollTo(0,0);
 }
-abrirWhats.onclick=()=>{projeto.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');app.classList.remove('oculto');render();window.scrollTo(0,0)};
-abrirInsta.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');objecoes.classList.add('oculto');instagram.classList.remove('oculto');renderIg();window.scrollTo(0,0)};
-abrirObjecoes.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.remove('oculto');renderObj();window.scrollTo(0,0)};
+abrirWhats.onclick=()=>{projeto.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');app.classList.remove('oculto');render();window.scrollTo(0,0)};
+abrirInsta.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');instagram.classList.remove('oculto');renderIg();window.scrollTo(0,0)};
+abrirObjecoes.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');clientes.classList.add('oculto');objecoes.classList.remove('oculto');renderObj();window.scrollTo(0,0)};
 let limiteObj=12,objAberta=null,buscaObjTimer;buscaObj.oninput=()=>{clearTimeout(buscaObjTimer);buscaObjTimer=setTimeout(()=>{limiteObj=12;objAberta=null;renderObj()},160)};window.maisObj=()=>{limiteObj+=18;renderObj()};window.alternarObj=i=>{objAberta=objAberta===i?null:i;renderObj()};
 function renderObj(){
  if(!migracoesFeitas){try{garantirObjecoes()}catch(e){console.warn(e)}}normalizarEstado();
@@ -571,7 +671,7 @@ function renderObj(){
  listaObj.innerHTML=mostrarObj.map(o=>{
   const i=estado.objecoes.indexOf(o);
   const aberta=objAberta===i;
-  return '<div class="card'+(aberta?' objAberta':'')+'"><button type="button" class="objTopo" aria-expanded="'+aberta+'" onclick="alternarObj('+i+')"><span class="objTitulo">“'+esc(o.objecao)+'”</span><span class="objSeta">⌄</span></button>'+
+  return '<div class="card'+(aberta?' objAberta':'')+'"><button type="button" class="objTopo" aria-expanded="'+aberta+'" onclick="alternarObj('+i+')"><span class="objTitulo">'+(i+1)+'. “'+esc(o.objecao)+'”</span><span class="objSeta">⌄</span></button>'+
   (aberta?'<div class="objCorpo"><div class="objResp">'+esc(o.resposta)+'</div>'+
   '<button class="btnCopiar" id="copiarObj'+i+'" onclick="copiarObj('+i+')">Copiar resposta</button>'+
   '<div class="objAcoes"><button onclick="editarObj('+i+')">Editar</button>'+
@@ -680,6 +780,72 @@ window.addEventListener('focus',()=>{
  if(p&&!p.seguiu){p.seguiu=true;salvar();if(!instagram.classList.contains('oculto'))renderIg()}
 });
 
-window.addEventListener('pageshow',e=>{if(e.persisted){token='';puxado=false;zerarEstado();migracoesFeitas=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}});
+let tipoClienteAtual=null,abaClientes='clientes',editandoCliente=-1,buscaClienteTimer;
+function grupoCliente(){garantirClientes();return tipoClienteAtual?raiz.clientes[tipoClienteAtual]:null}
+window.abrirClientes=()=>{garantirClientes();tipoClienteAtual=null;abaClientes='clientes';login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.remove('oculto');renderClientes();window.scrollTo(0,0)};
+window.abrirTipoCliente=id=>{if(!TIPOS_CLIENTE.some(t=>t.id===id))return;tipoClienteAtual=id;abaClientes='clientes';editandoCliente=-1;formCliente.classList.add('oculto');buscaCliente.value='';renderClientes();window.scrollTo(0,0)};
+voltarClientes.onclick=()=>{if(tipoClienteAtual){tipoClienteAtual=null;abaClientes='clientes';renderClientes();window.scrollTo(0,0)}else mostrarInicio()};
+function trocarAbaClientes(aba){if(!tipoClienteAtual&&aba==='mensagens')return;abaClientes=aba;renderClientes();window.scrollTo(0,0)}
+document.querySelectorAll('#navClientes button').forEach(b=>b.onclick=()=>{if(b.dataset.cliaba==='sair')return sairApp();trocarAbaClientes(b.dataset.cliaba)});
+buscaCliente.oninput=()=>{clearTimeout(buscaClienteTimer);buscaClienteTimer=setTimeout(renderClientes,160)};
+function textoCliente(c,m){return String(m.texto||'').split('{nome}').join(String(c.nome||'').split(' ')[0]).split('{link}').join(c.link||'')}
+function renderClientes(){
+ garantirClientes();
+ document.querySelectorAll('#navClientes button').forEach(x=>x.classList.toggle('ativo',x.dataset.cliaba===abaClientes));
+ if(!tipoClienteAtual){
+  tituloClientes.textContent='Meus Clientes';
+  const total=TIPOS_CLIENTE.reduce((a,t)=>a+raiz.clientes[t.id].clientes.length,0);
+  resumoClientes.textContent=total+' cliente'+(total===1?'':'s')+' · toque num tipo para entrar';
+  document.getElementById('cli-tipos').classList.remove('oculto');
+  document.getElementById('cli-lista').classList.add('oculto');
+  document.getElementById('cli-mensagens').classList.add('oculto');
+  listaTiposCliente.innerHTML=TIPOS_CLIENTE.map(t=>{const g=raiz.clientes[t.id];return '<button class="area tipoCliente '+t.id+'" onclick="abrirTipoCliente(\''+t.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.7M17.8 14.8c1.5.7 2.4 2.1 2.7 4.2"/></svg><span><b>'+esc(t.nome)+'</b><small>'+esc(t.desc)+' · '+g.clientes.length+' cliente'+(g.clientes.length===1?'':'s')+' · '+g.mensagens.length+' mensagens</small></span></button>'}).join('');
+  return;
+ }
+ const t=TIPOS_CLIENTE.find(x=>x.id===tipoClienteAtual),g=grupoCliente();
+ tituloClientes.textContent=t.nome;
+ resumoClientes.textContent=g.clientes.length+' cliente'+(g.clientes.length===1?'':'s')+' · '+g.mensagens.length+' mensagens prontas';
+ document.getElementById('cli-tipos').classList.add('oculto');
+ document.getElementById('cli-lista').classList.toggle('oculto',abaClientes!=='clientes');
+ document.getElementById('cli-mensagens').classList.toggle('oculto',abaClientes!=='mensagens');
+ if(abaClientes==='mensagens'){
+  mensagensCliente.innerHTML=g.mensagens.map((m,i)=>'<div class="msg" id="msgCli'+i+'"><button class="msgtopo" onclick="document.getElementById(\'msgCli'+i+'\').classList.toggle(\'aberta\')"><span>'+(i+1)+'. '+esc(m.titulo)+'</span><span>▾</span></button><div class="msgcorpo"><input type="text" id="titCli'+i+'" value="'+esc(m.titulo)+'"><textarea id="txtCli'+i+'">'+esc(m.texto)+'</textarea><button class="btn" onclick="salvarMsgCliente('+i+')">Salvar</button><button class="btn perigo" onclick="excluirMsgCliente('+i+')">Excluir mensagem</button></div></div>').join('')||'<p class="mini">Nenhuma mensagem ainda. Escreva a primeira abaixo.</p>';
+  return;
+ }
+ const q=buscaCliente.value.toLowerCase().trim();
+ const filtrados=g.clientes.map((c,i)=>[c,i]).filter(([c])=>!q||c.nome.toLowerCase().includes(q)||c.handle.toLowerCase().includes(q));
+ listaClientes.innerHTML=filtrados.map(([c,i])=>{
+  const sel=g.mensagens.length?Math.min(c.sel||0,g.mensagens.length-1):-1;
+  const bol=g.mensagens.map((m,j)=>'<button type="button" class="bol cli'+(c.enviadas.includes(j)?' enviada':'')+(j===sel?' selecionada':'')+'" onclick="selecionarBolinha('+i+','+j+')" aria-label="Mensagem '+(j+1)+'">'+(j+1)+'</button>').join('');
+  return '<div class="card"><div class="nome">'+esc(c.nome)+'</div>'+
+  (c.handle?'<a class="handle" href="https://www.instagram.com/'+esc(c.handle)+'/" target="_blank" rel="noopener">@'+esc(c.handle)+'</a>':'')+
+  (c.obs?'<div class="infoIg">'+esc(c.obs)+'</div>':'')+
+  (g.mensagens.length?'<div class="trilha">'+bol+'<span class="estado">'+esc(g.mensagens[sel].titulo)+'</span></div>'+
+  '<div class="cliAcoes"><button class="btnCliWhats" onclick="enviarClienteWhats('+i+')">Enviar '+(sel+1)+' no WhatsApp</button>'+
+  '<button class="btnCliDirect" onclick="enviarClienteDirect('+i+')">Direct '+(sel+1)+'</button></div>'+
+  '<div class="cliSec"><button onclick="copiarCliente('+i+')">Copiar '+(sel+1)+'</button><button onclick="editarCliente('+i+')">Editar</button><button class="excluirCli" onclick="excluirCliente('+i+')">Excluir</button></div>'
+  :'<p class="mini" style="margin-top:10px">Escreva as mensagens na aba Mensagens para virar bolinha aqui.</p><div class="cliSec"><button onclick="editarCliente('+i+')">Editar</button><button class="excluirCli" onclick="excluirCliente('+i+')">Excluir</button></div>')+
+  '</div>'}).join('')||'<p class="vazio">Nenhum cliente aqui ainda.<br>Toque em Adicionar cliente.</p>';
+}
+window.selecionarBolinha=(i,j)=>{const g=grupoCliente();if(!g||!g.clientes[i]||!g.mensagens[j])return;g.clientes[i].sel=j;salvar();renderClientes()};
+function marcarEnviadaCliente(c,j){if(!c.enviadas.includes(j))c.enviadas.push(j);c.sel=j}
+window.enviarClienteWhats=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=Math.min(c.sel||0,g.mensagens.length-1);const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este cliente está sem número de WhatsApp. Edite e cadastre o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(textoCliente(c,g.mensagens[j])),'_blank');marcarEnviadaCliente(c,j);salvar();renderClientes()};
+window.enviarClienteDirect=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;if(!c.handle)return alert('Este cliente está sem @ do Instagram. Edite e cadastre o @.');const j=Math.min(c.sel||0,g.mensagens.length-1);const texto=textoCliente(c,g.mensagens[j]);const feito=()=>{marcarEnviadaCliente(c,j);salvar();renderClientes();window.open('https://ig.me/m/'+c.handle,'_blank')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});else{copiaReserva(texto);feito()}};
+window.copiarCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=Math.min(c.sel||0,g.mensagens.length-1);const texto=textoCliente(c,g.mensagens[j]);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).catch(()=>copiaReserva(texto));else copiaReserva(texto);alert('Mensagem '+(j+1)+' copiada.')};
+abrirNovoCliente.onclick=()=>{editandoCliente=-1;cliNome.value=cliTel.value=cliHandle.value=cliLink.value=cliObs.value='';formCliente.classList.remove('oculto');cliNome.focus()};
+cancelarCliente.onclick=()=>{editandoCliente=-1;formCliente.classList.add('oculto')};
+window.editarCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c)return;editandoCliente=i;cliNome.value=c.nome;cliTel.value=c.telefone;cliHandle.value=c.handle;cliLink.value=c.link;cliObs.value=c.obs;formCliente.classList.remove('oculto');formCliente.scrollIntoView({behavior:'smooth',block:'start'});cliNome.focus()};
+salvarCliente.onclick=()=>{const g=grupoCliente();if(!g)return;const nome=cliNome.value.trim();let tel=cliTel.value.replace(/\D/g,'');const handle=cliHandle.value.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/$/,'').split(/[/?#]/)[0];if(!nome)return alert('Preencha o nome do cliente.');if(tel&&tel.length<=11)tel='55'+tel;
+ const dup=g.clientes.some((c,i)=>i!==editandoCliente&&((tel&&c.telefone===tel)||(handle&&c.handle.toLowerCase()===handle.toLowerCase())));if(dup)return alert('Esse cliente já está cadastrado neste tipo.');
+ const dados={nome,telefone:tel,handle,link:cliLink.value.trim(),obs:cliObs.value.trim()};
+ if(editandoCliente>=0&&g.clientes[editandoCliente])Object.assign(g.clientes[editandoCliente],dados);else g.clientes.unshift(Object.assign({enviadas:[],sel:0},dados));
+ editandoCliente=-1;formCliente.classList.add('oculto');buscaCliente.value='';salvar();renderClientes()};
+window.excluirCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c)return;if(confirm('Excluir '+c.nome+' de Meus Clientes?')){g.clientes.splice(i,1);salvar();renderClientes()}};
+window.salvarMsgCliente=i=>{const g=grupoCliente();if(!g||!g.mensagens[i])return;g.mensagens[i].titulo=document.getElementById('titCli'+i).value.trim()||('Mensagem '+(i+1));g.mensagens[i].texto=document.getElementById('txtCli'+i).value;salvar();renderClientes()};
+window.excluirMsgCliente=i=>{const g=grupoCliente();if(!g||!g.mensagens[i])return;if(confirm('Excluir esta mensagem?')){g.mensagens.splice(i,1);for(const c of g.clientes){c.enviadas=c.enviadas.filter(x=>x!==i).map(x=>x>i?x-1:x);c.sel=Math.max(0,Math.min(c.sel,g.mensagens.length-1))}salvar();renderClientes()}};
+novaMsgCliente.onclick=()=>{const g=grupoCliente();if(!g)return;g.mensagens.push({titulo:'Mensagem '+(g.mensagens.length+1),texto:'Oi, {nome}!\\n\\n'});salvar();renderClientes();const el=document.getElementById('msgCli'+(g.mensagens.length-1));if(el){el.classList.add('aberta');el.scrollIntoView({behavior:'smooth'})}};
+
+
+window.addEventListener('pageshow',e=>{if(e.persisted){token='';puxado=false;zerarEstado();migracoesFeitas=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 </script></body></html>
