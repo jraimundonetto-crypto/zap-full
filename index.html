@@ -331,6 +331,11 @@ mostrarEscolha();
 function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;estado=clonar(PADRAO);migracoesFeitas=false;try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('#app nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 function moverParaFimDaFila(lista,i){const item=lista.splice(i,1)[0];if(item)lista.push(item);return item}
+// Fila por etapa: quem ainda não recebeu a mensagem 1 fica no topo; quem já recebeu
+// vai abaixo de todos da etapa anterior. Só quando todos receberem a 1 é que a etapa 1
+// vira o topo para enviar a 2, e assim por diante. Dentro da mesma etapa vale a ordem
+// da fila: quem acabou de enviar foi para o fim do array, logo fica no fim do seu grupo.
+function ordenarFila(pares,campo,foraDoFunil){return pares.slice().sort((a,b)=>{const fa=foraDoFunil&&foraDoFunil(a[0])?1:0,fb=foraDoFunil&&foraDoFunil(b[0])?1:0;if(fa!==fb)return fa-fb;const ea=Number(a[0][campo])||0,eb=Number(b[0][campo])||0;if(ea!==eb)return ea-eb;return a[1]-b[1]})}
 let limiteWhats=40,limiteGerenciar=40,buscaTimer;window.maisGerenciar=()=>{limiteGerenciar+=60;render()};busca.oninput=()=>{clearTimeout(buscaTimer);buscaTimer=setTimeout(()=>{limiteWhats=40;render()},180)};window.maisWhats=()=>{limiteWhats+=60;render()};
 function proxima(c){return c.etapa<estado.mensagens.length?c.etapa:-1}
 function render(){
@@ -339,7 +344,7 @@ function render(){
  resumo.textContent=estado.contatos.length+' contatos · '+resp+' responderam · '+fech+' fecharam';
  syncInfo.textContent=cfg.supabaseUrl?'Banco ligado, tudo sincronizado.':'Modo local neste aparelho. Ligue o Supabase no config.js para sincronizar.';
  const q=busca.value.toLowerCase();
- const filtrados=estado.contatos.map((c,i)=>[c,i]).filter(([c])=>!q||c.nome.toLowerCase().includes(q));
+ const filtrados=ordenarFila(estado.contatos.map((c,i)=>[c,i]).filter(([c])=>!q||c.nome.toLowerCase().includes(q)),'etapa',c=>!!c.situacao);
  lista.innerHTML=(abaAtual==='contatos'?filtrados.slice(0,limiteWhats).map(([c,i])=>{const p=proxima(c);
   const bol=estado.mensagens.map((m,j)=>'<span class="bol '+(j<c.etapa?'feita':j===p?'proxima':'')+'">'+(j<c.etapa?'✓':j+1)+'</span>').join('');
   const est=c.situacao?c.situacao:(p<0?'trilha completa':c.etapa+' de '+estado.mensagens.length+' enviadas');
@@ -348,7 +353,7 @@ function render(){
   '<div class="waacoes">'+(p>=0&&!c.situacao?'<button class="enviar" onclick="enviar('+i+')">ENVIAR '+(p+1)+'</button>':'<button class="enviar" disabled>'+(c.situacao||'COMPLETA')+'</button>')+
   '<button class="btnExcluirContato" onclick="excluirContato('+i+')">Excluir</button></div><div id="op'+i+'"></div></div>'}).join('')+(filtrados.length>limiteWhats?'<button class="btn sec" onclick="maisWhats()">Mostrar mais ('+limiteWhats+' de '+filtrados.length+')</button>':''):'')||'<p class="mini">Nenhum contato ainda. Adicione na aba Gerenciar.</p>';
  if(abaAtual==='mensagens')mensagens.innerHTML=estado.mensagens.map((m,i)=>'<div class="msg" id="msg'+i+'"><button class="msgtopo" onclick="document.getElementById(\'msg'+i+'\').classList.toggle(\'aberta\')"><span>'+esc(m.titulo)+'</span><span>▾</span></button><div class="msgcorpo"><input type="text" id="tit'+i+'" value="'+esc(m.titulo)+'"><textarea id="txt'+i+'">'+esc(m.texto)+'</textarea><button class="btn" onclick="salvarMsg('+i+')">Salvar</button><button class="btn perigo" onclick="excluirMsg('+i+')">Excluir mensagem</button></div></div>').join('');
- if(abaAtual==='gerenciar'){const gl=estado.contatos.slice(0,limiteGerenciar);gerenciarLista.innerHTML=gl.map((c,i)=>'<div class="card linha"><span>'+esc(c.nome)+'</span><button class="enviar" style="background:#3a1717;color:#fca5a5" onclick="excluirContato('+i+')">Excluir</button></div>').join('')+(estado.contatos.length>gl.length?'<button class="btn sec" onclick="maisGerenciar()">Mostrar mais ('+gl.length+' de '+estado.contatos.length+')</button>':'')}
+ if(abaAtual==='gerenciar'){const filaG=ordenarFila(estado.contatos.map((c,i)=>[c,i]),'etapa',c=>!!c.situacao);const gl=filaG.slice(0,limiteGerenciar);gerenciarLista.innerHTML=gl.map(([c,i])=>'<div class="card linha"><span>'+esc(c.nome)+'</span><button class="enviar" style="background:#3a1717;color:#fca5a5" onclick="excluirContato('+i+')">Excluir</button></div>').join('')+(filaG.length>gl.length?'<button class="btn sec" onclick="maisGerenciar()">Mostrar mais ('+gl.length+' de '+filaG.length+')</button>':'')}
 }
 window.opcoes=i=>{document.getElementById('op'+i).innerHTML='<div class="acoes"><button onclick="situacao('+i+',\'respondeu\')">Respondeu</button><button onclick="situacao('+i+',\'fechou\')">Fechou</button><button onclick="situacao('+i+',\'não quis\')">Não quis</button><button onclick="situacao('+i+',\'\')">Voltar ao funil</button></div>'};
 window.situacao=(i,s)=>{estado.contatos[i].situacao=s;salvar();render()};
@@ -549,7 +554,7 @@ function renderIg(){
   b.textContent=b.dataset.filtro==='todos'?'Todos '+estado.instagram.length:b.dataset.filtro==='seguindo'?'Seguindo '+seg:'Não segue '+(estado.instagram.length-seg);
  });
  const q=buscaIg.value.toLowerCase().trim();
- const filtradas=estado.instagram.map((p,i)=>[p,i]).filter(([p])=>(filtroIg==='todos'||(filtroIg==='seguindo'?p.seguiu:!p.seguiu))&&(!q||p.nome.toLowerCase().includes(q)||p.handle.toLowerCase().includes(q)||(p.info||'').toLowerCase().includes(q)));
+ const filtradas=ordenarFila(estado.instagram.map((p,i)=>[p,i]).filter(([p])=>(filtroIg==='todos'||(filtroIg==='seguindo'?p.seguiu:!p.seguiu))&&(!q||p.nome.toLowerCase().includes(q)||p.handle.toLowerCase().includes(q)||(p.info||'').toLowerCase().includes(q))),'etapaIg');
  const mostrar=filtradas.slice(0,limiteIg);
  if(abaIgAtual==='profissionais')listaIg.innerHTML=(mostrar.map(([p,i])=>{const prox=p.etapaIg<estado.mensagensIg.length?p.etapaIg:-1;
   const bol=estado.mensagensIg.map((m,j)=>'<span class="bol '+(j<p.etapaIg?'feita':j===prox?'proxima':'')+'">'+(j<p.etapaIg?'✓':j+1)+'</span>').join('');
