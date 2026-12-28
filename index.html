@@ -24,7 +24,7 @@ textarea{min-height:170px;white-space:pre-wrap}
 .btn.sec{background:#1c2620;color:#d7e5db}.btn.perigo{background:#3a1717;color:#fca5a5}
 body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fixed,#0b0f0c}
 #login{max-width:380px;margin:0 auto;padding:7vh 22px 36px;text-align:center;animation:surge .35s ease both}
-#login .logo{width:128px;height:128px;margin:0 auto 18px;filter:drop-shadow(0 14px 34px rgba(34,197,94,.35))}
+#login .logo{width:128px;height:128px;margin:0 auto 18px;filter:drop-shadow(0 14px 34px rgba(225,48,108,.28))}
 #login .logo svg{border-radius:28%}
 #login h1{font-size:27px;letter-spacing:4px;margin:0}
 #login .sub{margin:9px 0 0;font-size:14px;color:#a9bfae}
@@ -44,8 +44,85 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 .teclado button:active{background:#1e3324;border-color:#22c55e;transform:scale(.95)}
 #loginErro{color:#c9d6cc;min-height:20px;margin:16px auto 2px;max-width:300px;line-height:1.45}
 #criarNova{max-width:252px;padding:11px 16px;font-size:14px;border-radius:14px}
+
+#inicio{max-width:400px;margin:0 auto;padding:10vh 22px 40px;text-align:center;animation:surge .35s ease both}
+#inicio .logo{width:72px;height:72px;margin:0 auto 14px}
+#inicio .logo svg{border-radius:28%}
+#inicio h1{font-size:21px;letter-spacing:3px}
+.areas{display:grid;gap:10px;margin:30px auto 0;max-width:330px}
+.area{background:#141a16;border:1px solid #263129;border-radius:16px;padding:14px 16px;color:#e8f0ea;cursor:pointer;display:flex;align-items:center;gap:13px;text-align:left;transition:transform .16s ease,border-color .16s ease;width:100%}
+.area:active{transform:scale(.98);border-color:#35503e}
+.area svg{width:26px;height:26px;flex:none}.area.wa svg{fill:#4ade80}.area.ig svg{stroke:#c9a7d8}
+.area b{font-size:16.5px;display:block;letter-spacing:.2px}
+.area small{font-size:12.5px;color:#9fb3a4;display:block;margin-top:2px;line-height:1.35}
+
+
+.voltarTopo{background:#1c2620;color:#d7e5db;border:0;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;flex:none}
+.igacoes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.igacoes a,.igacoes button{flex:1;min-width:92px;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:10px 12px;font-weight:800;font-size:14px;cursor:pointer}
+.btnSeguir{background:#1c2620;color:#e8f0ea;border:1px solid #2f4234!important}
+.btnDirect{background:#1c2620;color:#e8f0ea}
+.btnJaSegui{background:#17301f;color:#4ade80}
+.handle{color:#9fb3a4;font-size:13.5px;text-decoration:none;word-break:break-all}
+.infoIg{color:#9fb3a4;font-size:12.5px;margin-top:3px}
 .oculto{display:none!important}.mini{font-size:12px;color:#9fb3a4}
 .acoes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acoes button{background:#1c2620;color:#d7e5db;border:0;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+/* Inicial: cores de cada rede, botões menores e proporcionais */
+.areas{max-width:300px;gap:11px;margin-top:26px}
+.area{padding:13px 16px;border-radius:15px;border:0;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.area svg{width:24px;height:24px}
+.area b{font-size:15.5px}.area small{color:rgba(255,255,255,.85);font-size:12px}
+.area.wa{background:linear-gradient(135deg,#25d366,#128c4b)}
+.area.wa svg{fill:#fff}
+.area.ig{background:linear-gradient(45deg,#feda75,#fa7e1e 28%,#d62976 55%,#962fbf 80%,#4f5bd5)}
+.area.ig svg{stroke:#fff}
+.area:active{filter:brightness(1.07)}
+/* Dentro do Instagram: cores do Instagram nos destaques */
+#instagram header h1{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);-webkit-background-clip:text;background-clip:text;color:transparent}
+#instagram .card{border-color:#3a2438;background:linear-gradient(160deg,#1d1620,#141118)}
+#instagram .handle{color:#e879b8}
+#instagram .bol.feita{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff}
+#instagram .bol.proxima{border-color:#d62976;color:#e879b8;background:#261426}
+#instagram .btnDirect{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff}
+#instagram .btnSeguir{background:#241a28;color:#f3e8f5;border:1px solid #5b3460!important}
+#instagram .btnJaSegui{background:#2a1730;color:#e879b8}
+#instagram .btn{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff}
+#instagram .btn.sec{background:#241a28;color:#f3e8f5}
+#navIg button.ativo{background:linear-gradient(45deg,rgba(250,126,30,.22),rgba(214,41,118,.28),rgba(150,47,191,.28));color:#f9a8d4}
+#instagram .busca:focus{border-color:#d62976;outline:none}
+.filtrosIg{display:flex;gap:8px;margin:0 0 12px}
+.filtrosIg button{flex:1;border:1px solid #3a2438;background:#1d1620;color:#cdb8d4;border-radius:999px;padding:10px 4px;font-weight:800;font-size:13.5px;cursor:pointer;transition:all .18s ease}
+.filtrosIg button.ativo{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff;border-color:transparent}
+.filtrosIg button[data-filtro="seguindo"].ativo{background:#17301f;color:#4ade80;border-color:#2f6b3e}
+.filtrosIg button[data-filtro="naosegue"].ativo{background:#33270f;color:#fbbf24;border-color:#8a6420}
+.selo{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:6px 11px;white-space:nowrap}
+.selo.seguindo{background:#17301f;color:#4ade80;border:1px solid #2f6b3e}
+.selo.naosegue{background:#33270f;color:#fbbf24;border:1px solid #8a6420}
+#instagram .btnSeguindo{background:#17301f;color:#4ade80;border:1px solid #2f6b3e!important;cursor:default}
+#instagram .btnSeguirDestaque{background:#d62976;color:#fff}
+#instagram .btnMarcar{background:transparent;color:#cdb8d4;border:1px solid #3a2438!important;font-weight:700}
+#instagram .btnDesmarcar{background:transparent;color:#9b8aa6;border:1px solid #3a2438!important;font-weight:700}
+/* Quebra de objeções: vinho elegante, cor própria */
+.area.obj{background:linear-gradient(135deg,#8a2447,#5c1530 60%,#3d0e22)}
+.area.obj svg{stroke:#f3d9a4}
+#objecoes header h1{color:#f0c9d6}
+#objecoes .card{border-color:#3d2230;background:linear-gradient(160deg,#1e141b,#141014)}
+.objTitulo{font-size:16.5px;font-weight:800;line-height:1.3}
+.objResp{white-space:pre-wrap;color:#e6dde1;font-size:14.5px;line-height:1.55;margin:10px 0 12px}
+.btnCopiar{width:100%;border:0;border-radius:999px;padding:12px 16px;font-weight:800;font-size:15px;cursor:pointer;background:linear-gradient(135deg,#a02c55,#701c3d);color:#fff;transition:transform .15s ease,filter .15s ease}
+.btnCopiar:active{transform:scale(.97);filter:brightness(1.12)}
+.btnCopiar.copiado{background:linear-gradient(135deg,#4ade80,#22c55e);color:#04150a}
+.objAcoes{display:flex;gap:8px;margin-top:9px}
+.objAcoes button{flex:1;background:#241a20;color:#d8c6ce;border:1px solid #3d2230;border-radius:999px;padding:9px 10px;font-weight:700;cursor:pointer}
+.objAcoes button.excluirObj{background:#2a1418;color:#f0a8b8;border-color:#4a1f28}
+.objEditar{display:none;margin-top:12px}
+.objEditar.aberto{display:block;animation:surge .25s ease both}
+.objEditar textarea{min-height:150px}
+#objecoes .btn{background:linear-gradient(135deg,#a02c55,#701c3d);color:#fff}
+#objecoes .btn.sec{background:#241a20;color:#e8dbe1}
+#objecoes .busca:focus{border-color:#a02c55;outline:none}
+#novaObjForm textarea{min-height:150px}
+
 </style></head><body>
 <section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP FULL</h1>
@@ -65,8 +142,18 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
   <p class="mini oculto" id="novaSenhaInfo" style="max-width:320px;margin:10px auto;line-height:1.5">Para trocar a senha, entre no app e vá em <b>Gerenciar → Trocar senha</b>. Se você esqueceu a senha, peça para o Muse zerar no banco — aí você cadastra uma nova aqui.</p>
  </div>
 </section>
+
+<section id="inicio" class="oculto">
+ <div class="logo" id="logoInicio"></div><h1>ZAP FULL</h1>
+ <p class="sub">Onde você quer trabalhar agora?</p>
+ <div class="areas">
+  <button class="area wa" id="abrirWhats"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28"/></svg><span><b>WhatsApp</b><small id="resumoWhats">Funil de vendas</small></span></button>
+  <button class="area ig" id="abrirInsta"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.25" fill="#fff" stroke="none"/></svg><span><b>Instagram</b><small id="resumoInsta">Banco de profissionais</small></span></button>
+  <button class="area obj" id="abrirObjecoes"><svg viewBox="0 0 24 24" fill="none" stroke="#f3d9a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span><b>Quebra de objeções</b><small id="resumoObjecoes">Respostas prontas para copiar</small></span></button>
+ </div>
+</section>
 <div id="app" class="oculto">
-<header><div class="logo" id="logoTopo"></div><h1>ZAP FULL</h1></header>
+<header><button class="voltarTopo" onclick="mostrarInicio()">← Início</button><div class="logo" id="logoTopo"></div><h1>WhatsApp</h1></header>
 <p class="sub" id="resumo"></p>
 <main>
  <section id="aba-contatos"><input class="busca" id="busca" placeholder="Buscar pelo nome"><div id="lista"></div></section>
@@ -88,10 +175,58 @@ body{background:radial-gradient(120% 60% at 50% -10%,#14301d 0%,#0b0f0c 55%) fix
 <button data-aba="sair" class="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sair</button>
 </nav>
 </div>
+
+<div id="instagram" class="oculto">
+<header><button class="voltarTopo" onclick="mostrarInicio()">← Início</button><h1>Instagram</h1></header>
+<p class="sub" id="resumoIg"></p>
+<main>
+ <section id="ig-aba-profissionais">
+  <input class="busca" id="buscaIg" placeholder="Buscar nome, @ ou cidade">
+  <div class="filtrosIg" id="filtrosIg">
+   <button data-filtro="todos" class="ativo">Todos</button>
+   <button data-filtro="seguindo">Seguindo</button>
+   <button data-filtro="naosegue">Não segue</button>
+  </div>
+  <div id="listaIg"></div>
+ </section>
+ <section id="ig-aba-mensagens" class="oculto">
+  <p class="mini" style="margin:4px 2px 12px">Monte a sequência do Instagram. No Direct, a mensagem da vez já vai copiada para colar.</p>
+  <div id="mensagensIg"></div>
+  <button class="btn sec" id="novaMsgIg">+ Nova mensagem</button>
+ </section>
+ <section id="ig-aba-gerenciar" class="oculto">
+  <div class="card"><b>Adicionar profissional</b><div style="height:10px"></div>
+  <input type="text" id="novoNomeIg" placeholder="Nome">
+  <input type="text" id="novoHandleIg" placeholder="@ do Instagram">
+  <input type="text" id="novoInfoIg" placeholder="Área e cidade (opcional)">
+  <button class="btn" id="addContatoIg">Adicionar</button></div>
+ </section>
+</main>
+<nav id="navIg">
+<button data-igaba="profissionais" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S13.9 16 14.5 19"/><path d="M16 5.4a3.2 3.2 0 0 1 0 5.7M17.8 14.8c1.5.7 2.4 2.1 2.7 4.2"/></svg>Profissionais</button>
+<button data-igaba="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z"/></svg>Mensagens</button>
+<button data-igaba="gerenciar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Gerenciar</button>
+<button data-igaba="sair" class="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sair</button>
+</nav>
+</div>
+<div id="objecoes" class="oculto">
+<header><button class="voltarTopo" onclick="mostrarInicio()">← Início</button><h1>Quebra de objeções</h1></header>
+<p class="sub" id="resumoObj"></p>
+<main>
+ <input class="busca" id="buscaObj" placeholder="Buscar objeção">
+ <div id="listaObj"></div>
+ <button class="btn" id="novaObj">+ Nova objeção</button>
+ <div class="card oculto" id="novaObjForm" style="margin-top:12px"><b>Nova objeção</b><div style="height:10px"></div>
+ <input type="text" id="novaObjTitulo" placeholder="O que a cliente fala (ex.: Está caro)">
+ <textarea id="novaObjResp" placeholder="Resposta que você pode dar, espaçada por parágrafos"></textarea>
+ <button class="btn" id="addObj">Salvar objeção</button>
+ <button class="btn sec" id="cancelarObj">Cancelar</button></div>
+</main>
+</div>
 <script src="config.js"></script>
 <script>
-const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="78%" cy="8%" r="120%"><stop offset="0%" stop-color="#173d22"/><stop offset="45%" stop-color="#0c1710"/><stop offset="100%" stop-color="#060a07"/></radialGradient><linearGradient id="balao" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512"><stop offset="0%" stop-color="#4ade80"/><stop offset="55%" stop-color="#22c55e"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><circle cx="256" cy="238" r="168" fill="url(#balao)"/><polygon points="165,360 102,450 138,330 225,400" fill="url(#balao)"/><ellipse cx="196" cy="140" rx="92" ry="46" fill="#ffffff" opacity="0.16" transform="rotate(-24 196 140)"/><polygon points="302,126 186,294 250,294 224,398 352,226 284,226" fill="#f6fff8"/></svg>';
-logoLogin.innerHTML=LOGO;logoTopo.innerHTML=LOGO;
+const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="38%" r="85%"><stop offset="0%" stop-color="#191a20"/><stop offset="58%" stop-color="#0c0d10"/><stop offset="100%" stop-color="#060607"/></radialGradient><linearGradient id="raio" gradientUnits="userSpaceOnUse" x1="300" y1="72" x2="215" y2="440"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#ffffff"/><stop offset="55%" stop-color="#25d366"/><stop offset="80%" stop-color="#e1306c"/><stop offset="100%" stop-color="#f77737"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><polygon points="315,72 165,300 245,300 205,440 365,205 278,205" fill="url(#raio)"/></svg>';
+logoLogin.innerHTML=LOGO;logoTopo.innerHTML=LOGO;logoInicio.innerHTML=LOGO;
 const GRUPO='https://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2';
 const PADRAO={mensagens:[
 {titulo:'Mensagem 1 — Convite grupo',texto:'Oi, {nome}! Tudo bem?\n\nAqui é José Raimundo Netto, criador do Neol Pro.\n\nCriei um grupo fechado para profissionais da beleza, o Neol Pro Mentoria, com conteúdo de controle de verdade para o seu negócio.\n\nÉ só clicar no link abaixo e entrar no grupo:\n'+GRUPO},
@@ -126,7 +261,7 @@ function salvar(){localStorage.setItem('zapfull-estado',JSON.stringify(estado));
 async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
 let token=localStorage.getItem('zapfull-token')||'';
 async function sincronizar(){if(!token)return;try{await rpc('zap_salvar',{p_token:token,p_dados:estado})}catch(e){console.warn('sync',e)}}
-async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});if(d&&d.contatos){estado=d;localStorage.setItem('zapfull-estado',JSON.stringify(estado))}}catch(e){console.warn('pull',e)}}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});if(d&&d.contatos){estado=d;const mudouIg=garantirInstagram(),mudouObj=garantirObjecoes();localStorage.setItem('zapfull-estado',JSON.stringify(estado));if(mudouIg||mudouObj)sincronizar()}}catch(e){console.warn('pull',e)}}
 function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
 const teclado=document.getElementById('teclado');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
@@ -165,9 +300,9 @@ async function confirmarPin(){
    return;
  }
 }
-async function entrar(){login.classList.add('oculto');app.classList.remove('oculto');sessionStorage.setItem('zapfull-dentro','1');render()}
+async function entrar(){const mudouIg=garantirInstagram(),mudouObj=garantirObjecoes();if(mudouIg||mudouObj)salvar();sessionStorage.setItem('zapfull-dentro','1');mostrarInicio()}
 mostrarEscolha();
-function sairApp(){if(!confirm('Sair do Zap Full?'))return;sessionStorage.removeItem('zapfull-dentro');token='';localStorage.removeItem('zapfull-token');app.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
+function sairApp(){if(!confirm('Sair do Zap Full?'))return;sessionStorage.removeItem('zapfull-dentro');token='';localStorage.removeItem('zapfull-token');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 busca.oninput=render;
 function proxima(c){return c.etapa<estado.mensagens.length?c.etapa:-1}
@@ -196,5 +331,194 @@ novaMsg.onclick=()=>{estado.mensagens.push({titulo:'Mensagem '+(estado.mensagens
 addContato.onclick=()=>{const nome=novoNome.value.trim();let tel=novoTel.value.replace(/\D/g,'');if(!nome||!tel)return alert('Preencha nome e WhatsApp');if(tel.length<=11)tel='55'+tel;estado.contatos.push({nome,telefone:tel,etapa:0,situacao:''});novoNome.value=novoTel.value='';salvar();render()};
 window.excluirContato=i=>{if(confirm('Excluir '+estado.contatos[i].nome+'?')){estado.contatos.splice(i,1);salvar();render()}};
 trocarSenha.onclick=async()=>{const atual=prompt('Digite sua senha atual de 6 números');if(!atual)return;const nova=prompt('Digite a nova senha de 6 números');if(!nova||nova.length!==6||!/^\d{6}$/.test(nova))return alert('A nova senha precisa ter 6 números.');const conf=prompt('Confirme a nova senha');if(conf!==nova)return alert('As senhas não bateram.');try{const t=await rpc('zap_trocar_senha',{p_atual:await sha(atual),p_novo:await sha(nova)});if(t){token=t;localStorage.setItem('zapfull-token',t)}senhaHash=await sha(nova);localStorage.setItem('zapfull-hash',senhaHash);alert('Senha trocada.')}catch(e){alert('Não deu para trocar. Confira a senha atual. Se continuar, peça para o Muse conferir o banco.')}};
+
+const IG_SEED=[["Mary Novais","mary_novais_nails","",1],["Mônica Souza","nail_monicasouza","",1],["Jorlane Souza","jorlanesouza.nails","",1],["Emanuelly Vasconcelos","emanuelly.nailsss","",1],["Ana Vasconcelos","anavasconcelos.nails","",1],["Leilane Assis","leilane_nails1","",1],["Eduarda Santos","unhaseduardasantos","",1],["Nária Karoline","nariakarolineunhas","",1],["Maria Eduarda Paixão","mariaeduardapaixao.nails","",1],["Maria Barbosa","mariabarbosa_nail","",1],["Dayane Halls","dayanehalls.nails","Conceição das Alagoas",1],["Dayra Machado","bydayra_machadonails","Conceição das Alagoas",1],["Roberta Nails","roberta.naildesin","Conceição das Alagoas",1],["Juh Queiroz","jucimara_queiroz.nails","Campo Florido",1],["Lidiane Coelho","lidianenailsdesigner__","Campo Florido",1],["Geovania Santos","geovaniaasantos_nails","Campo Florido",1],["Nicolly Staciarini","nicollystaciarini.nails","Uberaba",1],["Gabriela Mota","nailsgabrielamota","Uberaba",1],["Janis Oliveira","janisoliveira_nails","Uberaba",1],["Ana Rita","anaritanails","Uberaba",1],["Vitoria Cunha","vitoriacunhaanails","Uberaba",1],["Emily Nails","emily_nails_15","Uberaba",1],["Mariana Alves","marianaalves.nailsdesigner","Uberaba",1],["Suelen Fernandes","suelenfernandes_nails","Uberaba",1],["Kamilly Victória","kamillygoncalvesnails","Uberaba",1],["Jakellyne Pereira","jakellynepereiranails","Uberaba",1],["Isabella Zago","isabellazago_nails","Uberaba",1],["Gabriella Santos","gabriellasantosnails_","Uberaba",1],["Deborah Campos","deborahcampos_nails","Uberlândia",1],["Deusa Nails","deusanails","Uberlândia",1],["Ánaly Vitória","analyvitorianails","Uberlândia",1],["Gabi Fernanda","gabifernanda.nails","Uberlândia",1],["Maa Estevo","maa.nailart","Uberlândia",1],["Suellen Nail Designer","suellennaildesigner_","Uberlândia",1],["Carla Nails Beauty","carla.nailsbeauty","Uberlândia",1],["Amanda Junqueira","amandajunqueiranails_","Uberlândia",1],["Yasmin Novais","yasminnovais_nails","Uberlândia",1],["Jhenifer Nunes","jhenifernunes__","Uberlândia",1],["Marilza Pereira","marilzapereira.nails","Uberlândia",1],["Raissa Lima","raissalimanails","Uberlândia",1],["Sarah Moreira","sarah_moreira_1","",1],["Milly Cores","millycores.sp","",1],["Lu Medeiros","lumedeirosmanicure","",1],["Claudia da Silva","claudiadasilvanails","",1],["Fran","nailsbyyfran_","",1],["Franciele Amaral","franamaral.unhas","",1],["Viviane Oliveira","vivioliveiraunhas","",1],["Graziella","grazyyynails","",1],["Cecília Japa","ceciliajapa","",1],["Cynthia Rabelo","cynthiacantinhodasunhas","",1],["Katia Silva","esmalteria_katiasilva","",1],["Tati Grando","tatigrando.educadora","",1],["Luciene Almeida","lucienealmeida_unhas","",1],["Josiane Ayres","josi_ayresunhas","",1],["Michele Rizardi","michelirizardi_nails","",1],["Juliana Lima","espacojuulima","",1],["Rosimery Magevsky","rosimerymagevsky_","",1],["Juciara de Araújo","juciara_manicure","",1],["Nivia Dias","niviadiasmanicure","",1],["Elainne Silva","elainne.manicuree","",1],["Paloma Souza","palomasouzaunhas1","",1],["Bianca Mello","bia.mello.unhas","",1],["Lu Studio Beauty","lustudiobeautyy","",1],["Jéssica Fraga","jessicafraga_unhas","",1],["Luana Elias","unhaslef","",1],["Vitória Caroline","unhas_vitoriacaroline","",1],["Carolaine Bernardino","cabernardino_nails","",1],["Nitiele","nitiele_unhas","",1],["Studio Afrodite","studio_afrodite_gr","",1],["Adriana Silva","drikasilva2010_unhas","",1],["Francine Cruz","francinecruzmanicure","",1],["Cinthia Nails","cinthia.nails04","",1],["Nice Santos","nicesantos.nails","",1],["Bianca Honório","_biancaalvesnails","",1],["Erika Prata","prata_unhas","",1],["Geicy Moura","geicymourastudionails","",1],["Vera Baliceri","manicureguia","",1],["Vogari Studio","vogaristudio_","",1],["Bruna Borges","studio_brunaborges","",1],["Jackeline Andrade","jackelineandrade.manicure","",1],["Núbia Afonso","nubiaafonso_manicure","",1],["Isabela Oliveira","isabela.oliveira_nails","",1],["Joice Melo","joicemelo_manicure","",1],["Yngrid Lima","yyngridlimaa","",1],["Mônica Rodrigues","monicarodriguesnail_","",1],["Carolina Ohara","studio_caohara","",1],["Adriana Candido","adrianacandido_naildesigner","",1],["Laylla Rodrigues","layllarodriguesbeauty","",1],["Núbia Fernanda","nubiafernandanails","",1],["Maria Paula","mariapaulanails.academy","",1],["Solaine de Oliveira","solaine_de_oliveira","",1],["Bruna Freinhan","bruf_manicure_e_pedicure","",1],["Jana Silva","janasilvaunhas","",1],["Isabelle Martins","isa_martinsnails","",1],["Jane Braga","janebraganaildesigner","",1],["Flávia Alves","flaviaalves3616","",1],["Tais Magalhães","taisunhasnaturais","",1],["Elania Cristina","elaniacristina_unhas","",1],["Pry Silva","prysilva_manicure","",1],["Laiza Gomes","laizagomes.unhas","",1],["Thawanny Gabryelly","thawanny.manicure.e.pedicure","",1],["Tamela","tr_tamela","",1],["Monita Nails","monitanails.1","",1],["Eloisa Rodrigues","rd_manicure_","",1],["Ana Perucci","anapaulaperuccimanicure","",1],["Lindamir","lindamir_unhas","",1],["Michelly Vicente","michellyvicente_unhas","",1],["Joyce Dobosz","joycedobosz","",1],["Sheila Unhas","sheilinhaunhasoficial","",1],["Ítally Ribeiro","esmalteria_itallyribeiro","",1],["Yasmin Vitória","yasminvitoria.nails","",1],["Cintya Santana","unhasdacintya","",1],["Flávia","flaviastudiounhas","",1],["Bruna Silva","brunaart_unhas","",1],["Jenifer Rocha","jeniferocha.nails","",1],["Lizandra Barboza","lizandrabarboza.unhas","",1],["Amandha Gonçalves","amandhagoncalves_nails","",1],["Christianne Santos","santoschristianne","",1],["Studio Lollita","studiolollita_unhas","",1],["Arany Nails","arany.nails","",1],["Tayná Rosa","taynarosanails","",1],["Ana Luiza","nailsby.nalu","",1],["Poliana Silva","polianasilvanails_","",1],["Josi Araújo","nailsjosiaraujo","",1],["Stephani Martins","naiilsbyste","",1],["Nicole Nails","nicole_cgra","",1],["Duda Ferreira","dudaferreiradesigner","",1],["Luciene Teodora","luteodora.nail","",1],["Paola Estrela","lash.naildesigner.paolaestrela","",1],["Larissa Leal","larissa_lealespaco","",1],["Patrícia Vieira","patriciavieira.nails","",1],["Mara Luiza","studiomaraluiza","",1],["Iellyka Carleto","iellykacarleto.lashdesigner","",1],["Ana Beatriz Oliveira","biaholiveira.lash","",1],["Bruna Heloisa","brunaheloisadesigner","",1],["Allen Kelly","allenkellylashdesigner","",1],["Vithória Lash","vithoriavb_lash","",1],["Lais Araújo","lais.araujonails","",1],["Beatriz Santana","beasantana.nails","",1],["Ana Caroline","ana_caroline_manicureepedicure","",1],["Tainara","tainara_manicureepedicure","",1],["Raphaella Borges","rapha_borges4","",1],["Vivih — Lash Designer","lash_desingner_vivih","",1],["Viviane Souza","vivianesouza.nails","",1],["Beatriz","beatriz__nails_.20","",1],["Eriana Martins","erimartins_nails","",1],["BG Lash","_bg.lash_","",1],["Rafa Essence Beauty","rafaessencebeauty","",1],["Jennifer Reis","jennynails.academy","",1],["Marcella Rodrigues","marcelladesigndesobrancelha","",1],["Maria Eduarda","maria.eduarda.lash__","",1],["Jéssica Correia","nailsby_jessicacorreia","",1],["Krislaine","krislaine_nails_design","",1],["Alessandra Lopes","alessandralopes_nails","",1],["Cris Oliver","crisoliverunhas","",1],["Tati Rodrigues","tati_nails_rodrigues","",1],["Alice Vassalo","espaco_alicevassalo","",1],["Nana Nails","nails_designmanicure_nana","",1],["Sara Souza","manicuree368","",1],["Manicure a Domicílio","man_icureepedicure","",1],["Unhas Manicure e Pedicure","unhas.manicureepedicure1","",1],["Ítala Dornellas","mani.cureepedicure","",1],["Samia Manicure","samiamanicure_","",1],["Deusileia Cassia","manicureepedicure275","",1],["Manicure e Pedicure","manicure_pedicurie","",1],["Eloysa Rafaela","eloysarafaela","",1],["Laleska Unhas","laleska_unhas2","",1],["Sthe Nails","sthenails5","",1],["Vilma Maria","m.v.studio01","",1],["Alana Silva","designeralanasilva","",1],["Studio da Luh","studio_da_luhh","",1],["Letícia Targino","leticiatarginodesigndeunhas","",1],["Maria Nail Designer","_marianaildesigner1","",1],["Netta Nail Designer","netta_nail_designer","",1],["Camilly Menezes","nails.camillym","",1],["Paloma Silva","palomasilva_nailstudio","",1],["Idvânia Gomes","idvania_gomes_nails","",1],["Stéphanny Custódio","stephannydesigner_","",1],["Hillary Rodrigues","hillary_rodrigues_","",1],["Silvana Fraga","silfraganails","",1],["Luciene Santos","lucienesantos_nails","",1],["Studio Mendonça","studiomendonca29","",1],["Rebeca Vitória","rebecavitorialash","",1],["Letícia Santos","letiiciasantoslashdesigner","",1],["Nielly Luna","niellylunanails","",1],["Hagatha Lima","studiohagathalima_","",1],["Bella Studio","bellastuudio_","",1],["Ana Studio","anast_udio","",1],["Caroline Macedo","carolinemacedounhas","",1],["Kamilla Gonçalves","manicureepedicure.foz","",1],["Duda Unhas","dudaunhaas_","",1],["Manicure Pedicure Norte da Ilha","manicurepedicurenortedailha","",1],["Sabrina Mesquita","sabrinamesquita_unhas","",1],["Rebeka Almeida","rebekaalmeidanails","",1],["Débora Soares","deborasoaresunhas","",1],["Samella Lopes","manicure_samella_lopes","",1],["Dy Unhas","unhas_da_dy_","",1],["Siqueira Nails","siqueiranails3","",1],["Tay Mello","taymello_manicureepedicure","",1],["Kah Ateliê das Unhas","kah.ateliedasunhas","",1],["Shaieny Unhas","shaieny_unhas","",1],["Aline Helena","aline.helena_nails","",1],["Luana G Nails","luanagnails_","",1],["Edilane Manicure","manicure.edilane","",1],["Manicure e Pedicure CS","manicureepedicurecs","",1],["Talia Manicure","manicuretalias","",1],["Jaque Graciano","jaquegracianounhas","",1],["Jaque Silva","jaquesilva_esmalteria","",1],["Linna Beauty Center","linna.beautycenter","",1],["Clarice Pimenta","claricepimentabeauty","",1],["Cecília Sobrancelhas","ceciliasobrancelhass","",1],["Emilly Moraes","emillymoraesbrows","",1],["Joyce Sobrancelhas","joycesobrancelhas.uberaba","",1],["Samira Ferreira","samira.ferreira_01","",1],["Duda Reis","dudareis.designer","",1],["Núbia Lash","nubiaa_lash","",1],["Rhayanne Feliciano","rhayannefeliciano","",1],["Flora Freitas","florafreitasbeauty","",1],["Ninyve Vitória","ninylash_","",1],["Gleiciele Silva","studio.unhas91","",1],["Kátia Quintiliano","katiaquintilianounhas","",1],["Thamyres Borges","thamyresborges.unhas","",1],["Thais Muniz","unhas_andrademuniz","",1],["Soraia Machado","soraiamachado.oficial","",1],["Drielly Oliveira","drielly_ciliosesobrancelhas","",1],["Elisangela Esmaltaria","elisangelaesmaltaria","",1],["Espaço Luana Santos","espacoluanasantoss","",1],["Jamilly Santos","jamilly_santosnails","",1],["Jéssica Correia","jessicacorreianail","",1],["Kissia Barbosa","kissia_nails","",1],["Santa Unha Express","santaunhaexp","",1],["Studio Lunails","studio.lunailss","",1],["Thainá Silva","thaina_naiils_designer","",1],["Ana Flávia","espacoanaflavianails","",1],["Sara Monteiro","_saramonteiro.nails","",1],["Pollyana Nail Designer","pollyana_nail_designer_","",1],["Andriele Caitano","andriele.caitano","",1],["Lais Rodrigues","laisrodrigues_desing","",1],["Larissa Reis","larissaunhasmm","",1],["Adriana Richely","adriana_richely","",1],["Larissa Mello","larissanails_uberaba","",1],["Letícia Beatriz","lash_leticia.beatrizz","",1],["Alynne Martins","spaconina","",1],["Arary Studio","arary_studio","",1],["Regina Mattos","reginamattos.lash","",1],["Luana Peres","luanaperes.lash","",1],["Jordanna Pires","jordannapiresnails","",1],["Rhanna Medeiros","rhannamedeiros_nails","",1],["Dayane França","dayfranca_nails","",1],["Hemilly Nalanda","hemilly.naildesigner","",1],["Aline Garcia","alinegarcia_nails","",1],["Suelen Caetano","nails.caetano","",1],["Jéssica Santos","jessicasantos_nailsdesigner","",1],["Ana Carolina","ana.manicure8659","",1],["Marcella","marcella.naildesigner_uberaba","",1],["UNA Esmalteria","unaesteticadasunhas","",1],["Esmalteria Santa Bella","esmalteriasantabella","",1],["Essenza Esmalteria","essenzaesmalteria.oficial","",1],["Espaço da Unha","espacodaunha26","",1],["LM Esmalteria","lm_esmalteria_uberaba","",1],["Esmalteria Sonho de Menina","esmalteria_sonho_de_menina","",1],["Gloss Esmalteria","glossesmalteriauberaba","",1],["Smalto Esmalteria","smalto_esmalteria","",1],["Jessyca Vitória","_jessy.nailss_","",1],["Raphaella Ribeiro","raphaellaribeiro.nails","",1],["Studio Carvalho","studiio_carvalho","",1],["Isabella Dias","bellaunhauberaba","",1],["Maria Luisa Duarte","maluduarte_nails","",1],["LoVi Esmalteria","loviesmalteriauberaba","",1],["Lu Unhas de Madame","unhasdemadameuberaba","",1],["Tais","taisg_unhas","",1],["Gabriela Nails","gabriela_nails_designer1","",1],["Samara Dias","dias_samaranails","",1],["Nathália Costa","nathalianailspro","",1],["Jeitosa Rafa","jeitosa.rafanaildesigner","",1],["Larissa Pires","larissapiresnails","",1],["Pâmela Cristina","studiopamelacristinaofc","",1],["Giovanna Bizarrias","giovanna_bizarrias","",1],["Heloísa","heloisa_nailsdesigne","Macaé-RJ",1],["Jenifer Oliveira","jenioliveiranails","",1],["Studio Freitas","studiofreitas_nails","",1],["Talita Contarim","studio.talitacontarim","",1],["Giselia Soares","giseliasoaresestilismoemunhas","",1],["Cris Ribeiro","cris_ribeiro.nails","",1],["Gabriela Duarte","gabrieladuarte.nails","",1],["Kamylle","kamyllemanicure","",1],["Lilian Andrade","lilian.andrade.nails","",1],["Fernanda Faria","fernandafariamanicure","",1],["Lara Freitas","larafreitasnaildesigner","",1],["Vanessa Lima","vanessalima.beauty","",1],["Kamila Alves","estudiokamilaalves","",1],["Renata Castro","renatacastro.nail","",1],["Gabrielle Oliveira","gabrielleoliveira.nails","",1],["La Verbena Studio","laverbena_studio","",1],["Ariadna Bisinoto","ariadna_bisinoto","",1],["Isa Silva","isanails210","",1],["Alice Santos","studioalicesanto.ss","",1],["Ana Carolina","nailsmuse_","",1],["Isabelle","isacastronails_","",1],["Eduarda de Melo","eduardademelonails","",1],["Ana Gramacho","anagramachonail","",1],["Daniela Arraes","danielaarraesnails","",0],["Ana Beatriz","ana.beatriz.nails_","",0],["Lilian Silva","liliansilvanaildesign","",0],["Karla Mayra","karlamayra_nails","",0],["Ana Gabriela","gabi.naildesignr","",0],["Iza Rodrigues","izarodriguesnailss","",0],["Bethânia Silva","bethaniasilva_nails","",0],["Isabella Xavier","isabellaxaviernails__","",0],["Thays Capuci","thayscapucistudio","sobrancelhas/cílios, Uberaba",0],["Vitória Beauty","vitoriabeauty.lashbrow","cílios/sobrancelhas, Uberaba",0],["Cátia Cruz","catiacruz.exobrows","sobrancelhas, Uberaba",0],["Ana Almeida","ana.almeidalash","cílios, Uberaba",0],["Gêmeas Lash","gemeaslashbeauty","cílios/sobrancelha, Uberaba",0],["Lais Oliveira","laisoliveira_nail_designer","unhas, Uberlândia",0],["Geovanna","geovannaobeauty","sobrancelhas, Uberlândia",0],["Samanta Vaz","samantavaz.beauty","sobrancelhas/cílios, Uberlândia",0],["Rosângela","rosangelasobrancelhas_","sobrancelhas, Uberlândia",0],["Giovanna Fontoura","lashgioh","cílios, Uberlândia",0],["Maria Castro","mariacastro.lash","cílios, Uberlândia",0],["Clara Brandão","clarabrandao.lash","cílios, Uberlândia",0],["Laura Vitória","lauravitoria.designer","cílios/sobrancelhas, Uberlândia",0],["Lydia Alice","lydialice_beauty","cílios/sobrancelhas, Uberlândia",0],["Jayne Pereira","jaynepereira_nails","unhas, Uberlândia",0],["Sara Gomes","saragomes_designer","sobrancelhas, Uberlândia",0],["Margarida","unhas_da_margarida_","unhas, Conceição das Alagoas",0],["Maria Fernanda","mariafernanda.naildesigner","unhas, Conceição das Alagoas",0],["Stephany Novaes","stephanybeauty__","cílios/sobrancelhas, Conceição das Alagoas",0],["Maria Luíza","marialuizapinheirolashdesing","cílios/sobrancelhas, Conceição das Alagoas",0],["Jéssica Borges","jesborgees","cílios/sobrancelhas, Conceição das Alagoas",0],["Mariana Alves","mariaanabeauty_","sobrancelhas/cílios, Conceição das Alagoas",0],["Kauany Magalhães","kauanymagalhesbeauty","cílios, Conceição das Alagoas",0],["Any Karolyne","anykarolyne.lash.browdesigner","cílios/sobrancelha, Conceição das Alagoas",0],["Rubens Martins","rubensmartinsbeauty","cílios/sobrancelhas, Campo Florido/Uberaba",0],["Nivia Jordanni","niviajordannibeauty","cílios/sobrancelhas, Campo Florido",0],["Yziane Oliveira","studioyzioliveira","sobrancelhas, Campo Florido",0],["Yasmym Leite","yasleite_beauty","sobrancelhas, Campo Florido",0],["Camila Franco","camilafrancoudia","sobrancelhas, Uberlândia",0],["Laura Sthefani","laurasthefanidesigner","sobrancelhas, Uberlândia",0],["Aline Lima","sobrancelhasalinelima","sobrancelhas, Uberaba",0],["Barbara Fazolini","barbarafazolinibeauty","sobrancelhas, Uberaba",0],["Brenda Vieira","brendavieirabeauty_","cílios/sobrancelhas, Uberaba",0],["Sarah Carvalho","ldsarahcarvalho","cílios, Uberaba",0],["Carol Vasconcelos","carolacademynail","unhas, Uberlândia",0],["Alynne Cristina","alynn_ecristina","unhas, Uberlândia",0],["Dyovanna Pires","lashdyovannapires","cílios, Uberlândia",0],["Anny Silva","lash.annysilva","cílios/sobrancelhas, Uberlândia",0],["Rafhaela Perdigão","rafhaelaperdigaobeauty","sobrancelhas, Pirajuba",0],["Bruna Santos","lashbrunasantos","cílios, Pirajuba",0]];
+const PADRAO_IG=[
+{titulo:'Mensagem 1 — Boas-vindas',texto:'Oi, {nome}! Tudo bem?\n\nAqui é José Raimundo Netto, criador do Neol Pro.\n\nObrigado por me seguir. Aqui eu mostro como ter controle de verdade da sua agenda, sem perder cliente enquanto atende.'},
+{titulo:'Mensagem 2 — Proposta',texto:'Oi, {nome}!\n\nCliente chamando enquanto você atende outra, e você sem poder parar para responder?\n\nCom o Neol Pro, a cliente escolhe o horário pelo seu link, sem marcar duas no mesmo horário e sem agenda de papel.\n\nTeste 7 dias grátis, sem cartão:\nhttps://neolpro.netlify.app'},
+{titulo:'Mensagem 3 — Remarketing 1',texto:'Oi, {nome}! Passando para saber se você conseguiu olhar o Neol Pro.\n\nSe quiser, eu te mostro rapidinho como fica sua agenda organizada no celular.'},
+{titulo:'Mensagem 4 — Remarketing 2',texto:'{nome}, você sabe quanto faturou esse mês?\n\nCom o Neol Pro você vê o faturamento do dia, do mês e do ano, direto do celular, sem anotação espalhada.'},
+{titulo:'Mensagem 5 — Remarketing 3',texto:'Oi, {nome}! Não quero te incomodar, só deixar a porta aberta.\n\nQuando quiser sair da agenda de papel e ter controle de verdade dos seus horários e do seu faturamento, o Neol Pro está aqui para você testar.'},
+{titulo:'Mensagem 6 — Página de vendas',texto:'{nome}, dá uma olhada nessa página que eu preparei para você conhecer o Neol Pro:\n\nhttps://jraimundonetto-crypto.github.io/neol-pro-vendas/\n\nLá está tudo explicado, do jeitinho que funciona no seu dia a dia.'}];
+const PROPOSTA_SEED={
+ mary_novais_nails:{etapa:'Remarketing 2 enviado',data:'26/12/2026',situacao:'Aguardando resposta',proximo:'Esperar a resposta. Sem resposta, remarketing 3 alguns dias depois. Não repetir etapa já feita.'},
+ 'anavasconcelos.nails':{etapa:'Interação feita',data:'27/12/2026',situacao:'Aguardando primeiro Direct',proximo:'Esperar alguns dias da interação e mandar o primeiro Direct (proposta, área unhas).'},
+ unhaseduardasantos:{etapa:'Interação feita',data:'27/12/2026',situacao:'Aguardando primeiro Direct',proximo:'Esperar alguns dias da interação e mandar o primeiro Direct (proposta, área unhas).'},
+ isabellazago_nails:{etapa:'Interação feita',data:'27/12/2026',situacao:'Aguardando primeiro Direct',proximo:'Esperar alguns dias da interação e mandar o primeiro Direct (proposta, área unhas).'},
+ claudiadasilvanails:{etapa:'Interação feita',data:'27/12/2026',situacao:'Aguardando primeiro Direct · respondeu agradecendo o comentário',proximo:'Esperar alguns dias da interação e mandar o primeiro Direct (proposta, área unhas).'}
+};
+const PADRAO_OBJ=[
+{objecao:'Está caro',resposta:'Entendo você pensar no preço.\n\nMas pensa comigo: quanto vale não perder cliente enquanto você atende outra e saber quanto faturou no mês, sem agenda de papel?\n\nO Neol Pro é R$ 19,90 por mês, menos que um atendimento. E você testa 7 dias grátis, sem cartão, antes de decidir.'},
+{objecao:'Já uso agenda de papel',resposta:'Agenda de papel funciona até o dia que lota...\n\nAí a cliente chama no WhatsApp, você está atendendo, anota correndo e corre o risco de marcar duas no mesmo horário.\n\nNo Neol Pro fica tudo no celular, organizado, e você tem controle dos horários e do faturamento. Testa 7 dias grátis e compara.'},
+{objecao:'Não sei mexer com aplicativo',resposta:'Não precisa saber de tecnologia, não.\n\nO Neol Pro foi feito para ser simples: você abre, vê sua agenda do dia e pronto.\n\nSe travar em alguma parte, eu mesmo te ajudo. E nos 7 dias grátis você testa sem compromisso.'},
+{objecao:'Minha cliente não agenda sozinha',resposta:'Isso é mais comum do que parece, e não é problema.\n\nVocê pode marcar pelo celular do seu jeito, e quem quiser agenda pelo seu link.\n\nO importante é você ter controle: sem duas no mesmo horário e sem perder cliente enquanto atende.'},
+{objecao:'Já uso outro sistema',resposta:'Que bom que você já saiu do papel.\n\nSó pensa numa coisa: hoje você sabe quanto faturou no mês e qual procedimento mais dá dinheiro, direto do celular?\n\nSe não, testa o Neol Pro 7 dias grátis e compara com calma, sem cancelar o outro agora.'},
+{objecao:'Vou pensar',resposta:'Claro, pensa com calma, sem pressão.\n\nSó não deixa para depois o controle da sua agenda, porque cliente perdida enquanto você atende não volta.\n\nSe quiser, testa 7 dias grátis, sem cartão. Aí você decide vendo funcionando no seu dia a dia.'},
+{objecao:'Não tenho tempo agora',resposta:'Entendo, seu dia já é corrido atendendo.\n\nÉ justamente por isso: o Neol Pro é para você não perder cliente enquanto atende e não ficar respondendo horário no meio do atendimento.\n\nComeçar leva poucos minutos, e você testa 7 dias grátis.'},
+{objecao:'Tenho medo de pagar e não usar / golpe',resposta:'Seu medo faz sentido, tem muito golpe por aí.\n\nPor isso você não paga nada para começar: testa 7 dias grátis, sem cartão.\n\nSó continua se fizer sentido para você. Eu sou José Raimundo Netto, criador do Neol Pro, e estou aqui para te ajudar.'}];
+function garantirObjecoes(){
+ if(Array.isArray(estado.objecoes))return false;
+ estado.objecoes=structuredClone(PADRAO_OBJ);
+ return true;
+}
+function garantirInstagram(){
+ if(!Array.isArray(estado.instagram))estado.instagram=[];
+ if(!Array.isArray(estado.mensagensIg)||!estado.mensagensIg.length)estado.mensagensIg=structuredClone(PADRAO_IG);
+ else if(!estado.mensagensIg.some(m=>/remarketing 3/i.test(m.titulo||''))){
+   const vendas=estado.mensagensIg.findIndex(m=>/página de vendas/i.test(m.titulo||''));
+   const rem3=structuredClone(PADRAO_IG[4]);
+   if(vendas>=0){estado.mensagensIg.splice(vendas,0,rem3);estado.mensagensIg[vendas+1].titulo='Mensagem 6 — Página de vendas'}
+   else estado.mensagensIg.push(rem3);
+ }
+ for(const p of estado.instagram)if(typeof p.etapaIg!=='number')p.etapaIg=0;
+ const mapa=new Map(estado.instagram.map(p=>[String(p.handle||'').toLowerCase(),p]));
+ let mudou=false;
+ for(const [nome,handle,info,seguiu] of IG_SEED){
+  const atual=mapa.get(handle.toLowerCase());
+  if(!atual){estado.instagram.push({nome,handle,info,seguiu:!!seguiu});mudou=true}
+  else if(seguiu&&!atual.seguiu){atual.seguiu=true;mudou=true}
+ }
+ if(!estado.propostaIg||typeof estado.propostaIg!=='object'){estado.propostaIg=structuredClone(PROPOSTA_SEED);mudou=true}
+ else for(const h in PROPOSTA_SEED)if(!estado.propostaIg[h]){estado.propostaIg[h]=structuredClone(PROPOSTA_SEED[h]);mudou=true}
+ const mary=estado.instagram.find(p=>p.handle.toLowerCase()==='mary_novais_nails');
+ if(mary&&(mary.etapaIg||0)<4){mary.etapaIg=4;mudou=true}
+ return mudou;
+}
+function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let pendenteSeguir='';let filtroIg='todos';
+function mostrarInicio(){
+ garantirInstagram();garantirObjecoes();
+ login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.remove('oculto');
+ const seg=estado.instagram.filter(p=>p.seguiu).length;
+ resumoWhats.textContent=estado.contatos.length+' contatos no funil';
+ resumoInsta.textContent=estado.instagram.length+' profissionais · '+seg+' já segue';
+ resumoObjecoes.textContent=estado.objecoes.length+' respostas prontas para copiar';
+ window.scrollTo(0,0);
+}
+abrirWhats.onclick=()=>{inicio.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');app.classList.remove('oculto');render();window.scrollTo(0,0)};
+abrirInsta.onclick=()=>{inicio.classList.add('oculto');app.classList.add('oculto');objecoes.classList.add('oculto');instagram.classList.remove('oculto');renderIg();window.scrollTo(0,0)};
+abrirObjecoes.onclick=()=>{inicio.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.remove('oculto');renderObj();window.scrollTo(0,0)};
+buscaObj.oninput=renderObj;
+function renderObj(){
+ garantirObjecoes();
+ resumoObj.textContent=estado.objecoes.length+' objeções · toque em Copiar e cole na conversa';
+ const q=buscaObj.value.toLowerCase().trim();
+ const filtradas=estado.objecoes.filter(o=>!q||o.objecao.toLowerCase().includes(q)||o.resposta.toLowerCase().includes(q));
+ listaObj.innerHTML=filtradas.map(o=>{
+  const i=estado.objecoes.indexOf(o);
+  return '<div class="card"><div class="objTitulo">“'+esc(o.objecao)+'”</div>'+
+  '<div class="objResp">'+esc(o.resposta)+'</div>'+
+  '<button class="btnCopiar" id="copiarObj'+i+'" onclick="copiarObj('+i+')">Copiar resposta</button>'+
+  '<div class="objAcoes"><button onclick="editarObj('+i+')">Editar</button>'+
+  '<button class="excluirObj" onclick="excluirObj('+i+')">Excluir</button></div>'+
+  '<div class="objEditar" id="editarObj'+i+'">'+
+  '<input type="text" id="titObj'+i+'" value="'+esc(o.objecao)+'">'+
+  '<textarea id="respObj'+i+'">'+esc(o.resposta)+'</textarea>'+
+  '<button class="btn" onclick="salvarObj('+i+')">Salvar</button>'+
+  '<button class="btn sec" onclick="editarObj('+i+')">Cancelar</button></div></div>'}).join('')
+  +(filtradas.length?'':'<p class="mini">Nenhuma objeção encontrada. Adicione abaixo.</p>');
+}
+window.copiarObj=i=>{
+ const texto=estado.objecoes[i].resposta;
+ const btn=document.getElementById('copiarObj'+i);
+ const feito=()=>{if(btn){btn.textContent='Copiado ✓';btn.classList.add('copiado');setTimeout(()=>{btn.textContent='Copiar resposta';btn.classList.remove('copiado')},1800)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});
+ else{copiaReserva(texto);feito()}
+};
+window.editarObj=i=>document.getElementById('editarObj'+i).classList.toggle('aberto');
+window.salvarObj=i=>{
+ const objecao=document.getElementById('titObj'+i).value.trim();
+ const resposta=document.getElementById('respObj'+i).value.trim();
+ if(!objecao||!resposta)return alert('Preencha a objeção e a resposta.');
+ estado.objecoes[i]={objecao,resposta};salvar();renderObj();
+};
+window.excluirObj=i=>{if(confirm('Excluir a objeção “'+estado.objecoes[i].objecao+'”?')){estado.objecoes.splice(i,1);salvar();renderObj()}};
+novaObj.onclick=()=>{novaObjForm.classList.remove('oculto');novaObj.classList.add('oculto');novaObjTitulo.focus()};
+cancelarObj.onclick=()=>{novaObjForm.classList.add('oculto');novaObj.classList.remove('oculto')};
+addObj.onclick=()=>{
+ garantirObjecoes();
+ const objecao=novaObjTitulo.value.trim(),resposta=novaObjResp.value.trim();
+ if(!objecao||!resposta)return alert('Preencha a objeção e a resposta.');
+ estado.objecoes.push({objecao,resposta});
+ novaObjTitulo.value=novaObjResp.value='';
+ novaObjForm.classList.add('oculto');novaObj.classList.remove('oculto');
+ buscaObj.value='';salvar();renderObj();
+};
+buscaIg.oninput=renderIg;
+document.querySelectorAll('#filtrosIg button').forEach(b=>b.onclick=()=>{filtroIg=b.dataset.filtro;renderIg()});
+function renderIg(){
+ garantirInstagram();
+ const seg=estado.instagram.filter(p=>p.seguiu).length;
+ resumoIg.textContent=estado.instagram.length+' profissionais · '+seg+' já segue · '+(estado.instagram.length-seg)+' faltam seguir';
+ document.querySelectorAll('#filtrosIg button').forEach(b=>{
+  b.classList.toggle('ativo',b.dataset.filtro===filtroIg);
+  b.textContent=b.dataset.filtro==='todos'?'Todos '+estado.instagram.length:b.dataset.filtro==='seguindo'?'Seguindo '+seg:'Não segue '+(estado.instagram.length-seg);
+ });
+ const q=buscaIg.value.toLowerCase().trim();
+ const filtradas=estado.instagram.filter(p=>(filtroIg==='todos'||(filtroIg==='seguindo'?p.seguiu:!p.seguiu))&&(!q||p.nome.toLowerCase().includes(q)||p.handle.toLowerCase().includes(q)||(p.info||'').toLowerCase().includes(q)));
+ const mostrar=filtradas.slice(0,100);
+ listaIg.innerHTML=mostrar.map(p=>{
+  const i=estado.instagram.indexOf(p),prox=p.etapaIg<estado.mensagensIg.length?p.etapaIg:-1;
+  const bol=estado.mensagensIg.map((m,j)=>'<span class="bol '+(j<p.etapaIg?'feita':j===prox?'proxima':'')+'">'+(j<p.etapaIg?'✓':j+1)+'</span>').join('');
+  return '<div class="card"><div class="linha"><div><div class="nome">'+esc(p.nome)+'</div>'+
+  '<a class="handle" href="https://www.instagram.com/'+esc(p.handle)+'/" target="_blank" rel="noopener">@'+esc(p.handle)+'</a>'+
+  (p.info?'<div class="infoIg">'+esc(p.info)+'</div>':'')+'</div>'+
+  '<span class="selo '+(p.seguiu?'seguindo':'naosegue')+'">'+(p.seguiu?'Seguindo ✓':'Não segue')+'</span></div>'+
+  '<div class="trilha">'+bol+'<span class="estado">'+(prox<0?'trilha completa':p.etapaIg+' de '+estado.mensagensIg.length+' mensagens')+'</span></div>'+
+  ((estado.propostaIg||{})[p.handle.toLowerCase()]?'<div class="aviso"><b>Proposta:</b> '+esc(estado.propostaIg[p.handle.toLowerCase()].etapa)+' · '+esc(estado.propostaIg[p.handle.toLowerCase()].data)+'<br>'+esc(estado.propostaIg[p.handle.toLowerCase()].situacao)+'</div>':'')+
+  '<div class="igacoes">'+
+  (p.seguiu
+    ?'<button class="btnSeguindo" disabled>Seguindo ✓</button>'
+    :'<a class="btnSeguirDestaque" href="https://www.instagram.com/'+esc(p.handle)+'/" target="_blank" rel="noopener" onclick="pendenteSeguir=\''+esc(p.handle)+'\'">Seguir</a>')+
+  (prox>=0?'<a class="btnDirect" href="https://ig.me/m/'+esc(p.handle)+'" target="_blank" rel="noopener" onclick="copiarDirectIg('+i+')">Direct '+(prox+1)+'</a>'
+          :'<a class="btnDirect" href="https://ig.me/m/'+esc(p.handle)+'" target="_blank" rel="noopener">Direct</a>')+
+  (p.seguiu
+    ?'<button class="btnDesmarcar" onclick="alternarSeguiu('+i+')">Desmarcar</button>'
+    :'<button class="btnMarcar" onclick="alternarSeguiu('+i+')">Marcar seguiu</button>')+
+  '</div></div>'}).join('')
+  +(filtradas.length>mostrar.length?'<p class="mini">Mostrando '+mostrar.length+' de '+filtradas.length+'. Use a busca para achar a profissional.</p>':'')
+  +(filtradas.length?'':'<p class="mini">Nenhuma profissional encontrada.</p>');
+ mensagensIg.innerHTML=estado.mensagensIg.map((m,i)=>'<div class="msg" id="msgIg'+i+'"><button class="msgtopo" onclick="document.getElementById(\'msgIg'+i+'\').classList.toggle(\'aberta\')"><span>'+esc(m.titulo)+'</span><span>▾</span></button><div class="msgcorpo"><input type="text" id="titIg'+i+'" value="'+esc(m.titulo)+'"><textarea id="txtIg'+i+'">'+esc(m.texto)+'</textarea><button class="btn" onclick="salvarMsgIg('+i+')">Salvar</button><button class="btn perigo" onclick="excluirMsgIg('+i+')">Excluir mensagem</button></div></div>').join('');
+}
+
+function hojeISO(){return new Date().toISOString().slice(0,10)}
+function dataBR(iso){if(!iso)return '';const[a,m,d]=iso.split('-');return d+'/'+m+'/'+a}
+
+window.copiarDirectIg=i=>{
+ const p=estado.instagram[i],prox=p.etapaIg;
+ if(prox>=estado.mensagensIg.length)return;
+ const texto=estado.mensagensIg[prox].texto.replaceAll('{nome}',p.nome.split(' ')[0]);
+ const feito=()=>{p.etapaIg=prox+1;salvar();renderIg()};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});
+ else{copiaReserva(texto);feito()}
+};
+function copiaReserva(texto){const t=document.createElement('textarea');t.value=texto;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
+window.salvarMsgIg=i=>{estado.mensagensIg[i].titulo=document.getElementById('titIg'+i).value;estado.mensagensIg[i].texto=document.getElementById('txtIg'+i).value;salvar();renderIg()};
+window.excluirMsgIg=i=>{if(confirm('Excluir esta mensagem?')){estado.mensagensIg.splice(i,1);salvar();renderIg()}};
+novaMsgIg.onclick=()=>{garantirInstagram();estado.mensagensIg.push({titulo:'Mensagem '+(estado.mensagensIg.length+1),texto:'Oi, {nome}!\n\n'});salvar();renderIg()};
+addContatoIg.onclick=()=>{
+ garantirInstagram();
+ const nome=novoNomeIg.value.trim();
+ let handle=novoHandleIg.value.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/\/$/,'').split(/[/?#]/)[0];
+ const info=novoInfoIg.value.trim();
+ if(!nome||!handle)return alert('Preencha nome e @ do Instagram');
+ if(estado.instagram.some(p=>p.handle.toLowerCase()===handle.toLowerCase()))return alert('Essa profissional já está no banco.');
+ estado.instagram.unshift({nome,handle,info,seguiu:false,etapaIg:0});
+ novoNomeIg.value=novoHandleIg.value=novoInfoIg.value='';
+ salvar();buscaIg.value=handle;trocarAbaIg('profissionais');renderIg();
+};
+function trocarAbaIg(aba){
+ document.querySelectorAll('#navIg button').forEach(x=>x.classList.toggle('ativo',x.dataset.igaba===aba));
+ ['profissionais','mensagens','gerenciar'].forEach(a=>document.getElementById('ig-aba-'+a).classList.toggle('oculto',a!==aba));
+ window.scrollTo(0,0);
+}
+document.querySelectorAll('#navIg button').forEach(b=>b.onclick=()=>{if(b.dataset.igaba==='sair')return sairApp();trocarAbaIg(b.dataset.igaba)});
+window.alternarSeguiu=i=>{estado.instagram[i].seguiu=!estado.instagram[i].seguiu;salvar();renderIg()};
+window.addEventListener('focus',()=>{
+ if(!pendenteSeguir)return;
+ const p=estado.instagram.find(x=>x.handle===pendenteSeguir);pendenteSeguir='';
+ if(p&&!p.seguiu){p.seguiu=true;salvar();if(!instagram.classList.contains('oculto'))renderIg()}
+});
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 </script></body></html>
