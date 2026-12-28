@@ -1,0 +1,127 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Zap Full</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0f0c"><link rel="icon" href="icon.svg"><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f0c;color:#f2f5f2}
+header{padding:18px 16px 8px;display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px}.logo svg{width:100%;height:100%}
+h1{font-size:22px;letter-spacing:2px;margin:0}.sub{color:#9fb3a4;font-size:13px;margin:2px 16px 10px}
+main{padding:0 14px 96px;max-width:560px;margin:auto}
+.busca{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #263129;background:#141a16;color:#fff;font-size:15px;margin:6px 0 12px}
+.card{background:#141a16;border:1px solid #223028;border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.linha{display:flex;align-items:center;justify-content:space-between;gap:10px}.nome{font-weight:700;font-size:16px;cursor:pointer}
+.enviar{background:#22c55e;color:#04150a;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.enviar:disabled{background:#2a352d;color:#8fa396}
+.trilha{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.bol{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#232b25;color:#7d8f83;border:2px solid transparent}
+.bol.feita{background:#22c55e;color:#04150a}.bol.proxima{border-color:#22c55e;color:#22c55e;background:#12241a}
+.estado{font-size:12px;color:#9fb3a4;margin-left:4px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0e130f;border-top:1px solid #223028;display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:#9fb3a4;font-size:13px;font-weight:700;padding:10px 4px;border-radius:12px;cursor:pointer}
+nav button.ativo{background:#17301f;color:#4ade80}
+.msg{background:#141a16;border:1px solid #223028;border-radius:16px;margin:0 0 10px;overflow:hidden}
+.msgtopo{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;font-size:16px;font-weight:800;padding:15px;cursor:pointer;text-align:left}
+.msgcorpo{display:none;padding:0 15px 15px}.msg.aberta .msgcorpo{display:block}
+textarea,input[type=text],input[type=tel]{width:100%;background:#0e130f;border:1px solid #263129;color:#fff;border-radius:12px;padding:12px;font-size:15px;margin:0 0 10px}
+textarea{min-height:170px;white-space:pre-wrap}
+.btn{background:#22c55e;color:#04150a;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;width:100%;margin:4px 0}
+.btn.sec{background:#1c2620;color:#d7e5db}.btn.perigo{background:#3a1717;color:#fca5a5}
+#login{max-width:380px;margin:8vh auto;padding:20px;text-align:center}#login .logo{width:96px;height:96px;margin:auto}
+.pin{display:flex;gap:8px;justify-content:center;margin:18px 0}.pin i{width:14px;height:14px;border-radius:50%;border:2px solid #35503e}.pin i.cheio{background:#22c55e;border-color:#22c55e}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:auto}
+.teclado button{background:#141a16;border:1px solid #223028;color:#fff;font-size:22px;font-weight:800;border-radius:16px;padding:16px;cursor:pointer}
+.oculto{display:none!important}.mini{font-size:12px;color:#9fb3a4}
+.acoes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acoes button{background:#1c2620;color:#d7e5db;border:0;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
+</style></head><body>
+<section id="login">
+ <div class="logo" id="logoLogin"></div><h1 style="margin-top:12px">ZAP FULL</h1>
+ <p class="sub" id="loginTexto">Digite sua senha de 6 números</p>
+ <div class="pin" id="pin"></div><div class="teclado" id="teclado"></div>
+ <p class="mini" id="loginErro"></p>
+</section>
+<div id="app" class="oculto">
+<header><div class="logo" id="logoTopo"></div><h1>ZAP FULL</h1></header>
+<p class="sub" id="resumo"></p>
+<main>
+ <section id="aba-contatos"><input class="busca" id="busca" placeholder="Buscar pelo nome"><div id="lista"></div></section>
+ <section id="aba-mensagens" class="oculto"><div id="mensagens"></div><button class="btn" id="novaMsg">+ Nova mensagem</button></section>
+ <section id="aba-gerenciar" class="oculto">
+  <div class="card"><b>Adicionar contato</b><div style="height:10px"></div>
+  <input type="text" id="novoNome" placeholder="Nome"><input type="tel" id="novoTel" placeholder="WhatsApp com DDD">
+  <button class="btn" id="addContato">Adicionar</button></div>
+  <div class="card"><b>Conta</b><p class="mini" id="syncInfo"></p>
+  <button class="btn sec" id="sair">Sair</button></div>
+  <div id="gerenciarLista"></div>
+ </section>
+</main>
+<nav><button data-aba="contatos" class="ativo">Contatos</button><button data-aba="mensagens">Mensagens</button><button data-aba="gerenciar">Gerenciar</button></nav>
+</div>
+<script src="config.js"></script>
+<script>
+const LOGO='<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#0e130f"/><path d="M50 14a30 30 0 0 0-25.6 45.6L20 76l17-4.3A30 30 0 1 0 50 14z" fill="#22c55e"/><path d="M55 28 38 54h11l-4 18 19-27H53z" fill="#04150a"/></svg>';
+logoLogin.innerHTML=LOGO;logoTopo.innerHTML=LOGO;
+const GRUPO='https://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2';
+const PADRAO={mensagens:[
+{titulo:'Mensagem 1 — Convite grupo',texto:'Oi, {nome}! Tudo bem?\n\nAqui é José Raimundo Netto, criador do Neol Pro.\n\nCriei um grupo fechado para profissionais da beleza, o Neol Pro Mentoria, com conteúdo de controle de verdade para o seu negócio.\n\nÉ só clicar no link abaixo e entrar no grupo:\n'+GRUPO},
+{titulo:'Mensagem 2 — Dor e solução',texto:'Oi, {nome}!\n\nCliente chamando enquanto você atende outra, e você sem poder parar para responder?\n\nCom o Neol Pro, a cliente escolhe o horário pelo seu link, sem marcar duas no mesmo horário e sem agenda de papel.\n\nControle de verdade, direto do celular.'},
+{titulo:'Mensagem 3 — Página de vendas',texto:'{nome}, dá uma olhada nessa página que eu preparei para você conhecer o Neol Pro:\n\nhttps://jraimundonetto-crypto.github.io/neol-pro-vendas/\n\nLá está tudo explicado, do jeitinho que funciona no seu dia a dia.'},
+{titulo:'Mensagem 4 — Teste grátis',texto:'{nome}, você pode testar sem compromisso.\n\nTeste 7 dias grátis, sem cartão:\nhttps://neolpro.netlify.app'},
+{titulo:'Mensagem 5 — Acompanhamento',texto:'Oi, {nome}! Passando para saber se você conseguiu olhar o Neol Pro.\n\nSe quiser, eu te mostro rapidinho como fica sua agenda organizada no celular.'}],
+contatos:[]};
+let estado=JSON.parse(localStorage.getItem('zapfull-estado')||'null')||structuredClone(PADRAO);
+let senhaHash=localStorage.getItem('zapfull-hash')||'';
+let pin='',confirmando='',abaAtual='contatos';
+const cfg=window.ZAPFULL_CONFIG||{};
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('zapfull:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function salvar(){localStorage.setItem('zapfull-estado',JSON.stringify(estado));sincronizar()}
+async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
+let token=localStorage.getItem('zapfull-token')||'';
+async function sincronizar(){if(!token)return;try{await rpc('zap_salvar',{p_token:token,p_dados:estado})}catch(e){console.warn('sync',e)}}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});if(d&&d.contatos){estado=d;localStorage.setItem('zapfull-estado',JSON.stringify(estado))}}catch(e){console.warn('pull',e)}}
+function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
+const teclado=document.getElementById('teclado');
+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
+async function tecla(k){if(k==='')return;if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<6)pin+=k;desenharPin();if(pin.length===6)await confirmarPin()}
+async function confirmarPin(){
+ const h=await sha(pin);
+ if(!senhaHash){
+   if(!confirmando){confirmando=pin;pin='';loginTexto.textContent='Confirme sua senha de 6 números';desenharPin();return}
+   if(confirmando!==pin){loginErro.textContent='As senhas não bateram. Tente de novo.';confirmando='';pin='';loginTexto.textContent='Crie sua senha de 6 números';desenharPin();return}
+   senhaHash=h;localStorage.setItem('zapfull-hash',h);
+   try{const t=await rpc('zap_criar_senha',{p_hash:h});if(t){token=t;localStorage.setItem('zapfull-token',t);await puxar()}}
+   catch(e){try{const t=await rpc('zap_entrar',{p_hash:h});if(t){token=t;localStorage.setItem('zapfull-token',t);await puxar()}}catch(e2){loginErro.textContent='Senha já cadastrada no banco. Use a mesma senha.';senhaHash='';localStorage.removeItem('zapfull-hash');confirmando='';pin='';loginTexto.textContent='Digite sua senha de 6 números';desenharPin();return}}
+   return entrar();
+ }
+ if(h!==senhaHash){loginErro.textContent='Senha errada.';pin='';desenharPin();return}
+ try{const t=await rpc('zap_entrar',{p_hash:h});if(t){token=t;localStorage.setItem('zapfull-token',t);await puxar()}}catch(e){}
+ entrar();
+}
+async function entrar(){login.classList.add('oculto');app.classList.remove('oculto');sessionStorage.setItem('zapfull-dentro','1');render()}
+if(!senhaHash)loginTexto.textContent='Crie sua senha de 6 números';
+desenharPin();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{abaAtual=b.dataset.aba;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
+busca.oninput=render;
+function proxima(c){return c.etapa<estado.mensagens.length?c.etapa:-1}
+function render(){
+ const resp=estado.contatos.filter(c=>c.situacao==='respondeu').length,fech=estado.contatos.filter(c=>c.situacao==='fechou').length;
+ resumo.textContent=estado.contatos.length+' contatos · '+resp+' responderam · '+fech+' fecharam';
+ syncInfo.textContent=cfg.supabaseUrl?'Banco ligado, tudo sincronizado.':'Modo local neste aparelho. Ligue o Supabase no config.js para sincronizar.';
+ const q=busca.value.toLowerCase();
+ lista.innerHTML=estado.contatos.filter(c=>c.nome.toLowerCase().includes(q)).map(c=>{
+  const i=estado.contatos.indexOf(c),p=proxima(c);
+  const bol=estado.mensagens.map((m,j)=>'<span class="bol '+(j<c.etapa?'feita':j===p?'proxima':'')+'">'+(j<c.etapa?'✓':j+1)+'</span>').join('');
+  const est=c.situacao?c.situacao:(p<0?'trilha completa':c.etapa+' de '+estado.mensagens.length+' enviadas');
+  return '<div class="card"><div class="linha"><span class="nome" onclick="opcoes('+i+')">'+c.nome+'</span>'+
+  (p>=0&&!c.situacao?'<button class="enviar" onclick="enviar('+i+')">ENVIAR '+(p+1)+'</button>':'<button class="enviar" disabled>'+(c.situacao||'COMPLETA')+'</button>')+
+  '</div><div class="trilha">'+bol+'<span class="estado">'+est+'</span></div><div id="op'+i+'"></div></div>'}).join('')||'<p class="mini">Nenhum contato ainda. Adicione na aba Gerenciar.</p>';
+ mensagens.innerHTML=estado.mensagens.map((m,i)=>'<div class="msg" id="msg'+i+'"><button class="msgtopo" onclick="document.getElementById(\'msg'+i+'\').classList.toggle(\'aberta\')"><span>'+m.titulo+'</span><span>▾</span></button><div class="msgcorpo"><input type="text" id="tit'+i+'" value="'+m.titulo.replace(/"/g,'&quot;')+'"><textarea id="txt'+i+'">'+m.texto+'</textarea><button class="btn" onclick="salvarMsg('+i+')">Salvar</button><button class="btn perigo" onclick="excluirMsg('+i+')">Excluir mensagem</button></div></div>').join('');
+ gerenciarLista.innerHTML=estado.contatos.map((c,i)=>'<div class="card linha"><span>'+c.nome+'</span><button class="enviar" style="background:#3a1717;color:#fca5a5" onclick="excluirContato('+i+')">Excluir</button></div>').join('');
+}
+window.opcoes=i=>{document.getElementById('op'+i).innerHTML='<div class="acoes"><button onclick="situacao('+i+',\'respondeu\')">Respondeu</button><button onclick="situacao('+i+',\'fechou\')">Fechou</button><button onclick="situacao('+i+',\'não quis\')">Não quis</button><button onclick="situacao('+i+',\'\')">Voltar ao funil</button></div>'};
+window.situacao=(i,s)=>{estado.contatos[i].situacao=s;salvar();render()};
+window.enviar=i=>{const c=estado.contatos[i],p=proxima(c);if(p<0)return;const texto=estado.mensagens[p].texto.replaceAll('{nome}',c.nome.split(' ')[0]);
+ window.open('https://wa.me/'+c.telefone+'?text='+encodeURIComponent(texto),'_blank');c.etapa=p+1;salvar();render()};
+window.salvarMsg=i=>{estado.mensagens[i].titulo=document.getElementById('tit'+i).value;estado.mensagens[i].texto=document.getElementById('txt'+i).value;salvar();render()};
+window.excluirMsg=i=>{if(confirm('Excluir esta mensagem?')){estado.mensagens.splice(i,1);salvar();render()}};
+novaMsg.onclick=()=>{estado.mensagens.push({titulo:'Mensagem '+(estado.mensagens.length+1),texto:'Oi, {nome}!\n\n'});salvar();render()};
+addContato.onclick=()=>{const nome=novoNome.value.trim();let tel=novoTel.value.replace(/\D/g,'');if(!nome||!tel)return alert('Preencha nome e WhatsApp');if(tel.length<=11)tel='55'+tel;estado.contatos.push({nome,telefone:tel,etapa:0,situacao:''});novoNome.value=novoTel.value='';salvar();render()};
+window.excluirContato=i=>{if(confirm('Excluir '+estado.contatos[i].nome+'?')){estado.contatos.splice(i,1);salvar();render()}};
+sair.onclick=()=>{sessionStorage.removeItem('zapfull-dentro');location.reload()};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
