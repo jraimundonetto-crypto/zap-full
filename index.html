@@ -22,20 +22,32 @@ textarea,input[type=text],input[type=tel]{width:100%;background:#0e130f;border:1
 textarea{min-height:170px;white-space:pre-wrap}
 .btn{background:#22c55e;color:#04150a;border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer;width:100%;margin:4px 0}
 .btn.sec{background:#1c2620;color:#d7e5db}.btn.perigo{background:#3a1717;color:#fca5a5}
-#login{max-width:380px;margin:5vh auto;padding:20px;text-align:center}#login .logo{width:152px;height:152px;margin:auto;filter:drop-shadow(0 18px 42px rgba(34,197,94,.35))}#login h1{font-size:30px;letter-spacing:4px}
-.escolha{display:grid;gap:14px;max-width:320px;margin:28px auto 0}.escolha button{border:0;border-radius:18px;padding:20px 16px;font-size:19px;font-weight:900;letter-spacing:1px;cursor:pointer}.escolha small{display:block;font-size:13px;font-weight:600;letter-spacing:0;margin-top:5px;opacity:.85}
-#btnEntrar{background:#22c55e;color:#04150a}#btnCadastrar{background:#1c2620;color:#f2f5f2;border:1px solid #35503e}
-.voltar{background:none;border:0;color:#9fb3a4;font-size:15px;font-weight:700;padding:12px;cursor:pointer}
-.pin{display:flex;gap:8px;justify-content:center;margin:18px 0}.pin i{width:14px;height:14px;border-radius:50%;border:2px solid #35503e}.pin i.cheio{background:#22c55e;border-color:#22c55e}
-.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:auto}
-.teclado button{background:#141a16;border:1px solid #223028;color:#fff;font-size:22px;font-weight:800;border-radius:16px;padding:16px;cursor:pointer}
+#login{max-width:360px;margin:0 auto;padding:9vh 22px 32px;text-align:center}
+#login .logo{width:104px;height:104px;margin:0 auto 16px}
+#login .logo svg{border-radius:26%}
+#login h1{font-size:24px;letter-spacing:3px;margin:0}
+#login .sub{margin:8px 0 0;font-size:14px}
+.escolha{display:grid;gap:10px;max-width:300px;margin:30px auto 0}
+.escolha button{border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.escolha small{display:block;font-size:12px;font-weight:600;letter-spacing:0;margin-top:3px;opacity:.8}
+#btnEntrar{background:#22c55e;color:#04150a}
+#btnCadastrar{background:#161d18;color:#e8f0ea;border:1px solid #2b3a30}
+.voltar{background:none;border:0;color:#9fb3a4;font-size:14px;font-weight:700;padding:10px;cursor:pointer}
+.pin{display:flex;gap:9px;justify-content:center;margin:22px 0 20px}
+.pin i{width:12px;height:12px;border-radius:50%;border:2px solid #35503e}
+.pin i.cheio{background:#22c55e;border-color:#22c55e}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:242px;margin:auto}
+.teclado button{background:#121713;border:1px solid #202a23;color:#f2f5f2;font-size:20px;font-weight:700;border-radius:14px;padding:13px 0;cursor:pointer}
+.teclado button:active{background:#1b2a20}
+#loginErro{color:#c9d6cc;min-height:20px;margin:16px auto 2px;max-width:300px;line-height:1.45}
+#criarNova{max-width:242px;padding:11px 16px;font-size:14px}
 .oculto{display:none!important}.mini{font-size:12px;color:#9fb3a4}
 .acoes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acoes button{background:#1c2620;color:#d7e5db;border:0;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer}
 </style></head><body>
 <section id="login">
- <div class="logo" id="logoLogin"></div><h1 style="margin-top:12px">ZAP FULL</h1>
+ <div class="logo" id="logoLogin"></div><h1>ZAP FULL</h1>
  <div id="escolha">
-  <p class="sub">O que você quer fazer?</p>
+  <p class="sub">Seu funil de vendas no WhatsApp</p>
   <div class="escolha">
    <button id="btnEntrar">ENTRAR<small>Já tenho senha</small></button>
    <button id="btnCadastrar">CADASTRAR CONTA<small>Primeira vez: criar senha</small></button>
@@ -44,9 +56,9 @@ textarea{min-height:170px;white-space:pre-wrap}
  <div id="acesso" class="oculto">
   <p class="sub" id="loginTexto"></p>
   <div class="pin" id="pin"></div><div class="teclado" id="teclado"></div>
-  <p class="mini" id="loginErro" style="color:#fca5a5;min-height:18px"></p>
+  <p class="mini" id="loginErro"></p>
   <button class="voltar" id="voltarEscolha">← Voltar</button><br>
-  <button class="btn sec oculto" id="criarNova" style="max-width:280px">Esqueci minha senha</button>
+  <button class="btn sec oculto" id="criarNova">Esqueci minha senha</button>
   <p class="mini oculto" id="novaSenhaInfo" style="max-width:320px;margin:10px auto;line-height:1.5">Para trocar a senha, entre no app e vá em <b>Gerenciar → Trocar senha</b>. Se você esqueceu a senha, peça para o Muse zerar no banco — aí você cadastra uma nova aqui.</p>
  </div>
 </section>
@@ -121,9 +133,15 @@ async function confirmarPin(){
      if(t){token=t;localStorage.setItem('zapfull-token',t);await puxar()}
      return entrar();
    }catch(e){
-     // Já existe senha no banco: muda para ENTRAR e não volta para criar (sem loop).
-     modo='entrar';
-     mostrarModo('Essa conta já existe. Digite sua senha para entrar.');
+     if(String(e.message||e).includes('senha ja cadastrada')){
+       // Já existe senha no banco: muda para ENTRAR e não volta para criar (sem loop).
+       modo='entrar';
+       mostrarModo('Você já tem senha. Digite a mesma para entrar.');
+     }else{
+       // Erro de verdade (banco/conexão): nunca disfarçar de "conta já existe".
+       console.warn('criar senha',e);
+       mostrarModo('Não deu para cadastrar agora. Confira a internet e tente de novo.');
+     }
      return;
    }
  }
@@ -134,7 +152,9 @@ async function confirmarPin(){
    mostrarModo('Senha errada. Tente de novo.');return;
  }catch(e){
    if(senhaHash&&h===senhaHash)return entrar();
-   mostrarModo('Senha errada. Tente de novo.');return;
+   if(String(e.message||e).includes('senha errada'))mostrarModo('Senha errada. Tente de novo.');
+   else{console.warn('entrar',e);mostrarModo('Não deu para entrar agora. Confira a internet e tente de novo.')}
+   return;
  }
 }
 async function entrar(){login.classList.add('oculto');app.classList.remove('oculto');sessionStorage.setItem('zapfull-dentro','1');render()}
