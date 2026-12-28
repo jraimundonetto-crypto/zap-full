@@ -229,11 +229,20 @@ const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
 logoLogin.innerHTML=LOGO;logoTopo.innerHTML=LOGO;logoInicio.innerHTML=LOGO;
 const GRUPO='https://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2';
 const PADRAO={mensagens:[
-{titulo:'Mensagem 1 — Convite grupo',texto:'Oi, {nome}! Tudo bem?\n\nAqui é José Raimundo Netto, criador do Neol Pro.\n\nCriei um grupo fechado para profissionais da beleza, o Neol Pro Mentoria, com conteúdo de controle de verdade para o seu negócio.\n\nÉ só clicar no link abaixo e entrar no grupo:\n'+GRUPO},
-{titulo:'Mensagem 2 — Dor e solução',texto:'Oi, {nome}!\n\nCliente chamando enquanto você atende outra, e você sem poder parar para responder?\n\nCom o Neol Pro, a cliente escolhe o horário pelo seu link, sem marcar duas no mesmo horário e sem agenda de papel.\n\nControle de verdade, direto do celular.'},
-{titulo:'Mensagem 3 — Página de vendas',texto:'{nome}, dá uma olhada nessa página que eu preparei para você conhecer o Neol Pro:\n\nhttps://jraimundonetto-crypto.github.io/neol-pro-vendas/\n\nLá está tudo explicado, do jeitinho que funciona no seu dia a dia.'},
-{titulo:'Mensagem 4 — Teste grátis',texto:'{nome}, você pode testar sem compromisso.\n\nTeste 7 dias grátis, sem cartão:\nhttps://neolpro.netlify.app'},
-{titulo:'Mensagem 5 — Acompanhamento',texto:'Oi, {nome}! Passando para saber se você conseguiu olhar o Neol Pro.\n\nSe quiser, eu te mostro rapidinho como fica sua agenda organizada no celular.'}],
+{titulo:"Mensagem 1 — Convite grupo Mentoria",texto:"Oi, {nome}! Tudo bem? 👋\n\nAqui é *José Raimundo Netto*, criador do *Neol Pro*.\n\nCriei um grupo fechado para profissionais da beleza, o *Neol Pro Mentoria* 💅\n\nLá eu compartilho conteúdo para você ter *controle de verdade* da sua agenda e do seu negócio, sem perder cliente enquanto atende.\n\nÉ só clicar no link abaixo e entrar no grupo:\nhttps://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2"},
+{titulo:"Mensagem 2 — Conhecer Neol Pro e o criador",texto:"{nome}, quer conhecer mais o *Neol Pro*? 📲\n\nSegue a gente no Instagram, lá tem conteúdo feito para o seu dia a dia:\nhttps://www.instagram.com/neolproapp/\n\nE se quiser conhecer quem criou, eu sou *José Raimundo Netto*:\nhttps://www.instagram.com/joseraimundonetto/"},
+{titulo:"Mensagem 3 — Conteúdo: cliente chamando enquanto atende",texto:"{nome}, olha esse conteúdo que eu preparei para você 💅\n\n*Cliente chamando enquanto você atende outra?*\n\nQuem demora para responder, perde a cliente. Dá uma olhada:\nhttps://www.instagram.com/p/DheCPWNlKPn/"},
+{titulo:"Mensagem 4 — Conteúdo: seu Instagram é seu cartão digital",texto:"{nome}, esse aqui é para você pensar na sua imagem 📸\n\n*Seu Instagram é seu cartão digital.*\n\nQuem entra no seu perfil decide em segundos se confia em você:\nhttps://www.instagram.com/reel/DhcvjfguHsh/"},
+{titulo:"Mensagem 5 — Conteúdo: agenda de papel te prende",texto:"{nome}, agenda de papel ainda te prende? 📒\n\nHorário anotado errado, cliente esquecida e faturamento sem controle.\n\nOlha como fica diferente:\nhttps://www.instagram.com/reel/DhGGpnkuvNW/"},
+{titulo:"Mensagem 6 — Conteúdo: cliente agenda pelo seu link",texto:"{nome}, imagina a cliente escolhendo o horário *sozinha pelo seu link*, sem te chamar no meio do atendimento 📲\n\nOlha esse vídeo:\nhttps://www.instagram.com/reel/DhGG_LUOlUd/"},
+{titulo:"Mensagem 7 — Conteúdo: agenda organizada no celular",texto:"{nome}, sua agenda organizada direto do celular, sem papel e sem bagunça ✅\n\nDá uma olhada:\nhttps://www.instagram.com/reel/DhGJFzZOySv/"},
+{titulo:"Mensagem 8 — Conteúdo: controle de verdade",texto:"{nome}, trabalhar muito não é ter controle 💅\n\n*Controle de verdade* é saber sua agenda, seus horários e quanto faturou no mês.\n\nOlha esse conteúdo:\nhttps://www.instagram.com/p/DhFbGAalJjR/"},
+{titulo:"Mensagem 9 — Conteúdo: agendamento online",texto:"{nome}, olha como o agendamento online facilita o seu dia 📲\n\nMenos mensagem para responder, mais tempo para atender:\nhttps://www.instagram.com/reel/DhEjgY5uIiY/"},
+{titulo:"Mensagem 10 — Conteúdo: sua agenda organizada",texto:"{nome}, esse vídeo mostra a ideia do *Neol Pro* de um jeito simples ✨\n\nSua agenda organizada, sem marcar duas clientes no mesmo horário:\nhttps://www.instagram.com/reel/DhEizOfOhgA/"},
+{titulo:"Mensagem 11 — Destaques: comece aqui / mentoria",texto:"{nome}, se ficou alguma dúvida, olha os *destaques* do nosso Instagram 👀\n\nLá tem conteúdo para você conhecer melhor e tirar dúvidas:\nhttps://www.instagram.com/stories/highlights/18120722459111981/"},
+{titulo:"Mensagem 12 — Destaques: cliente que marca e não aparece",texto:"{nome}, cliente que marca e *não aparece* também bagunça seu dia, né? 😕\n\nOlha esse destaque que eu deixei sobre isso:\nhttps://www.instagram.com/stories/highlights/18139983784677508/"},
+{titulo:"Mensagem 13 — Página de vendas",texto:"{nome}, preparei uma página para você conhecer o *Neol Pro* com calma 💅\n\nLá está tudo explicado, do jeitinho que funciona no seu dia a dia:\n\n👉 https://jraimundonetto-crypto.github.io/neol-pro-vendas/\n\nDá uma olhada e me fala o que achou."},
+{titulo:"Mensagem 14 — Pergunta de persuasão",texto:"{nome}, posso te fazer uma pergunta sincera? 💬\n\nHoje, no seu atendimento, o que mais te atrapalha: *cliente chamando enquanto você atende outra*, *agenda de papel* ou *não saber quanto faturou no mês*?\n\nMe responde aqui, quero entender sua realidade."}],
 contatos:[]};
 let estado=JSON.parse(localStorage.getItem('zapfull-estado')||'null')||structuredClone(PADRAO);
 let senhaHash=localStorage.getItem('zapfull-hash')||'';
@@ -261,7 +270,7 @@ let salvarTimer;function salvar(){clearTimeout(salvarTimer);salvarTimer=setTimeo
 async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
 let token=localStorage.getItem('zapfull-token')||'';
 async function sincronizar(){if(!token)return;try{await rpc('zap_salvar',{p_token:token,p_dados:estado})}catch(e){console.warn('sync',e)}}
-async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});if(d&&d.contatos){estado=d;const mudouIg=garantirInstagram(),mudouObj=garantirObjecoes();localStorage.setItem('zapfull-estado',JSON.stringify(estado));if(mudouIg||mudouObj)sincronizar()}}catch(e){console.warn('pull',e)}}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});if(d&&d.contatos){estado=d;const mudouWhats=garantirWhatsApp(),mudouIg=garantirInstagram(),mudouObj=garantirObjecoes();localStorage.setItem('zapfull-estado',JSON.stringify(estado));if(mudouWhats||mudouIg||mudouObj)sincronizar()}}catch(e){console.warn('pull',e)}}
 function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
 const teclado=document.getElementById('teclado');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
@@ -300,7 +309,7 @@ async function confirmarPin(){
    return;
  }
 }
-async function entrar(){const mudouIg=garantirInstagram(),mudouObj=garantirObjecoes();if(mudouIg||mudouObj)salvar();sessionStorage.setItem('zapfull-dentro','1');mostrarInicio()}
+async function entrar(){const mudouWhats=garantirWhatsApp(),mudouIg=garantirInstagram(),mudouObj=garantirObjecoes();if(mudouWhats||mudouIg||mudouObj)salvar();sessionStorage.setItem('zapfull-dentro','1');mostrarInicio()}
 mostrarEscolha();
 function sairApp(){if(!confirm('Sair do Zap Full?'))return;sessionStorage.removeItem('zapfull-dentro');token='';localStorage.removeItem('zapfull-token');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
@@ -355,10 +364,51 @@ const PADRAO_OBJ=[
 {objecao:'Já uso outro sistema',resposta:'Que bom que você já saiu do papel.\n\nSó pensa numa coisa: hoje você sabe quanto faturou no mês e qual procedimento mais dá dinheiro, direto do celular?\n\nSe não, testa o Neol Pro 7 dias grátis e compara com calma, sem cancelar o outro agora.'},
 {objecao:'Vou pensar',resposta:'Claro, pensa com calma, sem pressão.\n\nSó não deixa para depois o controle da sua agenda, porque cliente perdida enquanto você atende não volta.\n\nSe quiser, testa 7 dias grátis, sem cartão. Aí você decide vendo funcionando no seu dia a dia.'},
 {objecao:'Não tenho tempo agora',resposta:'Entendo, seu dia já é corrido atendendo.\n\nÉ justamente por isso: o Neol Pro é para você não perder cliente enquanto atende e não ficar respondendo horário no meio do atendimento.\n\nComeçar leva poucos minutos, e você testa 7 dias grátis.'},
-{objecao:'Tenho medo de pagar e não usar / golpe',resposta:'Seu medo faz sentido, tem muito golpe por aí.\n\nPor isso você não paga nada para começar: testa 7 dias grátis, sem cartão.\n\nSó continua se fizer sentido para você. Eu sou José Raimundo Netto, criador do Neol Pro, e estou aqui para te ajudar.'}];
+{objecao:'Tenho medo de pagar e não usar / golpe',resposta:'Seu medo faz sentido, tem muito golpe por aí.\n\nPor isso você não paga nada para começar: testa 7 dias grátis, sem cartão.\n\nSó continua se fizer sentido para você. Eu sou José Raimundo Netto, criador do Neol Pro, e estou aqui para te ajudar.'},
+{objecao:"Cliente marca e não aparece",resposta:"Isso dói porque o horário fica perdido e outra cliente poderia ter entrado 😕\n\nCom a agenda organizada no *Neol Pro*, você enxerga seu dia com clareza e consegue se organizar melhor quando isso acontece.\n\nQuer testar 7 dias grátis e ver sua agenda sem bagunça?"},
+{objecao:"Desmarca em cima da hora",resposta:"Desmarcar em cima da hora bagunça o dia inteiro, né? 😕\n\nNo *Neol Pro* sua agenda fica no celular, fácil de olhar e reorganizar, sem caçar anotação no papel.\n\nVocê ganha *controle* para aproveitar melhor os horários que abrem."},
+{objecao:"Cliente sempre atrasa",resposta:"Cliente atrasada empurra todas as outras e o dia vira uma correria ⏰\n\nCom seus horários organizados no *Neol Pro*, você vê o dia inteiro de uma vez e se prepara melhor.\n\nMenos bagunça, mais *controle* do seu atendimento."},
+{objecao:"Esqueço a manutenção da cliente",resposta:"Manutenção esquecida é cliente que some e dinheiro que não volta 💅\n\nNo *Neol Pro* suas clientes e horários ficam organizados no celular, para você acompanhar quem precisa voltar.\n\nVocê para de depender só da memória."},
+{objecao:"Cliente chama fora de hora",resposta:"Cliente chamando à noite e no domingo cansa, né? 📲\n\nCom seu link do *Neol Pro*, ela escolhe um horário livre sem você precisar parar tudo para responder.\n\nVocê atende em paz e mantém sua agenda organizada."},
+{objecao:"Sábado lotado, não dou conta",resposta:"Sábado lotado é bom, mas sem organização vira bagunça 💅\n\nNo *Neol Pro* você vê todos os horários do dia no celular, sem marcar duas no mesmo horário.\n\nMais *controle* justamente no dia que mais fatura."},
+{objecao:"Meu preço é baixo, tenho medo de aumentar",resposta:"Medo de aumentar e perder cliente é real 💬\n\nMas primeiro você precisa saber quanto está faturando e qual procedimento mais dá dinheiro.\n\nO *Neol Pro* mostra seu faturamento do dia, do mês e do ano para você decidir com clareza, não no achismo."},
+{objecao:"A concorrência cobra mais barato",resposta:"Sempre vai ter quem cobra mais barato 😕\n\nO que segura cliente é confiança, organização e atendimento sem bagunça.\n\nCom o *Neol Pro*, sua agenda passa profissionalismo e você não perde cliente por demora para responder."},
+{objecao:"Trabalho muito e não sobra dinheiro",resposta:"Trabalhar o dia inteiro e não ver sobrar desanima demais 💬\n\nO primeiro passo é saber quanto entrou de verdade, sem anotação espalhada.\n\nO *Neol Pro* mostra seu faturamento bruto do dia, do mês e do ano, direto do celular."},
+{objecao:"Não sei quanto faturo no mês",resposta:"Você trabalha, atende, recebe... e no fim do mês não sabe quanto fez? 💅\n\nNo *Neol Pro* o faturamento fica registrado e você vê dia, mês e ano sem fazer conta no papel.\n\nIsso é *controle de verdade*."},
+{objecao:"Perdi minha agenda de papel",resposta:"Perder a agenda de papel é perder cliente, horário e dinheiro junto 😕\n\nNo *Neol Pro* tudo fica guardado no celular, organizado e fácil de achar.\n\nSem depender de caderno nenhum."},
+{objecao:"Marquei duas no mesmo horário",resposta:"Duas clientes no mesmo horário é constrangimento na certa 😬\n\nNo *Neol Pro* os horários ocupados ficam bloqueados para não acontecer de novo.\n\nVocê atende tranquila, sem confusão na porta."},
+{objecao:"Cliente pede desconto toda vez",resposta:"Desconto toda vez come seu faturamento sem você perceber 💬\n\nQuando você sabe quanto fatura e qual procedimento mais dá dinheiro, fica mais fácil segurar seu preço com confiança.\n\nO *Neol Pro* te dá essa clareza no celular."},
+{objecao:"Meu celular é simples / internet ruim",resposta:"Não precisa de celular caro para se organizar 📲\n\nO *Neol Pro* foi feito para ser simples e direto: abrir, ver a agenda e pronto.\n\nTesta 7 dias grátis no seu aparelho e vê como fica, sem compromisso."},
+{objecao:"Já tentei outro sistema e não usei",resposta:"Entendo, sistema complicado a gente abandona mesmo 😕\n\nO *Neol Pro* é diferente: simples, direto e feito para o seu dia a dia, sem tela confusa.\n\nTesta 7 dias grátis e só continua se você usar de verdade."},
+{objecao:"Tenho pouca cliente ainda",resposta:"Com pouca cliente, cada uma que chama vale ouro 💅\n\nSe ela demora para ser respondida enquanto você atende, pode procurar outra.\n\nCom o *Neol Pro*, ela agenda pelo seu link e você não perde quem já te procurou."},
+{objecao:"Cliente quer horário que eu não tenho",resposta:"Quando o horário que ela quer não existe, a conversa trava 📲\n\nCom seu link do *Neol Pro*, ela vê os horários livres e escolhe outro sem ficar indo e voltando no WhatsApp.\n\nVocê economiza tempo e não perde a cliente."},
+{objecao:"Não quero cliente agendando sem falar comigo",resposta:"Você continua no comando, pode ficar tranquila ✅\n\nVocê marca do seu jeito pelo celular, bloqueia os horários que não quer atender e só libera o que fizer sentido.\n\nO link é ajuda, não obrigação."},
+{objecao:"Vou esperar virar o mês",resposta:"Esperar virar o mês é mais um mês de agenda de papel e cliente perdida enquanto atende 💬\n\nVocê pode começar agora sem pagar nada: *7 dias grátis, sem cartão*.\n\nAí decide vendo funcionando, não imaginando."},
+{objecao:"Não confio deixar meus dados / cliente ver minha agenda",resposta:"Sua preocupação faz sentido 🔒\n\nA cliente só vê os horários livres para agendar, não vê nome nem telefone de ninguém.\n\nSua agenda e suas clientes ficam só para você, com *controle* e privacidade."},
+{objecao:"Atendo em casa ou a domicílio, não é salão",resposta:"O *Neol Pro* serve para você também 💅\n\nSua agenda vai no celular para onde você for, sem caderno pesado e sem anotação perdida.\n\nOrganização de profissional, mesmo atendendo em casa."},
+{objecao:"Trabalho no salão de outra pessoa",resposta:"Mesmo no salão de outra pessoa, sua agenda é sua 💅\n\nNo *Neol Pro* seus horários, clientes e faturamento ficam organizados no seu celular, separados e claros.\n\nVocê sabe exatamente quanto está fazendo."},
+{objecao:"Não tenho cartão para pagar",resposta:"Não precisa de cartão para começar ✅\n\nVocê testa *7 dias grátis, sem cartão*. Se continuar, o mensal é R$ 19,90 no Pix, sem cobrança automática surpresa.\n\nVocê decide com calma."},
+{objecao:"Preciso falar com minha sócia / equipe",resposta:"Fala com ela com calma, sem pressão 💬\n\nMostra a página do *Neol Pro* para ela ver como funciona no dia a dia.\n\nE vocês podem testar 7 dias grátis antes de decidir qualquer coisa."},
+{objecao:"Cliente não responde a confirmação",resposta:"Cliente que não responde deixa você sem saber se o horário é dela mesmo 😕\n\nCom a agenda organizada no *Neol Pro*, você enxerga o dia com clareza e decide melhor onde encaixar outra cliente.\n\nMenos horário preso, mais *controle*."},
+{objecao:"Encaixe bagunça meu dia inteiro",resposta:"Encaixe atrás de encaixe vira um dia impossível ⏰\n\nNo *Neol Pro* você vê os horários livres e ocupados de uma vez, sem marcar em cima de outra cliente.\n\nVocê ajuda quem pode, sem bagunçar quem já estava marcada."},
+{objecao:"Procedimento demora e atrasa a próxima",resposta:"Procedimento longo atrasa a próxima e a cliente já chega irritada 😬\n\nCom a agenda organizada no *Neol Pro*, você enxerga o dia inteiro e distribui melhor os horários.\n\nMenos correria, mais profissionalismo."},
+{objecao:"Cliente fez e não pagou",resposta:"Cliente que faz e não paga é prejuízo e constrangimento 💬\n\nNo plano pago do *Neol Pro*, quem não pagou fica marcada em vermelho, com cobrança pelo WhatsApp e controle do que você tem a receber.\n\nVocê não fica só na memória nem na vergonha de cobrar."}];
+function garantirWhatsApp(){
+ if(!Array.isArray(estado.contatos))estado.contatos=[];
+ if(estado.versaoWhats===2&&Array.isArray(estado.mensagens)&&estado.mensagens.length)return false;
+ // Sequência aprovada de 14 mensagens: troca os textos sem apagar contatos nem bolinhas já marcadas.
+ estado.mensagens=structuredClone(PADRAO.mensagens);
+ for(const c of estado.contatos){if(typeof c.etapa!=='number'||c.etapa<0)c.etapa=0;if(c.etapa>estado.mensagens.length)c.etapa=estado.mensagens.length}
+ estado.versaoWhats=2;
+ return true;
+}
 function garantirObjecoes(){
- if(Array.isArray(estado.objecoes))return false;
- estado.objecoes=structuredClone(PADRAO_OBJ);
+ if(!Array.isArray(estado.objecoes)){estado.objecoes=structuredClone(PADRAO_OBJ);estado.versaoObj=2;return true}
+ if(estado.versaoObj===2)return false;
+ const existentes=new Set(estado.objecoes.map(o=>String(o.objecao||'').trim().toLowerCase()));
+ let mudou=false;
+ for(const o of PADRAO_OBJ)if(!existentes.has(o.objecao.trim().toLowerCase())){estado.objecoes.push(structuredClone(o));mudou=true}
+ estado.versaoObj=2;
  return true;
 }
 function garantirInstagram(){
@@ -387,7 +437,7 @@ function garantirInstagram(){
 function esc(t){return String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 let pendenteSeguir='';let filtroIg='todos';let abaIgAtual='profissionais';
 function mostrarInicio(){
- garantirInstagram();garantirObjecoes();
+ garantirWhatsApp();garantirInstagram();garantirObjecoes();
  login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');inicio.classList.remove('oculto');
  const seg=estado.instagram.filter(p=>p.seguiu).length;
  resumoWhats.textContent=estado.contatos.length+' contatos no funil';
