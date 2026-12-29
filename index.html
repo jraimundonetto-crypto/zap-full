@@ -166,6 +166,9 @@ nav{background:rgba(13,18,15,.82);backdrop-filter:blur(16px);border-top:1px soli
 #clientes .btn{background:linear-gradient(135deg,#f6c453,#d99a16);color:#241a00}
 #clientes .btn.sec{background:#2a2110;color:#f3e2b3}
 #clientes .busca:focus{border-color:#d99a16;outline:none}
+.selo{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.selo.pago{background:rgba(37,211,102,.18);color:#4be38a}
+.selo.vencido{background:rgba(255,90,90,.16);color:#ff8a8a}
 .tipoCliente.neolpro{background:linear-gradient(135deg,#c2184f,#7a1030 58%,#3d0e22)}
 .tipoCliente.pagode{background:linear-gradient(135deg,#f59e0b,#b45309 58%,#451a03)}
 .tipoCliente.parcerias{background:linear-gradient(135deg,#2f7bff,#1d4ed8 58%,#172554)}
@@ -561,8 +564,9 @@ function garantirClientes(){
   if(!Array.isArray(g.clientes)){g.clientes=[];mudou=true}
   if(!Array.isArray(g.mensagens)){g.mensagens=t.id==='neolpro'?clonar(MSG_CLIENTE_NEOLPRO):[];mudou=true}
   g.mensagens=g.mensagens.filter(m=>m&&typeof m==='object').map((m,i)=>({titulo:txt(m.titulo)||('Mensagem '+(i+1)),texto:txt(m.texto)}));
-  g.clientes=g.clientes.filter(c=>c&&typeof c==='object').map(c=>({nome:txt(c.nome)||'Sem nome',telefone:txt(c.telefone).replace(/\D/g,''),handle:txt(c.handle).replace(/^@/,'').trim(),link:txt(c.link),obs:txt(c.obs),enviadas:Array.isArray(c.enviadas)?[...new Set(c.enviadas.map(x=>num(x)).filter(x=>x<g.mensagens.length))]:[],sel:Math.min(num(c.sel),Math.max(0,g.mensagens.length-1))}));
+  g.clientes=g.clientes.filter(c=>c&&typeof c==='object').map(c=>({nome:txt(c.nome)||'Sem nome',telefone:txt(c.telefone).replace(/\D/g,''),handle:txt(c.handle).replace(/^@/,'').trim(),link:txt(c.link),obs:txt(c.obs),enviadas:Array.isArray(c.enviadas)?[...new Set(c.enviadas.map(x=>num(x)).filter(x=>x<g.mensagens.length))]:[],sel:Math.min(num(c.sel),Math.max(0,g.mensagens.length-1)),origem:txt(c.origem),origemId:txt(c.origemId),statusPlano:txt(c.statusPlano),plano:txt(c.plano),pagoAte:txt(c.pagoAte)}));
  }
+ if(!Array.isArray(raiz.syncNeolproExcluidos)){raiz.syncNeolproExcluidos=[];mudou=true}
  if(raiz.versaoClientes!==1){raiz.versaoClientes=1;mudou=true}
  return mudou;
 }
@@ -607,7 +611,26 @@ async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;co
 let token='';
 let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
 function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes()}catch(e){console.warn('tela',e)}}
-async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
+let syncNeolEm=0,syncNeolRodando=false;
+async function sincronizarNeolPro(){
+ if(!token||!cfg.supabaseUrl||syncNeolRodando)return;
+ if(Date.now()-syncNeolEm<5*60*1000)return;
+ syncNeolRodando=true;syncNeolEm=Date.now();
+ try{
+  clearTimeout(salvarTimer);
+  const r=await fetch(cfg.supabaseUrl+'/functions/v1/sincronizar-neolpro',{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({token})});
+  if(!r.ok)return; // funcao ainda nao publicada/segredo pendente: app segue normal
+  const d=await r.json();
+  if(d&&d.dados&&adotarRaiz(d.dados)){
+   let mudou=false;
+   for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}
+   atualizarTelaAtual();
+   if(mudou)sincronizar();
+  }
+ }catch(e){console.warn('sync neolpro',e)}
+ finally{syncNeolRodando=false}
+}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar();sincronizarNeolPro()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
 function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
 const teclado=document.getElementById('teclado');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
@@ -967,7 +990,7 @@ window.addEventListener('focus',()=>{
 
 let tipoClienteAtual=null,abaClientes='clientes',editandoCliente=-1,buscaClienteTimer;
 function grupoCliente(){garantirClientes();return tipoClienteAtual?raiz.clientes[tipoClienteAtual]:null}
-window.abrirClientes=()=>{garantirClientes();tipoClienteAtual=null;abaClientes='clientes';login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.remove('oculto');renderClientes();window.scrollTo(0,0)};
+window.abrirClientes=()=>{garantirClientes();sincronizarNeolPro();tipoClienteAtual=null;abaClientes='clientes';login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.remove('oculto');renderClientes();window.scrollTo(0,0)};
 window.abrirTipoCliente=id=>{if(!TIPOS_CLIENTE.some(t=>t.id===id))return;tipoClienteAtual=id;abaClientes='clientes';editandoCliente=-1;formCliente.classList.add('oculto');buscaCliente.value='';renderClientes();window.scrollTo(0,0)};
 voltarClientes.onclick=()=>{if(tipoClienteAtual){tipoClienteAtual=null;abaClientes='clientes';renderClientes();window.scrollTo(0,0)}else mostrarInicio()};
 function trocarAbaClientes(aba){if(!tipoClienteAtual&&aba==='mensagens')return;abaClientes=aba;renderClientes();window.scrollTo(0,0)}
@@ -1002,7 +1025,7 @@ function renderClientes(){
  listaClientes.innerHTML=filtrados.map(([c,i])=>{
   const sel=g.mensagens.length?Math.min(c.sel||0,g.mensagens.length-1):-1;
   const bol=g.mensagens.map((m,j)=>'<button type="button" class="bol cli'+(c.enviadas.includes(j)?' enviada':'')+(j===sel?' selecionada':'')+'" onclick="selecionarBolinha('+i+','+j+')" aria-label="Mensagem '+(j+1)+'">'+(j+1)+'</button>').join('');
-  return '<div class="card"><div class="nome">'+esc(c.nome)+'</div>'+
+  return '<div class="card"><div class="nome">'+esc(c.nome)+(c.origem==='neolpro'?(c.statusPlano==='vencido'?' <span class="selo vencido">Plano vencido</span>':' <span class="selo pago">Neol Pro pago</span>'):'')+'</div>'+
   (c.handle?'<a class="handle" href="https://www.instagram.com/'+esc(c.handle)+'/" target="_blank" rel="noopener">@'+esc(c.handle)+'</a>':'')+
   (c.obs?'<div class="infoIg">'+esc(c.obs)+'</div>':'')+
   (g.mensagens.length?'<div class="trilha">'+bol+'<span class="estado">'+esc(g.mensagens[sel].titulo)+'</span></div>'+
@@ -1025,7 +1048,7 @@ salvarCliente.onclick=()=>{const g=grupoCliente();if(!g)return;const nome=cliNom
  const dados={nome,telefone:tel,handle,link:cliLink.value.trim(),obs:cliObs.value.trim()};
  if(editandoCliente>=0&&g.clientes[editandoCliente])Object.assign(g.clientes[editandoCliente],dados);else g.clientes.unshift(Object.assign({enviadas:[],sel:0},dados));
  editandoCliente=-1;formCliente.classList.add('oculto');buscaCliente.value='';salvar();renderClientes()};
-window.excluirCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c)return;if(confirm('Excluir '+c.nome+' de Meus Clientes?')){g.clientes.splice(i,1);salvar();renderClientes()}};
+window.excluirCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c)return;if(confirm('Excluir '+c.nome+' de Meus Clientes?')){if(c.origem==='neolpro'&&c.origemId){garantirClientes();if(!raiz.syncNeolproExcluidos.includes(c.origemId))raiz.syncNeolproExcluidos.push(c.origemId)}g.clientes.splice(i,1);salvar();renderClientes()}};
 window.salvarMsgCliente=i=>{const g=grupoCliente();if(!g||!g.mensagens[i])return;g.mensagens[i].titulo=document.getElementById('titCli'+i).value.trim()||('Mensagem '+(i+1));g.mensagens[i].texto=document.getElementById('txtCli'+i).value;salvar();renderClientes()};
 window.excluirMsgCliente=i=>{const g=grupoCliente();if(!g||!g.mensagens[i])return;if(confirm('Excluir esta mensagem?')){g.mensagens.splice(i,1);for(const c of g.clientes){c.enviadas=c.enviadas.filter(x=>x!==i).map(x=>x>i?x-1:x);c.sel=Math.max(0,Math.min(c.sel,g.mensagens.length-1))}salvar();renderClientes()}};
 novaMsgCliente.onclick=()=>{const g=grupoCliente();if(!g)return;g.mensagens.push({titulo:'Mensagem '+(g.mensagens.length+1),texto:'Oi, {nome}!\\n\\n'});salvar();renderClientes();const el=document.getElementById('msgCli'+(g.mensagens.length-1));if(el){el.classList.add('aberta');el.scrollIntoView({behavior:'smooth'})}};
