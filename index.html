@@ -609,7 +609,20 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 let salvarTimer;function salvar(){clearTimeout(salvarTimer);salvarTimer=setTimeout(()=>{sincronizar()},700)}
 async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
 let token='';
-const GRACA_MS=4*60*1000;function guardarSessao(){try{if(token)localStorage.setItem('zapfull-sessao',JSON.stringify({token,em:Date.now()}))}catch(e){}}function limparSessao(){try{localStorage.removeItem('zapfull-sessao');localStorage.removeItem('zapfull-token')}catch(e){}}document.addEventListener('visibilitychange',()=>{if(document.hidden)guardarSessao()});window.addEventListener('pagehide',guardarSessao);setInterval(()=>{if(token&&!document.hidden)guardarSessao()},30000);
+const GRACA_MS=4*60*1000;
+let navPendente=null,navPronta=false,rolagemRestaurar=0,ocultoEm=0;
+function telaAtualNome(){if(!inicio.classList.contains('oculto'))return 'inicio';if(!projeto.classList.contains('oculto'))return 'projeto';if(!app.classList.contains('oculto'))return 'whats';if(!instagram.classList.contains('oculto'))return 'instagram';if(!objecoes.classList.contains('oculto'))return 'objecoes';if(!clientes.classList.contains('oculto'))return 'clientes';return 'inicio'}
+function capturarNavegacao(){
+ if(!navPronta)return navPendente;
+ try{return {tela:telaAtualNome(),projeto:projetoAtual,abaWhats:abaAtual,abaIg:abaIgAtual,filtroIg:filtroIg,abaClientes:abaClientes,tipoCliente:tipoClienteAtual,busca:busca.value,buscaIg:buscaIg.value,buscaObj:buscaObj.value,buscaCliente:buscaCliente.value,limiteWhats:limiteWhats,limiteGerenciar:limiteGerenciar,limiteIg:limiteIg,limiteObj:limiteObj,objAberta:objAberta,pendenteSeguir:window.pendenteSeguir||'',rolagem:Math.round(Math.max(rolagemRestaurar||0,window.scrollY||0))}}catch(e){return navPendente}
+}
+function guardarSessao(){try{if(token)localStorage.setItem('zapfull-sessao',JSON.stringify({token:token,em:Date.now(),nav:capturarNavegacao()}))}catch(e){}}
+function limparSessao(){navPendente=null;try{localStorage.removeItem('zapfull-sessao');localStorage.removeItem('zapfull-token')}catch(e){}}
+function sessaoDentroDaGraca(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');return !!(token&&s&&s.token===token&&Date.now()-s.em<GRACA_MS)}catch(e){return false}}
+function travarPorGraca(){token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Digite sua senha de 6 números para entrar de novo.')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ocultoEm=Date.now();guardarSessao()}else if(token&&ocultoEm&&Date.now()-ocultoEm>=GRACA_MS){travarPorGraca()}else if(token){guardarSessao()}});
+window.addEventListener('pagehide',guardarSessao);
+setInterval(()=>{if(token&&!document.hidden)guardarSessao()},30000);
 let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
 function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes()}catch(e){console.warn('tela',e)}}
 let syncNeolEm=0,syncNeolRodando=false;
@@ -631,7 +644,7 @@ async function sincronizarNeolPro(){
  }catch(e){console.warn('sync neolpro',e)}
  finally{syncNeolRodando=false}
 }
-async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar();sincronizarNeolPro()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar();sincronizarNeolPro()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
 function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
 const teclado=document.getElementById('teclado');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
@@ -648,7 +661,7 @@ async function confirmarPinInterno(){
    if(confirmando!==pin){mostrarModo('As senhas não bateram. Tente de novo.');return}
    try{const t=await rpc('zap_criar_senha',{p_hash:h});
      modo='entrar';
-     if(t){token=t;guardarSessao();puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()})}
+     if(t){token=t;guardarSessao();puxar().then(()=>{atualizarTelaAtual();restaurarRolagem()})}
      return entrar();
    }catch(e){
      if(String(e.message||e).includes('senha ja cadastrada')){
@@ -665,7 +678,7 @@ async function confirmarPinInterno(){
  }
  // ENTRAR: confere a senha no banco a cada abertura; nada fica logado no aparelho.
  try{const t=await rpc('zap_entrar',{p_hash:h});
-   if(t){token=t;guardarSessao();puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()});return entrar()}
+   if(t){token=t;guardarSessao();puxar().then(()=>{atualizarTelaAtual();restaurarRolagem()});return entrar()}
    mostrarModo('Senha errada. Tente de novo.');return;
  }catch(e){
    if(String(e.message||e).includes('senha errada'))mostrarModo('Senha errada. Tente de novo.');
@@ -674,7 +687,7 @@ async function confirmarPinInterno(){
  }
 }
 async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');inicio.classList.remove('oculto')}}
-(function restaurarSessao(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');if(s&&s.token&&Date.now()-s.em<GRACA_MS){token=s.token;guardarSessao();entrar();puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()});return}limparSessao()}catch(e){limparSessao()}mostrarEscolha()})();
+(function restaurarSessao(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');if(s&&s.token&&Date.now()-s.em<GRACA_MS){token=s.token;navPendente=(s.nav&&typeof s.nav==='object')?s.nav:null;if(navPendente&&PROJETOS.some(pr=>pr.id===navPendente.projeto))projetoAtual=navPendente.projeto;entrar();puxar().then(()=>{concluirPendenteSeguir();atualizarTelaAtual();restaurarRolagem();guardarSessao();setTimeout(()=>{rolagemRestaurar=0},1000)});return}limparSessao()}catch(e){limparSessao()}mostrarEscolha()})();
 function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();try{localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('#app nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 function moverParaFimDaFila(lista,i){const item=lista.splice(i,1)[0];if(item)lista.push(item);return item}
@@ -983,11 +996,12 @@ function trocarAbaIg(aba){abaIgAtual=aba;
 }
 document.querySelectorAll('#navIg button').forEach(b=>b.onclick=()=>{if(b.dataset.igaba==='sair')return sairApp();trocarAbaIg(b.dataset.igaba)});
 window.alternarSeguiu=i=>{if(!estado.instagram[i])return;estado.instagram[i].seguiu=!estado.instagram[i].seguiu;salvar();renderIg()};
-window.addEventListener('focus',()=>{
+function concluirPendenteSeguir(){
  if(!window.pendenteSeguir)return;
  const p=estado.instagram.find(x=>x.handle===window.pendenteSeguir);window.pendenteSeguir='';
  if(p&&!p.seguiu){p.seguiu=true;salvar();if(!instagram.classList.contains('oculto'))renderIg()}
-});
+}
+window.addEventListener('focus',()=>{if(token&&ocultoEm&&Date.now()-ocultoEm>=GRACA_MS)return travarPorGraca();concluirPendenteSeguir()});
 
 let tipoClienteAtual=null,abaClientes='clientes',editandoCliente=-1,buscaClienteTimer;
 function grupoCliente(){garantirClientes();return tipoClienteAtual?raiz.clientes[tipoClienteAtual]:null}
@@ -1058,6 +1072,52 @@ window.excluirMsgCliente=i=>{const g=grupoCliente();if(!g||!g.mensagens[i])retur
 novaMsgCliente.onclick=()=>{const g=grupoCliente();if(!g)return;g.mensagens.push({titulo:'Mensagem '+(g.mensagens.length+1),texto:'Oi, {nome}!\\n\\n'});salvar();renderClientes();const el=document.getElementById('msgCli'+(g.mensagens.length-1));if(el){el.classList.add('aberta');el.scrollIntoView({behavior:'smooth'})}};
 
 
-window.addEventListener('pageshow',e=>{if(e.persisted){token='';puxado=false;zerarEstado();migracoesFeitas=false;app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}});
+function restaurarRolagem(){if(!rolagemRestaurar)return;const y=rolagemRestaurar;requestAnimationFrame(()=>window.scrollTo(0,y))}
+function aplicarNavegacao(nav){
+ if(!nav||typeof nav!=='object')return;
+ if(PROJETOS.some(pr=>pr.id===nav.projeto)){if(raiz&&raiz.projetos)raiz.projetos[projetoAtual]=estado;projetoAtual=nav.projeto;estado=raiz.projetos[projetoAtual]}
+ normalizarEstado();garantirClientes();
+ busca.value=typeof nav.busca==='string'?nav.busca:'';buscaIg.value=typeof nav.buscaIg==='string'?nav.buscaIg:'';
+ buscaObj.value=typeof nav.buscaObj==='string'?nav.buscaObj:'';buscaCliente.value=typeof nav.buscaCliente==='string'?nav.buscaCliente:'';
+ if(['todos','seguindo','naosegue'].includes(nav.filtroIg))filtroIg=nav.filtroIg;
+ limiteWhats=Math.max(40,Number(nav.limiteWhats)||40);limiteGerenciar=Math.max(40,Number(nav.limiteGerenciar)||40);
+ limiteIg=Math.max(40,Number(nav.limiteIg)||40);limiteObj=Math.max(12,Number(nav.limiteObj)||12);
+ objAberta=(typeof nav.objAberta==='number')?nav.objAberta:null;
+ window.pendenteSeguir=typeof nav.pendenteSeguir==='string'?nav.pendenteSeguir:'';
+ rolagemRestaurar=Math.max(0,Number(nav.rolagem)||0);
+ login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');
+ app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');
+ if(nav.tela==='whats'){
+  abaAtual=['contatos','mensagens','gerenciar'].includes(nav.abaWhats)?nav.abaWhats:'contatos';
+  document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x.dataset.aba===abaAtual));
+  ['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));
+  app.classList.remove('oculto');render();
+ }else if(nav.tela==='instagram'){
+  abaIgAtual=['profissionais','mensagens','gerenciar'].includes(nav.abaIg)?nav.abaIg:'profissionais';
+  document.querySelectorAll('#navIg button').forEach(x=>x.classList.toggle('ativo',x.dataset.igaba===abaIgAtual));
+  ['profissionais','mensagens','gerenciar'].forEach(a=>document.getElementById('ig-aba-'+a).classList.toggle('oculto',a!==abaIgAtual));
+  instagram.classList.remove('oculto');renderIg();
+ }else if(nav.tela==='objecoes'){
+  objecoes.classList.remove('oculto');renderObj();
+ }else if(nav.tela==='clientes'){
+  tipoClienteAtual=TIPOS_CLIENTE.some(t=>t.id===nav.tipoCliente)?nav.tipoCliente:null;
+  abaClientes=(tipoClienteAtual&&nav.abaClientes==='mensagens')?'mensagens':'clientes';
+  clientes.classList.remove('oculto');renderClientes();
+ }else if(nav.tela==='projeto'){
+  mostrarProjeto();rolagemRestaurar=0;return;
+ }else{
+  mostrarInicio();rolagemRestaurar=0;return;
+ }
+ restaurarRolagem();
+}
+navPronta=true;
+if(token&&navPendente){aplicarNavegacao(navPendente)}
+window.addEventListener('pageshow',e=>{
+ if(!e.persisted)return;
+ // Voltou do Instagram/WhatsApp com a pagina guardada na memoria:
+ // dentro dos 4 minutos fica exatamente onde parou; passou, pede a senha.
+ if(token&&sessaoDentroDaGraca()){concluirPendenteSeguir();guardarSessao();return}
+ if(token)travarPorGraca();
+});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
 </script></body></html>
