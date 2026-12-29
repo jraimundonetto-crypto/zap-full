@@ -379,7 +379,7 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
   <div class="escolha">
    <button id="btnEntrar">ENTRAR<small>Já tenho senha</small></button>
    <button id="btnCadastrar">CADASTRAR CONTA<small>Primeira vez: crie sua senha de 6 números</small></button>
-  </div><p class="notaSenha">A senha é pedida em toda abertura.</p>
+  </div><p class="notaSenha">Senha pedida ao abrir; voltando em até 4 minutos, continua aberto.</p>
  </div>
  <div id="acesso" class="oculto">
   <p class="sub" id="loginTexto"></p>
@@ -585,7 +585,7 @@ function adotarRaiz(d){
 }
 function zerarEstado(){projetoAtual='neolpro';raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};garantirClientes();estado=raiz.projetos.neolpro;tipoClienteAtual=null;abaClientes='clientes'}
 // Confidencial: limpa sessões/dados de versões antigas e exige senha a cada abertura.
-try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}
+try{localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado')}catch(e){}
 let pin='',confirmando='',abaAtual='contatos',migracoesFeitas=false;
 let modo='';
 function mostrarEscolha(){
@@ -609,6 +609,7 @@ async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncod
 let salvarTimer;function salvar(){clearTimeout(salvarTimer);salvarTimer=setTimeout(()=>{sincronizar()},700)}
 async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
 let token='';
+const GRACA_MS=4*60*1000;function guardarSessao(){try{if(token)localStorage.setItem('zapfull-sessao',JSON.stringify({token,em:Date.now()}))}catch(e){}}function limparSessao(){try{localStorage.removeItem('zapfull-sessao');localStorage.removeItem('zapfull-token')}catch(e){}}document.addEventListener('visibilitychange',()=>{if(document.hidden)guardarSessao()});window.addEventListener('pagehide',guardarSessao);setInterval(()=>{if(token&&!document.hidden)guardarSessao()},30000);
 let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
 function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes()}catch(e){console.warn('tela',e)}}
 let syncNeolEm=0,syncNeolRodando=false;
@@ -647,7 +648,7 @@ async function confirmarPinInterno(){
    if(confirmando!==pin){mostrarModo('As senhas não bateram. Tente de novo.');return}
    try{const t=await rpc('zap_criar_senha',{p_hash:h});
      modo='entrar';
-     if(t){token=t;puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()})}
+     if(t){token=t;guardarSessao();puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()})}
      return entrar();
    }catch(e){
      if(String(e.message||e).includes('senha ja cadastrada')){
@@ -664,7 +665,7 @@ async function confirmarPinInterno(){
  }
  // ENTRAR: confere a senha no banco a cada abertura; nada fica logado no aparelho.
  try{const t=await rpc('zap_entrar',{p_hash:h});
-   if(t){token=t;puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()});return entrar()}
+   if(t){token=t;guardarSessao();puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()});return entrar()}
    mostrarModo('Senha errada. Tente de novo.');return;
  }catch(e){
    if(String(e.message||e).includes('senha errada'))mostrarModo('Senha errada. Tente de novo.');
@@ -673,8 +674,8 @@ async function confirmarPinInterno(){
  }
 }
 async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');inicio.classList.remove('oculto')}}
-mostrarEscolha();
-function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;try{localStorage.removeItem('zapfull-token');localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado');sessionStorage.removeItem('zapfull-dentro')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
+(function restaurarSessao(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');if(s&&s.token&&Date.now()-s.em<GRACA_MS){token=s.token;guardarSessao();entrar();puxar().then(()=>{if(!inicio.classList.contains('oculto'))mostrarInicio()});return}limparSessao()}catch(e){limparSessao()}mostrarEscolha()})();
+function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();try{localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('#app nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 function moverParaFimDaFila(lista,i){const item=lista.splice(i,1)[0];if(item)lista.push(item);return item}
 // Fila por etapa: quem ainda não recebeu a mensagem 1 fica no topo; quem já recebeu
