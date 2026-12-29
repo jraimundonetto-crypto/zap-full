@@ -1028,7 +1028,7 @@ function renderClientes(){
   const bol=g.mensagens.map((m,j)=>'<button type="button" class="bol cli'+(c.enviadas.includes(j)?' enviada':'')+(j===sel?' selecionada':'')+'" onclick="selecionarBolinha('+i+','+j+')" aria-label="Mensagem '+(j+1)+'">'+(j+1)+'</button>').join('');
   const nomes='<button type="button" onclick="selecionarBolinha('+i+',-1)">Nenhuma mensagem selecionada</button>'+g.mensagens.map((m,j)=>'<button type="button" onclick="selecionarBolinha('+i+','+j+')">'+esc(m.titulo)+'</button>').join('');
   return '<div class="card">'+
-  (g.mensagens.length?'<button type="button" class="barraMsg" onclick="document.getElementById(\'nomesCli'+i+'\').classList.toggle(\'aberta\')"><span>'+esc(g.mensagens[sel].titulo)+'</span><span>▾</span></button><div class="listaNomes" id="nomesCli'+i+'">'+nomes+'</div><div class="trilha">'+bol+'</div>':'')+
+  (g.mensagens.length?'<button type="button" class="barraMsg" onclick="document.getElementById(\'nomesCli'+i+'\').classList.toggle(\'aberta\')"><span>'+(sel>=0?esc(g.mensagens[sel].titulo):'Nenhuma mensagem selecionada')+'</span><span>▾</span></button><div class="listaNomes" id="nomesCli'+i+'">'+nomes+'</div><div class="trilha">'+bol+'</div>':'')+
   '<div class="nome">'+esc(c.nome)+(c.origem==='neolpro'?(c.statusPlano==='vencido'?' <span class="selo vencido">Plano vencido</span>':' <span class="selo pago">Neol Pro pago</span>'):'')+'</div>'+
   (c.handle?'<a class="handle" href="https://www.instagram.com/'+esc(c.handle)+'/" target="_blank" rel="noopener">@'+esc(c.handle)+'</a>':'')+
   (c.obs?'<div class="infoIg">'+esc(c.obs)+'</div>':'')+
