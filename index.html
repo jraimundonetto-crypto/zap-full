@@ -371,6 +371,34 @@ main{padding-bottom:118px}
 :root{color-scheme:dark}
 html,body{background-color:#070907}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#070907;pointer-events:none;z-index:39}
+
+/* v43: campo Instagram (segue de volta) no layout do Zap Full.
+   Card igual aos projetos; lista simples aprovada: nome, @ embaixo,
+   selinho verde/vermelho e botao pequeno de deixar de seguir ao lado. */
+.proj.instagramConta{background:linear-gradient(135deg,#833ab4 0%,#c13584 35%,#e1306c 62%,#f77737 88%,#fcaf45 100%);box-shadow:0 10px 26px rgba(225,48,108,.38)}
+#igContas>header{position:sticky;top:0;z-index:30;background:rgba(7,9,7,.97);padding:14px 16px 10px}
+#igContas header h1{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);-webkit-background-clip:text;background-clip:text;color:transparent}
+#igContas .busca:focus{border-color:#d62976;outline:none}
+#listaContasIg{margin-top:6px}
+#listaContasIg .area{height:96px;min-height:96px}
+#filtrosIgConta button[data-filtro="eusigo"].ativo{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff;border-color:transparent}
+#filtrosIgConta button[data-filtro="segue"].ativo{background:#17301f;color:#4ade80;border-color:#2f6b3e}
+#filtrosIgConta button[data-filtro="naosegue"].ativo{background:#3a1717;color:#fca5a5;border-color:#8a2a2a}
+#igContas .card{padding:12px 14px;margin:0 0 9px}
+#igContas .card.segue{border-color:rgba(74,222,128,.35);background:linear-gradient(160deg,rgba(34,197,94,.10),rgba(34,197,94,.02))}
+#igContas .card.naosegue{border-color:rgba(248,113,113,.40);background:linear-gradient(160deg,rgba(220,38,38,.12),rgba(220,38,38,.02))}
+#igContas .nome{font-size:16px;cursor:default}
+.linhaHandle{display:flex;align-items:center;gap:8px;margin-top:3px;flex-wrap:wrap}
+.linhaHandle .handle{color:#e879b8}
+.selo.voltou{background:#17301f;color:#4ade80;border:1px solid #2f6b3e}
+.selo.naovoltou{background:#3a1717;color:#fca5a5;border:1px solid #8a2a2a}
+.btnDeixarSeguir{margin-left:auto;flex:none;height:34px;display:inline-flex;align-items:center;text-decoration:none;border-radius:999px;padding:0 13px;font-weight:800;font-size:12.5px;white-space:nowrap;cursor:pointer;background:transparent;color:#f0a8b8;border:1px solid #6b2a3a}
+.btnDeixarSeguir:active{transform:scale(.96)}
+#igContas .card.naosegue .btnDeixarSeguir{background:#dc2626;color:#fff;border-color:#dc2626}
+#avisoIgConta{display:flex;align-items:center;gap:10px;background:#241a20;border:1px solid #3d2230;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;line-height:1.4}
+#avisoIgConta span{flex:1;min-width:0}
+#avisoIgConta button{flex:none;background:#17301f;color:#4ade80;border:1px solid #2f6b3e;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer}
+#avisoIgConta button.fecharAviso{background:transparent;color:#9fb3a4;border-color:#334036;padding:8px 11px}
 </style></head><body>
 <section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP <span>FULL</span></h1><span class="central">Central de funis</span>
@@ -509,6 +537,24 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
 <button data-cliaba="sair" class="sair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sair</button>
 </nav>
 </div>
+<div id="igContas" class="oculto">
+<header><button class="voltarTopo" id="voltarIgContas">← Voltar</button><h1>Instagram</h1></header>
+<p class="sub" id="resumoIgContas"></p>
+<main>
+ <section id="igc-contas"><div class="areas" id="listaContasIg"></div></section>
+ <section id="igc-lista" class="oculto">
+  <div id="avisoIgConta" class="oculto"></div>
+  <input class="busca" id="buscaIgConta" placeholder="Buscar nome ou @">
+  <div class="filtrosIg" id="filtrosIgConta">
+   <button data-filtro="eusigo" class="ativo">Eu sigo</button>
+   <button data-filtro="segue">Segue de volta</button>
+   <button data-filtro="naosegue">Não me segue</button>
+  </div>
+  <div id="listaPessoasIgConta"></div>
+  <p class="mini" id="atualizadoIgConta" style="text-align:center;margin-top:14px"></p>
+ </section>
+</main>
+</div>
 <script src="config.js"></script>
 <script>
 const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="38%" r="85%"><stop offset="0%" stop-color="#191a20"/><stop offset="58%" stop-color="#0c0d10"/><stop offset="100%" stop-color="#060607"/></radialGradient><linearGradient id="raio" gradientUnits="userSpaceOnUse" x1="300" y1="72" x2="215" y2="440"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#ffffff"/><stop offset="55%" stop-color="#25d366"/><stop offset="80%" stop-color="#e1306c"/><stop offset="100%" stop-color="#f77737"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><polygon points="315,72 165,300 245,300 205,440 365,205 278,205" fill="url(#raio)"/></svg>';
@@ -546,6 +592,56 @@ const TIPOS_CLIENTE=[
  {id:'parcerias',nome:'Cliente Parcerias',desc:'Lojas e parceiros'},
  {id:'palestras',nome:'Cliente Palestras',desc:'Palestras motivacionais'},
  {id:'outro',nome:'Outro',desc:'Outros clientes'}];
+// v43: campo Instagram — quem ele segue x quem segue de volta, nas 3 contas.
+// Os dados vivem em raiz.instagramContas e sao atualizados pelo Muse no banco
+// (ver INSTAGRAM-CONTAS.md). O app so le, marca deixar-de-seguir e salva de volta
+// pelo mesmo zap_salvar de sempre: nenhuma chamada nova, velocidade igual.
+const CONTAS_IG=[
+ {id:'pessoal',nome:'Pessoal',handle:'joseraimundonetto',desc:'Seu Instagram pessoal'},
+ {id:'oideus',nome:'Oi Deus',handle:'oideusoficiall',desc:'Instagram do Oi Deus'},
+ {id:'neolpro',nome:'Neol Pro',handle:'neolproapp',desc:'Instagram do Neol Pro'}];
+let contaIgAtual=null,filtroIgConta='eusigo',limiteIgConta=60,ultimaRemovidaIg=null,buscaIgContaTimer;
+window.pendenteDeixarSeguir=null;
+function limparHandleIg(v){return txt(v).trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/^@/,'').split(/[/?#]/)[0].replace(/[^A-Za-z0-9._]/g,'')}
+function igContasVazio(){const contas={};for(const c of CONTAS_IG)contas[c.id]={handle:c.handle,atualizadoEm:'',pessoas:[]};return {versao:1,contas}}
+function garantirIgContas(){
+ let mudou=false;
+ if(!raiz.instagramContas||typeof raiz.instagramContas!=='object'||Array.isArray(raiz.instagramContas)){raiz.instagramContas=igContasVazio();return true}
+ const ic=raiz.instagramContas;
+ if(!ic.contas||typeof ic.contas!=='object'||Array.isArray(ic.contas)){ic.contas={};mudou=true}
+ if(ic.versao!==1){ic.versao=1;mudou=true}
+ for(const c of CONTAS_IG){
+  let g=ic.contas[c.id];
+  if(!g||typeof g!=='object'||Array.isArray(g)){g=ic.contas[c.id]={handle:c.handle,atualizadoEm:'',pessoas:[]};mudou=true;continue}
+  const handleConta=limparHandleIg(g.handle)||c.handle;
+  if(g.handle!==handleConta){g.handle=handleConta;mudou=true}
+  if(typeof g.atualizadoEm!=='string'){g.atualizadoEm=txt(g.atualizadoEm);mudou=true}
+  if(!Array.isArray(g.pessoas)){g.pessoas=[];mudou=true;continue}
+  const vistos=new Set(),limpas=[];
+  for(const p of g.pessoas){
+   if(!p||typeof p!=='object'||Array.isArray(p)){mudou=true;continue}
+   const handle=limparHandleIg(p.handle);
+   if(!handle){mudou=true;continue}
+   const chave=handle.toLowerCase();
+   if(vistos.has(chave)){mudou=true;continue}
+   vistos.add(chave);
+   const segue=p.segueDeVolta===true||p.segue_de_volta===true;
+   const nome=txt(p.nome).trim()||handle;
+   const desde=txt(p.desde||p.seguindoDesde);
+   const protegido=p.protegido===true;
+   if(p.handle!==handle||p.nome!==nome||p.segueDeVolta!==segue||('segue_de_volta' in p)||p.desde!==desde||('seguindoDesde' in p)||p.protegido!==protegido)mudou=true;
+   // Espalha o original para nunca apagar campo que o Muse tenha gravado.
+   const copia=Object.assign({},p,{nome,handle,segueDeVolta:segue,desde,protegido});
+   delete copia.segue_de_volta;delete copia.seguindoDesde;
+   limpas.push(copia);
+  }
+  if(limpas.length!==g.pessoas.length)mudou=true;
+  g.pessoas=limpas;
+ }
+ return mudou;
+}
+function grupoContaIg(id){garantirIgContas();return (id&&raiz.instagramContas.contas[id])||null}
+function contagemContaIg(id){const g=grupoContaIg(id);const pessoas=g?g.pessoas:[];const segue=pessoas.filter(p=>p.segueDeVolta).length;return {total:pessoas.length,segue,naoSegue:pessoas.length-segue,atualizadoEm:g?g.atualizadoEm:''}}
 const MSG_CLIENTE_NEOLPRO=[
 {titulo:'Mensagem padrão do WhatsApp Business',texto:'Oi! Obrigada por chamar 💅\n\nPara agendar seu horário, é só clicar no link abaixo e escolher o melhor dia e horário para você:\n{link}\n\nQualquer dúvida, me chama aqui.'},
 {titulo:'Boas-vindas',texto:'Oi, {nome}! Seja bem-vinda ao Neol Pro 💅\n\nAqui é José Raimundo Netto. Qualquer dúvida no uso, me chama aqui que eu te ajudo.'},
@@ -578,12 +674,12 @@ function adotarRaiz(d){
  else raiz={versaoProjetos:1,projetos:{neolpro:d}};
  if(!raiz.projetos||typeof raiz.projetos!=='object')raiz.projetos={};
  for(const pr of PROJETOS)if(!raiz.projetos[pr.id]||typeof raiz.projetos[pr.id]!=='object'||Array.isArray(raiz.projetos[pr.id]))raiz.projetos[pr.id]=pr.id==='neolpro'?clonar(PADRAO):projetoVazio();
- garantirClientes();
+ garantirClientes();garantirIgContas();
  if(!PROJETOS.some(pr=>pr.id===projetoAtual))projetoAtual='neolpro';
  estado=raiz.projetos[projetoAtual];
  return true;
 }
-function zerarEstado(){projetoAtual='neolpro';raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};garantirClientes();estado=raiz.projetos.neolpro;tipoClienteAtual=null;abaClientes='clientes'}
+function zerarEstado(){projetoAtual='neolpro';raiz={versaoProjetos:1,projetos:{neolpro:clonar(PADRAO),lojas:projetoVazio(),show:projetoVazio(),palestras:projetoVazio()}};garantirClientes();garantirIgContas();estado=raiz.projetos.neolpro;tipoClienteAtual=null;abaClientes='clientes';contaIgAtual=null;filtroIgConta='eusigo';window.pendenteDeixarSeguir=null;ultimaRemovidaIg=null}
 // Confidencial: limpa sessões/dados de versões antigas e exige senha a cada abertura.
 try{localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado')}catch(e){}
 let pin='',confirmando='',abaAtual='contatos',migracoesFeitas=false;
@@ -611,20 +707,20 @@ async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;co
 let token='';
 const GRACA_MS=4*60*1000;
 let navPendente=null,navPronta=false,rolagemRestaurar=0,ocultoEm=0;
-function telaAtualNome(){if(!inicio.classList.contains('oculto'))return 'inicio';if(!projeto.classList.contains('oculto'))return 'projeto';if(!app.classList.contains('oculto'))return 'whats';if(!instagram.classList.contains('oculto'))return 'instagram';if(!objecoes.classList.contains('oculto'))return 'objecoes';if(!clientes.classList.contains('oculto'))return 'clientes';return 'inicio'}
+function telaAtualNome(){if(!inicio.classList.contains('oculto'))return 'inicio';if(!projeto.classList.contains('oculto'))return 'projeto';if(!app.classList.contains('oculto'))return 'whats';if(!instagram.classList.contains('oculto'))return 'instagram';if(!objecoes.classList.contains('oculto'))return 'objecoes';if(!clientes.classList.contains('oculto'))return 'clientes';if(!igContas.classList.contains('oculto'))return 'igContas';return 'inicio'}
 function capturarNavegacao(){
  if(!navPronta)return navPendente;
- try{return {tela:telaAtualNome(),projeto:projetoAtual,abaWhats:abaAtual,abaIg:abaIgAtual,filtroIg:filtroIg,abaClientes:abaClientes,tipoCliente:tipoClienteAtual,busca:busca.value,buscaIg:buscaIg.value,buscaObj:buscaObj.value,buscaCliente:buscaCliente.value,limiteWhats:limiteWhats,limiteGerenciar:limiteGerenciar,limiteIg:limiteIg,limiteObj:limiteObj,objAberta:objAberta,pendenteSeguir:window.pendenteSeguir||'',rolagem:Math.round(Math.max(rolagemRestaurar||0,window.scrollY||0))}}catch(e){return navPendente}
+ try{return {tela:telaAtualNome(),projeto:projetoAtual,abaWhats:abaAtual,abaIg:abaIgAtual,filtroIg:filtroIg,abaClientes:abaClientes,tipoCliente:tipoClienteAtual,busca:busca.value,buscaIg:buscaIg.value,buscaObj:buscaObj.value,buscaCliente:buscaCliente.value,limiteWhats:limiteWhats,limiteGerenciar:limiteGerenciar,limiteIg:limiteIg,limiteObj:limiteObj,objAberta:objAberta,pendenteSeguir:window.pendenteSeguir||'',contaIg:contaIgAtual,filtroIgConta:filtroIgConta,buscaIgConta:buscaIgConta.value,limiteIgConta:limiteIgConta,pendenteDeixarSeguir:window.pendenteDeixarSeguir||null,rolagem:Math.round(Math.max(rolagemRestaurar||0,window.scrollY||0))}}catch(e){return navPendente}
 }
 function guardarSessao(){try{if(token)localStorage.setItem('zapfull-sessao',JSON.stringify({token:token,em:Date.now(),nav:capturarNavegacao()}))}catch(e){}}
 function limparSessao(){navPendente=null;try{localStorage.removeItem('zapfull-sessao');localStorage.removeItem('zapfull-token')}catch(e){}}
 function sessaoDentroDaGraca(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');return !!(token&&s&&s.token===token&&Date.now()-s.em<GRACA_MS)}catch(e){return false}}
-function travarPorGraca(){token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Digite sua senha de 6 números para entrar de novo.')}
+function travarPorGraca(){token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Digite sua senha de 6 números para entrar de novo.')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ocultoEm=Date.now();guardarSessao()}else if(token&&ocultoEm&&Date.now()-ocultoEm>=GRACA_MS){travarPorGraca()}else if(token){guardarSessao()}});
 window.addEventListener('pagehide',guardarSessao);
 setInterval(()=>{if(token&&!document.hidden)guardarSessao()},30000);
 let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
-function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes()}catch(e){console.warn('tela',e)}}
+function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes();else if(!igContas.classList.contains('oculto'))renderIgContas()}catch(e){console.warn('tela',e)}}
 let syncNeolEm=0,syncNeolRodando=false;
 async function sincronizarNeolPro(){
  if(!token||!cfg.supabaseUrl||syncNeolRodando)return;
@@ -637,14 +733,14 @@ async function sincronizarNeolPro(){
   const d=await r.json();
   if(d&&d.dados&&adotarRaiz(d.dados)){
    let mudou=false;
-   for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}
+   for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes,garantirIgContas]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}
    atualizarTelaAtual();
    if(mudou)sincronizar();
   }
  }catch(e){console.warn('sync neolpro',e)}
  finally{syncNeolRodando=false}
 }
-async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar();sincronizarNeolPro()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
+async function puxar(){if(!token)return;try{const d=await rpc('zap_dados',{p_token:token});puxado=true;if(adotarRaiz(d)){migracoesFeitas=false;let mudou=false;for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes,garantirIgContas]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true;atualizarTelaAtual();if(mudou)sincronizar();sincronizarNeolPro()}}catch(e){console.warn('pull',e);if(String(e.message||e).includes('sessao invalida')){token='';puxado=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Sua sessão venceu. Digite sua senha para entrar de novo.')}}}
 function desenharPin(){pinEl=document.getElementById('pin');pinEl.innerHTML=[0,1,2,3,4,5].map(i=>'<i class="'+(i<pin.length?'cheio':'')+'"></i>').join('')}
 const teclado=document.getElementById('teclado');
 [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>tecla(k);teclado.appendChild(b)});
@@ -687,9 +783,9 @@ async function confirmarPinInterno(){
    return;
  }
 }
-async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');inicio.classList.remove('oculto')}}
-(function restaurarSessao(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');if(s&&s.token&&Date.now()-s.em<GRACA_MS){token=s.token;navPendente=(s.nav&&typeof s.nav==='object')?s.nav:null;if(navPendente&&PROJETOS.some(pr=>pr.id===navPendente.projeto))projetoAtual=navPendente.projeto;entrar();puxar().then(()=>{concluirPendenteSeguir();atualizarTelaAtual();restaurarRolagem();guardarSessao();setTimeout(()=>{rolagemRestaurar=0},1000)});return}limparSessao()}catch(e){limparSessao()}mostrarEscolha()})();
-function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();try{localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
+async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes,garantirIgContas]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');igContas.classList.add('oculto');inicio.classList.remove('oculto')}}
+(function restaurarSessao(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');if(s&&s.token&&Date.now()-s.em<GRACA_MS){token=s.token;navPendente=(s.nav&&typeof s.nav==='object')?s.nav:null;if(navPendente&&PROJETOS.some(pr=>pr.id===navPendente.projeto))projetoAtual=navPendente.projeto;entrar();puxar().then(()=>{concluirPendenteSeguir();concluirPendenteDeixarSeguir();atualizarTelaAtual();restaurarRolagem();guardarSessao();setTimeout(()=>{rolagemRestaurar=0},1000)});return}limparSessao()}catch(e){limparSessao()}mostrarEscolha()})();
+function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();try{localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('#app nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 function moverParaFimDaFila(lista,i){const item=lista.splice(i,1)[0];if(item)lista.push(item);return item}
 // Fila por etapa: quem ainda não recebeu a mensagem 1 fica no topo; quem já recebeu
@@ -858,9 +954,12 @@ const ICONES_TIPO={neolpro:'M13 2 4 14h6l-1 8 9-12h-6l1-8Z',pagode:'M9 18V5l12-2
 const ICONES_PROJ={neolpro:'M13 2 4 14h6l-1 8 9-12h-6l1-8Z',lojas:'M4 7l1.2-3h13.6L20 7 M4 7v13h16V7 M4 7h16 M9.5 20v-5.5h5V20',show:'M9 18V5l12-2v13 M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0',palestras:'M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3Z M19 10v2a7 7 0 0 1-14 0v-2 M12 19v3'};
 function mostrarInicio(){
  if(!migracoesFeitas){try{garantirWhatsApp()}catch(e){console.warn(e)}try{garantirInstagram()}catch(e){console.warn(e)}try{garantirObjecoes()}catch(e){console.warn(e)}migracoesFeitas=true}normalizarEstado();
- garantirClientes();login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');projeto.classList.add('oculto');inicio.classList.remove('oculto');
+ garantirClientes();garantirIgContas();login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');projeto.classList.add('oculto');inicio.classList.remove('oculto');
  const totalClientes=TIPOS_CLIENTE.reduce((a,t)=>a+raiz.clientes[t.id].clientes.length,0);
- listaProjetos.innerHTML=PROJETOS.map(pr=>'<button class="area proj '+pr.id+'" onclick="abrirProjeto(\''+pr.id+'\')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+ICONES_PROJ[pr.id]+'"/></svg></span><span><b>'+esc(pr.nome)+'</b><small>'+esc(pr.desc)+' · '+contagemProjeto(pr.id)+'</small></span><span class="seta">›</span></button>').join('')+'<button class="area proj clientes" onclick="abrirClientes()"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z"/></svg></span><span><b>Meus Clientes</b><small>'+(totalClientes===0?'Clientes por tipo, com mensagens prontas':totalClientes+' cliente'+(totalClientes===1?'':'s')+' · mensagens prontas')+'</small></span><span class="seta">›</span></button>';
+ const igTotais=CONTAS_IG.map(c=>contagemContaIg(c.id));
+ const igTotal=igTotais.reduce((a,x)=>a+x.total,0),igNaoSegue=igTotais.reduce((a,x)=>a+x.naoSegue,0);
+ listaProjetos.innerHTML=PROJETOS.map(pr=>'<button class="area proj '+pr.id+'" onclick="abrirProjeto(\''+pr.id+'\')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+ICONES_PROJ[pr.id]+'"/></svg></span><span><b>'+esc(pr.nome)+'</b><small>'+esc(pr.desc)+' · '+contagemProjeto(pr.id)+'</small></span><span class="seta">›</span></button>').join('')+'<button class="area proj clientes" onclick="abrirClientes()"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9L12 2.5Z"/></svg></span><span><b>Meus Clientes</b><small>'+(totalClientes===0?'Clientes por tipo, com mensagens prontas':totalClientes+' cliente'+(totalClientes===1?'':'s')+' · mensagens prontas')+'</small></span><span class="seta">›</span></button>'
+ +'<button class="area proj instagramConta" onclick="abrirIgContas()"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.25" fill="#fff" stroke="none"/></svg></span><span><b>Instagram</b><small>'+(igTotal===0?'Quem segue de volta nas suas 3 contas':igTotal+' eu sigo · '+igNaoSegue+' não me segue'+(igNaoSegue===1?'':'m'))+'</small></span><span class="seta">›</span></button>';
  window.scrollTo(0,0);
 }
 window.abrirProjeto=id=>{
@@ -874,16 +973,16 @@ function mostrarProjeto(){
  normalizarEstado();
  const pr=PROJETOS.find(x=>x.id===projetoAtual)||PROJETOS[0];
  nomeProjeto.textContent=pr.nome.toUpperCase();
- login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.remove('oculto');
+ login.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.remove('oculto');
  const seg=estado.instagram.filter(p=>p.seguiu).length;
  resumoWhats.textContent=estado.contatos.length+' contatos no funil';
  resumoInsta.textContent=estado.instagram.length+(projetoAtual==='neolpro'?' profissionais · ':' contatos · ')+seg+' já segue';
  resumoObjecoes.textContent=estado.objecoes.length+' respostas prontas para copiar';
  window.scrollTo(0,0);
 }
-abrirWhats.onclick=()=>{projeto.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');app.classList.remove('oculto');render();window.scrollTo(0,0)};
-abrirInsta.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');instagram.classList.remove('oculto');renderIg();window.scrollTo(0,0)};
-abrirObjecoes.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');clientes.classList.add('oculto');objecoes.classList.remove('oculto');renderObj();window.scrollTo(0,0)};
+abrirWhats.onclick=()=>{projeto.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');app.classList.remove('oculto');render();window.scrollTo(0,0)};
+abrirInsta.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');instagram.classList.remove('oculto');renderIg();window.scrollTo(0,0)};
+abrirObjecoes.onclick=()=>{projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');objecoes.classList.remove('oculto');renderObj();window.scrollTo(0,0)};
 let limiteObj=12,objAberta=null,buscaObjTimer;buscaObj.oninput=()=>{clearTimeout(buscaObjTimer);buscaObjTimer=setTimeout(()=>{limiteObj=12;objAberta=null;renderObj()},160)};window.maisObj=()=>{limiteObj+=18;renderObj()};window.alternarObj=i=>{objAberta=objAberta===i?null:i;renderObj()};
 function renderObj(){
  if(!migracoesFeitas){try{garantirObjecoes()}catch(e){console.warn(e)}}normalizarEstado();
@@ -1002,11 +1101,11 @@ function concluirPendenteSeguir(){
  const p=estado.instagram.find(x=>x.handle===window.pendenteSeguir);window.pendenteSeguir='';
  if(p&&!p.seguiu){p.seguiu=true;salvar();if(!instagram.classList.contains('oculto'))renderIg()}
 }
-window.addEventListener('focus',()=>{if(token&&ocultoEm&&Date.now()-ocultoEm>=GRACA_MS)return travarPorGraca();concluirPendenteSeguir()});
+window.addEventListener('focus',()=>{if(token&&ocultoEm&&Date.now()-ocultoEm>=GRACA_MS)return travarPorGraca();concluirPendenteSeguir();concluirPendenteDeixarSeguir()});
 
 let tipoClienteAtual=null,abaClientes='clientes',editandoCliente=-1,buscaClienteTimer;
 function grupoCliente(){garantirClientes();return tipoClienteAtual?raiz.clientes[tipoClienteAtual]:null}
-window.abrirClientes=()=>{garantirClientes();sincronizarNeolPro();tipoClienteAtual=null;abaClientes='clientes';login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.remove('oculto');renderClientes();window.scrollTo(0,0)};
+window.abrirClientes=()=>{garantirClientes();sincronizarNeolPro();tipoClienteAtual=null;abaClientes='clientes';login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');igContas.classList.add('oculto');clientes.classList.remove('oculto');renderClientes();window.scrollTo(0,0)};
 window.abrirTipoCliente=id=>{if(!TIPOS_CLIENTE.some(t=>t.id===id))return;tipoClienteAtual=id;abaClientes='clientes';editandoCliente=-1;formCliente.classList.add('oculto');buscaCliente.value='';renderClientes();window.scrollTo(0,0)};
 voltarClientes.onclick=()=>{if(tipoClienteAtual){tipoClienteAtual=null;abaClientes='clientes';renderClientes();window.scrollTo(0,0)}else mostrarInicio()};
 function trocarAbaClientes(aba){if(!tipoClienteAtual&&aba==='mensagens')return;abaClientes=aba;renderClientes();window.scrollTo(0,0)}
@@ -1073,12 +1172,87 @@ window.excluirMsgCliente=i=>{const g=grupoCliente();if(!g||!g.mensagens[i])retur
 novaMsgCliente.onclick=()=>{const g=grupoCliente();if(!g)return;g.mensagens.push({titulo:'Mensagem '+(g.mensagens.length+1),texto:'Oi, {nome}!\\n\\n'});salvar();renderClientes();const el=document.getElementById('msgCli'+(g.mensagens.length-1));if(el){el.classList.add('aberta');el.scrollIntoView({behavior:'smooth'})}};
 
 
+// v43: campo Instagram — 3 contas, segue de volta x nao me segue.
+window.abrirIgContas=()=>{garantirIgContas();contaIgAtual=null;login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.remove('oculto');renderIgContas();window.scrollTo(0,0)};
+window.abrirContaIg=id=>{if(!CONTAS_IG.some(c=>c.id===id))return;contaIgAtual=id;filtroIgConta='eusigo';limiteIgConta=60;buscaIgConta.value='';renderIgContas();window.scrollTo(0,0)};
+voltarIgContas.onclick=()=>{if(contaIgAtual){contaIgAtual=null;renderIgContas();window.scrollTo(0,0)}else mostrarInicio()};
+buscaIgConta.oninput=()=>{clearTimeout(buscaIgContaTimer);buscaIgContaTimer=setTimeout(()=>{limiteIgConta=60;renderIgContas()},180)};
+document.querySelectorAll('#filtrosIgConta button').forEach(b=>b.onclick=()=>{filtroIgConta=b.dataset.filtro;limiteIgConta=60;renderIgContas()});
+window.maisIgConta=()=>{limiteIgConta+=60;renderIgContas()};
+function dataHoraBR(iso){if(!iso)return '';const d=new Date(iso);if(isNaN(d))return txt(iso);return d.toLocaleDateString('pt-BR')+' às '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}
+function renderIgContas(){
+ garantirIgContas();
+ if(!contaIgAtual){
+  resumoIgContas.textContent='Toque numa conta para ver quem segue de volta';
+  document.getElementById('igc-contas').classList.remove('oculto');
+  document.getElementById('igc-lista').classList.add('oculto');
+  listaContasIg.innerHTML=CONTAS_IG.map(c=>{const n=contagemContaIg(c.id);const g=grupoContaIg(c.id);
+   const sub=n.total===0?'@'+esc(g.handle)+' · aguardando atualização':'@'+esc(g.handle)+' · '+n.total+' eu sigo · '+n.segue+' segue de volta · '+n.naoSegue+' não me segue'+(n.naoSegue===1?'':'m');
+   return '<button class="area proj instagramConta" onclick="abrirContaIg(\''+c.id+'\')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.25" fill="#fff" stroke="none"/></svg></span><span><b>'+esc(c.nome)+'</b><small>'+sub+'</small></span><span class="seta">›</span></button>'}).join('');
+  return;
+ }
+ const conta=CONTAS_IG.find(c=>c.id===contaIgAtual),g=grupoContaIg(contaIgAtual),n=contagemContaIg(contaIgAtual);
+ resumoIgContas.textContent=conta.nome+' · @'+g.handle+' · '+n.total+' eu sigo · '+n.segue+' segue de volta · '+n.naoSegue+' não me segue'+(n.naoSegue===1?'':'m');
+ document.getElementById('igc-contas').classList.add('oculto');
+ document.getElementById('igc-lista').classList.remove('oculto');
+ if(ultimaRemovidaIg&&ultimaRemovidaIg.conta===contaIgAtual){
+  avisoIgConta.classList.remove('oculto');
+  avisoIgConta.innerHTML='<span>Você deixou de seguir <b>@'+esc(ultimaRemovidaIg.pessoa.handle)+'</b>.</span><button onclick="desfazerDeixarSeguirIg()">Desfazer</button><button class="fecharAviso" onclick="fecharAvisoIg()" aria-label="Fechar aviso">✕</button>';
+ }else{avisoIgConta.classList.add('oculto');avisoIgConta.innerHTML=''}
+ document.querySelectorAll('#filtrosIgConta button').forEach(b=>{
+  b.classList.toggle('ativo',b.dataset.filtro===filtroIgConta);
+  b.textContent=b.dataset.filtro==='eusigo'?'Eu sigo '+n.total:b.dataset.filtro==='segue'?'Segue de volta '+n.segue:'Não me segue '+n.naoSegue;
+ });
+ const q=buscaIgConta.value.toLowerCase().trim();
+ const filtradas=g.pessoas.filter(p=>(filtroIgConta==='eusigo'||(filtroIgConta==='segue'?p.segueDeVolta:!p.segueDeVolta))&&(!q||p.nome.toLowerCase().includes(q)||p.handle.toLowerCase().includes(q)))
+  .slice().sort((a,b)=>((a.segueDeVolta?1:0)-(b.segueDeVolta?1:0))||a.nome.localeCompare(b.nome,'pt-BR'));
+ const mostrar=filtradas.slice(0,limiteIgConta);
+ listaPessoasIgConta.innerHTML=mostrar.map(p=>
+  '<div class="card '+(p.segueDeVolta?'segue':'naosegue')+'"><div class="nome">'+esc(p.nome)+'</div>'+
+  '<div class="linhaHandle"><a class="handle" href="https://www.instagram.com/'+esc(p.handle)+'/" target="_blank" rel="noopener">@'+esc(p.handle)+'</a>'+
+  '<span class="selo '+(p.segueDeVolta?'voltou':'naovoltou')+'">'+(p.segueDeVolta?'Segue de volta ✓':'Não me segue')+'</span>'+
+  (p.protegido?'':'<a class="btnDeixarSeguir" href="https://www.instagram.com/'+esc(p.handle)+'/" target="_blank" rel="noopener" onclick="deixarDeSeguirIg(\''+contaIgAtual+'\',\''+esc(p.handle)+'\')">Deixar de seguir</a>')+
+  '</div></div>').join('')
+  +(filtradas.length>mostrar.length?'<button class="btn sec" onclick="maisIgConta()">Mostrar mais ('+mostrar.length+' de '+filtradas.length+')</button>':'')
+  +(filtradas.length?'':'<p class="vazio">'+(n.total===0?'Nenhuma pessoa aqui ainda.<br>O Muse atualiza esta lista para você.':'Nenhuma pessoa encontrada aqui.')+'</p>');
+ atualizadoIgConta.textContent=n.atualizadoEm?'Atualizado pelo Muse em '+dataHoraBR(n.atualizadoEm):'';
+}
+// Clicou em Deixar de seguir: abre o perfil no Instagram; ao voltar para o
+// Zap Full (dentro dos 4 minutos), a pessoa sai da lista, com Desfazer.
+window.deixarDeSeguirIg=(conta,handle)=>{window.pendenteDeixarSeguir={conta:conta,handle:handle};guardarSessao()};
+function concluirPendenteDeixarSeguir(){
+ const pend=window.pendenteDeixarSeguir;
+ if(!pend||typeof pend!=='object'||!pend.handle)return;
+ if(token&&!puxado)return; // dados ainda nao chegaram: nao perder a marcacao
+ window.pendenteDeixarSeguir=null;
+ const g=grupoContaIg(pend.conta);if(!g)return;
+ const i=g.pessoas.findIndex(p=>p.handle.toLowerCase()===String(pend.handle).toLowerCase());
+ if(i<0)return;
+ const pessoa=g.pessoas.splice(i,1)[0];
+ ultimaRemovidaIg={conta:pend.conta,pessoa:pessoa,indice:i};
+ salvar();
+ if(!igContas.classList.contains('oculto'))renderIgContas();
+}
+window.desfazerDeixarSeguirIg=()=>{
+ if(!ultimaRemovidaIg)return;
+ const g=grupoContaIg(ultimaRemovidaIg.conta);
+ if(g&&!g.pessoas.some(p=>p.handle.toLowerCase()===ultimaRemovidaIg.pessoa.handle.toLowerCase()))
+  g.pessoas.splice(Math.min(ultimaRemovidaIg.indice,g.pessoas.length),0,ultimaRemovidaIg.pessoa);
+ ultimaRemovidaIg=null;salvar();renderIgContas();
+};
+window.fecharAvisoIg=()=>{ultimaRemovidaIg=null;renderIgContas()};
+
 function restaurarRolagem(){if(!rolagemRestaurar)return;const y=rolagemRestaurar;requestAnimationFrame(()=>window.scrollTo(0,y))}
 function aplicarNavegacao(nav){
  if(!nav||typeof nav!=='object')return;
  if(PROJETOS.some(pr=>pr.id===nav.projeto)){if(raiz&&raiz.projetos)raiz.projetos[projetoAtual]=estado;projetoAtual=nav.projeto;estado=raiz.projetos[projetoAtual]}
- normalizarEstado();garantirClientes();
+ normalizarEstado();garantirClientes();garantirIgContas();
  busca.value=typeof nav.busca==='string'?nav.busca:'';buscaIg.value=typeof nav.buscaIg==='string'?nav.buscaIg:'';
+ buscaIgConta.value=typeof nav.buscaIgConta==='string'?nav.buscaIgConta:'';
+ contaIgAtual=CONTAS_IG.some(c=>c.id===nav.contaIg)?nav.contaIg:null;
+ if(['eusigo','segue','naosegue'].includes(nav.filtroIgConta))filtroIgConta=nav.filtroIgConta;
+ limiteIgConta=Math.max(60,Number(nav.limiteIgConta)||60);
+ window.pendenteDeixarSeguir=(nav.pendenteDeixarSeguir&&typeof nav.pendenteDeixarSeguir==='object'&&typeof nav.pendenteDeixarSeguir.handle==='string'&&CONTAS_IG.some(c=>c.id===nav.pendenteDeixarSeguir.conta))?nav.pendenteDeixarSeguir:null;
  buscaObj.value=typeof nav.buscaObj==='string'?nav.buscaObj:'';buscaCliente.value=typeof nav.buscaCliente==='string'?nav.buscaCliente:'';
  if(['todos','seguindo','naosegue'].includes(nav.filtroIg))filtroIg=nav.filtroIg;
  limiteWhats=Math.max(40,Number(nav.limiteWhats)||40);limiteGerenciar=Math.max(40,Number(nav.limiteGerenciar)||40);
@@ -1087,7 +1261,7 @@ function aplicarNavegacao(nav){
  window.pendenteSeguir=typeof nav.pendenteSeguir==='string'?nav.pendenteSeguir:'';
  rolagemRestaurar=Math.max(0,Number(nav.rolagem)||0);
  login.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');
- app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');
+ app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');igContas.classList.add('oculto');
  if(nav.tela==='whats'){
   abaAtual=['contatos','mensagens','gerenciar'].includes(nav.abaWhats)?nav.abaWhats:'contatos';
   document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x.dataset.aba===abaAtual));
@@ -1104,6 +1278,8 @@ function aplicarNavegacao(nav){
   tipoClienteAtual=TIPOS_CLIENTE.some(t=>t.id===nav.tipoCliente)?nav.tipoCliente:null;
   abaClientes=(tipoClienteAtual&&nav.abaClientes==='mensagens')?'mensagens':'clientes';
   clientes.classList.remove('oculto');renderClientes();
+ }else if(nav.tela==='igContas'){
+  igContas.classList.remove('oculto');renderIgContas();
  }else if(nav.tela==='projeto'){
   mostrarProjeto();rolagemRestaurar=0;return;
  }else{
@@ -1117,7 +1293,7 @@ window.addEventListener('pageshow',e=>{
  if(!e.persisted)return;
  // Voltou do Instagram/WhatsApp com a pagina guardada na memoria:
  // dentro dos 4 minutos fica exatamente onde parou; passou, pede a senha.
- if(token&&sessaoDentroDaGraca()){concluirPendenteSeguir();guardarSessao();return}
+ if(token&&sessaoDentroDaGraca()){concluirPendenteSeguir();concluirPendenteDeixarSeguir();guardarSessao();return}
  if(token)travarPorGraca();
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
