@@ -564,7 +564,7 @@ function garantirClientes(){
   if(!Array.isArray(g.clientes)){g.clientes=[];mudou=true}
   if(!Array.isArray(g.mensagens)){g.mensagens=t.id==='neolpro'?clonar(MSG_CLIENTE_NEOLPRO):[];mudou=true}
   g.mensagens=g.mensagens.filter(m=>m&&typeof m==='object').map((m,i)=>({titulo:txt(m.titulo)||('Mensagem '+(i+1)),texto:txt(m.texto)}));
-  g.clientes=g.clientes.filter(c=>c&&typeof c==='object').map(c=>({nome:txt(c.nome)||'Sem nome',telefone:txt(c.telefone).replace(/\D/g,''),handle:txt(c.handle).replace(/^@/,'').trim(),link:txt(c.link),obs:txt(c.obs),enviadas:Array.isArray(c.enviadas)?[...new Set(c.enviadas.map(x=>num(x)).filter(x=>x<g.mensagens.length))]:[],sel:Math.min(num(c.sel),Math.max(0,g.mensagens.length-1)),origem:txt(c.origem),origemId:txt(c.origemId),statusPlano:txt(c.statusPlano),plano:txt(c.plano),pagoAte:txt(c.pagoAte)}));
+  g.clientes=g.clientes.filter(c=>c&&typeof c==='object').map(c=>({nome:txt(c.nome)||'Sem nome',telefone:txt(c.telefone).replace(/\D/g,''),handle:txt(c.handle).replace(/^@/,'').trim(),link:txt(c.link),obs:txt(c.obs),enviadas:Array.isArray(c.enviadas)?[...new Set(c.enviadas.map(x=>num(x)).filter(x=>x<g.mensagens.length))]:[],sel:(Number(c.sel)<0?-1:Math.min(num(c.sel),Math.max(0,g.mensagens.length-1))),origem:txt(c.origem),origemId:txt(c.origemId),statusPlano:txt(c.statusPlano),plano:txt(c.plano),pagoAte:txt(c.pagoAte)}));
  }
  if(!Array.isArray(raiz.syncNeolproExcluidos)){raiz.syncNeolproExcluidos=[];mudou=true}
  if(raiz.versaoClientes!==1){raiz.versaoClientes=1;mudou=true}
