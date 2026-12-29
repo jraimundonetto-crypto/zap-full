@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Zap Full</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070907"><link rel="icon" href="icon.svg"><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Zap Full</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#070907"><meta name="color-scheme" content="dark"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon.svg"><style>
 *{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f0c;color:#f2f5f2}
 header{padding:18px 16px 8px;display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;flex:none}.logo svg{width:100%;height:100%;display:block;border-radius:22%}
 h1{font-size:22px;letter-spacing:2px;margin:0}.sub{color:#9fb3a4;font-size:13px;margin:2px 16px 10px}
@@ -358,6 +358,16 @@ nav{backdrop-filter:none;background:rgba(13,18,15,.97)}
 #app>header,#instagram>header,#objecoes>header,#clientes>header{backdrop-filter:none;background:rgba(7,9,7,.97)}
 main{padding-bottom:118px}
 @media (max-height:720px){#inicio .area{height:100px;min-height:100px}}
+
+/* v33: risca/faixa embaixo. Causa real medida no print: a pagina termina
+   antes da barra de navegacao do sistema; essa area quem pinta e o Android
+   com o theme_color do manifest (#08080a), diferente do fundo da pagina
+   (#070907) = faixa + risca clara na emenda. Correcao: UMA cor so em tudo
+   (manifest, meta theme-color, html, body) e color-scheme dark, para a
+   area do sistema ficar identica ao rodape da pagina, sem emenda. */
+:root{color-scheme:dark}
+html,body{background-color:#070907}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#070907;pointer-events:none;z-index:39}
 </style></head><body>
 <section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP <span>FULL</span></h1><span class="central">Central de funis</span>
