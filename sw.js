@@ -1,4 +1,4 @@
-const CACHE='zapfull-v44';
+const CACHE='zapfull-v45';
 const ARQUIVOS=['.','index.html','config.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting())
@@ -8,7 +8,7 @@ self.addEventListener('activate',e=>e.waitUntil(
     .then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
     .then(()=>self.clients.claim())
 ));
-// v44: semente Instagram embutida (so se vazio). Logica de velocidade da v42 mantida:
+// v45: semente Instagram embutida (conta vazia, com ou sem data). Logica de velocidade da v42 mantida:
 // v42 velocidade: pagina/manifest tentam a rede, mas se a rede demorar mais
 // de 700ms e ja houver copia guardada, abre a copia na hora e atualiza o
 // cache em segundo plano (a versao nova entra na abertura seguinte).
