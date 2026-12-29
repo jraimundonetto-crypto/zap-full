@@ -174,7 +174,7 @@ nav{background:rgba(13,18,15,.82);backdrop-filter:blur(16px);border-top:1px soli
 .tipoCliente.parcerias{background:linear-gradient(135deg,#2f7bff,#1d4ed8 58%,#172554)}
 .tipoCliente.palestras{background:linear-gradient(135deg,#14b8a6,#0f766e 58%,#042f2e)}
 .tipoCliente.outro{background:linear-gradient(135deg,#f6c453,#b8860b 58%,#4a3200)}
-.cliAcoes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+.barraMsg{width:100%;display:flex;justify-content:space-between;align-items:center;background:#1a1408;border:1px solid #8a6d1f;color:#fff;font-family:inherit;font-size:16px;font-weight:800;border-radius:14px;padding:14px 16px;margin:10px 0 8px;cursor:pointer;text-align:left}.listaNomes{display:none;margin:0 0 8px}.listaNomes.aberta{display:block}.listaNomes button{width:100%;background:#141a15;border:1px solid #223028;color:#fff;font-family:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:12px 14px;margin:0 0 6px;cursor:pointer;text-align:left}.cliAcoes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
 .cliAcoes button,.cliAcoes a{height:40px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap;cursor:pointer;padding:0 8px}
 .btnCliWhats{background:linear-gradient(135deg,#25d366,#128c4b);color:#fff}
 .btnCliDirect{background:linear-gradient(45deg,#fa7e1e,#d62976 55%,#962fbf);color:#fff}
@@ -1026,10 +1026,13 @@ function renderClientes(){
  listaClientes.innerHTML=filtrados.map(([c,i])=>{
   const sel=g.mensagens.length?Math.min(c.sel||0,g.mensagens.length-1):-1;
   const bol=g.mensagens.map((m,j)=>'<button type="button" class="bol cli'+(c.enviadas.includes(j)?' enviada':'')+(j===sel?' selecionada':'')+'" onclick="selecionarBolinha('+i+','+j+')" aria-label="Mensagem '+(j+1)+'">'+(j+1)+'</button>').join('');
-  return '<div class="card"><div class="nome">'+esc(c.nome)+(c.origem==='neolpro'?(c.statusPlano==='vencido'?' <span class="selo vencido">Plano vencido</span>':' <span class="selo pago">Neol Pro pago</span>'):'')+'</div>'+
+  const nomes=g.mensagens.map((m,j)=>'<button type="button" onclick="selecionarBolinha('+i+','+j+')">'+esc(m.titulo)+'</button>').join('');
+  return '<div class="card">'+
+  (g.mensagens.length?'<button type="button" class="barraMsg" onclick="document.getElementById(\'nomesCli'+i+'\').classList.toggle(\'aberta\')"><span>'+esc(g.mensagens[sel].titulo)+'</span><span>▾</span></button><div class="listaNomes" id="nomesCli'+i+'">'+nomes+'</div><div class="trilha">'+bol+'</div>':'')+
+  '<div class="nome">'+esc(c.nome)+(c.origem==='neolpro'?(c.statusPlano==='vencido'?' <span class="selo vencido">Plano vencido</span>':' <span class="selo pago">Neol Pro pago</span>'):'')+'</div>'+
   (c.handle?'<a class="handle" href="https://www.instagram.com/'+esc(c.handle)+'/" target="_blank" rel="noopener">@'+esc(c.handle)+'</a>':'')+
   (c.obs?'<div class="infoIg">'+esc(c.obs)+'</div>':'')+
-  (g.mensagens.length?'<div class="trilha">'+bol+'<span class="estado">'+esc(g.mensagens[sel].titulo)+'</span></div>'+
+  (g.mensagens.length?''+
   '<div class="cliAcoes"><button class="btnCliWhats" onclick="enviarClienteWhats('+i+')">Enviar '+(sel+1)+' no WhatsApp</button>'+
   '<button class="btnCliDirect" onclick="enviarClienteDirect('+i+')">Direct '+(sel+1)+'</button></div>'+
   '<div class="cliSec"><button onclick="copiarCliente('+i+')">Copiar '+(sel+1)+'</button><button onclick="editarCliente('+i+')">Editar</button><button class="excluirCli" onclick="excluirCliente('+i+')">Excluir</button></div>'
