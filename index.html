@@ -1024,26 +1024,26 @@ function renderClientes(){
  const q=buscaCliente.value.toLowerCase().trim();
  const filtrados=g.clientes.map((c,i)=>[c,i]).filter(([c])=>!q||c.nome.toLowerCase().includes(q)||c.handle.toLowerCase().includes(q));
  listaClientes.innerHTML=filtrados.map(([c,i])=>{
-  const sel=g.mensagens.length?Math.min(c.sel||0,g.mensagens.length-1):-1;
+  const sel=g.mensagens.length&&c.sel>=0?Math.min(c.sel,g.mensagens.length-1):-1;
   const bol=g.mensagens.map((m,j)=>'<button type="button" class="bol cli'+(c.enviadas.includes(j)?' enviada':'')+(j===sel?' selecionada':'')+'" onclick="selecionarBolinha('+i+','+j+')" aria-label="Mensagem '+(j+1)+'">'+(j+1)+'</button>').join('');
-  const nomes=g.mensagens.map((m,j)=>'<button type="button" onclick="selecionarBolinha('+i+','+j+')">'+esc(m.titulo)+'</button>').join('');
+  const nomes='<button type="button" onclick="selecionarBolinha('+i+',-1)">Nenhuma mensagem selecionada</button>'+g.mensagens.map((m,j)=>'<button type="button" onclick="selecionarBolinha('+i+','+j+')">'+esc(m.titulo)+'</button>').join('');
   return '<div class="card">'+
   (g.mensagens.length?'<button type="button" class="barraMsg" onclick="document.getElementById(\'nomesCli'+i+'\').classList.toggle(\'aberta\')"><span>'+esc(g.mensagens[sel].titulo)+'</span><span>▾</span></button><div class="listaNomes" id="nomesCli'+i+'">'+nomes+'</div><div class="trilha">'+bol+'</div>':'')+
   '<div class="nome">'+esc(c.nome)+(c.origem==='neolpro'?(c.statusPlano==='vencido'?' <span class="selo vencido">Plano vencido</span>':' <span class="selo pago">Neol Pro pago</span>'):'')+'</div>'+
   (c.handle?'<a class="handle" href="https://www.instagram.com/'+esc(c.handle)+'/" target="_blank" rel="noopener">@'+esc(c.handle)+'</a>':'')+
   (c.obs?'<div class="infoIg">'+esc(c.obs)+'</div>':'')+
   (g.mensagens.length?''+
-  '<div class="cliAcoes"><button class="btnCliWhats" onclick="enviarClienteWhats('+i+')">Enviar '+(sel+1)+' no WhatsApp</button>'+
-  '<button class="btnCliDirect" onclick="enviarClienteDirect('+i+')">Direct '+(sel+1)+'</button></div>'+
-  '<div class="cliSec"><button onclick="copiarCliente('+i+')">Copiar '+(sel+1)+'</button><button onclick="editarCliente('+i+')">Editar</button><button class="excluirCli" onclick="excluirCliente('+i+')">Excluir</button></div>'
+  '<div class="cliAcoes"><button class="btnCliWhats" onclick="enviarClienteWhats('+i+')">'+(sel>=0?'Enviar '+(sel+1)+' no WhatsApp':'Selecione uma mensagem')+'</button>'+
+  '<button class="btnCliDirect" onclick="enviarClienteDirect('+i+')">'+(sel>=0?'Direct '+(sel+1):'Direct')+'</button></div>'+
+  '<div class="cliSec"><button onclick="copiarCliente('+i+')">'+(sel>=0?'Copiar '+(sel+1):'Copiar')+'</button><button onclick="editarCliente('+i+')">Editar</button><button class="excluirCli" onclick="excluirCliente('+i+')">Excluir</button></div>'
   :'<p class="mini" style="margin-top:10px">Escreva as mensagens na aba Mensagens para virar bolinha aqui.</p><div class="cliSec"><button onclick="editarCliente('+i+')">Editar</button><button class="excluirCli" onclick="excluirCliente('+i+')">Excluir</button></div>')+
   '</div>'}).join('')||'<p class="vazio">Nenhum cliente aqui ainda.<br>Toque em Adicionar cliente.</p>';
 }
-window.selecionarBolinha=(i,j)=>{const g=grupoCliente();if(!g||!g.clientes[i]||!g.mensagens[j])return;g.clientes[i].sel=j;salvar();renderClientes()};
-function marcarEnviadaCliente(c,j){if(!c.enviadas.includes(j))c.enviadas.push(j);c.sel=j}
-window.enviarClienteWhats=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=Math.min(c.sel||0,g.mensagens.length-1);const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este cliente está sem número de WhatsApp. Edite e cadastre o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(textoCliente(c,g.mensagens[j])),'_blank');marcarEnviadaCliente(c,j);salvar();renderClientes()};
-window.enviarClienteDirect=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;if(!c.handle)return alert('Este cliente está sem @ do Instagram. Edite e cadastre o @.');const j=Math.min(c.sel||0,g.mensagens.length-1);const texto=textoCliente(c,g.mensagens[j]);const feito=()=>{marcarEnviadaCliente(c,j);salvar();renderClientes();window.open('https://ig.me/m/'+c.handle,'_blank')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});else{copiaReserva(texto);feito()}};
-window.copiarCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=Math.min(c.sel||0,g.mensagens.length-1);const texto=textoCliente(c,g.mensagens[j]);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).catch(()=>copiaReserva(texto));else copiaReserva(texto);alert('Mensagem '+(j+1)+' copiada.')};
+window.selecionarBolinha=(i,j)=>{const g=grupoCliente();if(!g||!g.clientes[i]||(j>=0&&!g.mensagens[j]))return;g.clientes[i].sel=j;salvar();renderClientes()};
+function marcarEnviadaCliente(c,j){if(!c.enviadas.includes(j))c.enviadas.push(j);c.sel=-1}
+window.enviarClienteWhats=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este cliente está sem número de WhatsApp. Edite e cadastre o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(textoCliente(c,g.mensagens[j])),'_blank');marcarEnviadaCliente(c,j);salvar();renderClientes()};
+window.enviarClienteDirect=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;if(!c.handle)return alert('Este cliente está sem @ do Instagram. Edite e cadastre o @.');const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const texto=textoCliente(c,g.mensagens[j]);const feito=()=>{marcarEnviadaCliente(c,j);salvar();renderClientes();window.open('https://ig.me/m/'+c.handle,'_blank')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});else{copiaReserva(texto);feito()}};
+window.copiarCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const texto=textoCliente(c,g.mensagens[j]);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).catch(()=>copiaReserva(texto));else copiaReserva(texto);alert('Mensagem '+(j+1)+' copiada.')};
 abrirNovoCliente.onclick=()=>{editandoCliente=-1;cliNome.value=cliTel.value=cliHandle.value=cliLink.value=cliObs.value='';formCliente.classList.remove('oculto');cliNome.focus()};
 cancelarCliente.onclick=()=>{editandoCliente=-1;formCliente.classList.add('oculto')};
 window.editarCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c)return;editandoCliente=i;cliNome.value=c.nome;cliTel.value=c.telefone;cliHandle.value=c.handle;cliLink.value=c.link;cliObs.value=c.obs;formCliente.classList.remove('oculto');formCliente.scrollIntoView({behavior:'smooth',block:'start'});cliNome.focus()};
