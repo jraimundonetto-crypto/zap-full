@@ -631,7 +631,7 @@ function limparSessao(){navPendente=null;try{localStorage.removeItem('zapfull-se
 function sessaoDentroDaGraca(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');return !!(token&&s&&s.token===token&&Date.now()-s.em<GRACA_MS)}catch(e){return false}}
 function travarPorGraca(){token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Digite sua senha de 6 números para entrar de novo.')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ocultoEm=Date.now();guardarSessao()}else if(token&&ocultoEm&&Date.now()-ocultoEm>=GRACA_MS){travarPorGraca()}else if(token){guardarSessao()}});
-window.addEventListener('pagehide',guardarSessao);
+window.addEventListener('pagehide',()=>{guardarSessao();if(token&&puxado){clearTimeout(salvarTimer);sincronizar()}});
 setInterval(()=>{if(token&&!document.hidden)guardarSessao()},60000);
 let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
 function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes()}catch(e){console.warn('tela',e)}}
@@ -728,7 +728,7 @@ function render(){
 }
 window.opcoes=i=>{document.getElementById('op'+i).innerHTML='<div class="acoes"><button onclick="situacao('+i+',\'respondeu\')">Respondeu</button><button onclick="situacao('+i+',\'fechou\')">Fechou</button><button onclick="situacao('+i+',\'não quis\')">Não quis</button><button onclick="situacao('+i+',\'\')">Voltar ao funil</button></div>'};
 window.situacao=(i,s)=>{estado.contatos[i].situacao=s;salvar();render()};
-window.enviar=i=>{if(!podeEnviarWhats())return;const c=estado.contatos[i],p=proxima(c);if(p<0)return;const texto=String(estado.mensagens[p].texto||'').split('{nome}').join(String(c.nome||'').split(' ')[0]);const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este contato está sem número de WhatsApp. Exclua ou cadastre de novo com o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(texto),'_blank');contarEnvioWhats();c.etapa=p+1;moverParaFimDaFila(estado.contatos,i);salvar();render()};
+window.enviar=i=>{if(!podeEnviarWhats())return;const c=estado.contatos[i],p=proxima(c);if(p<0)return;const texto=String(estado.mensagens[p].texto||'').split('{nome}').join(String(c.nome||'').split(' ')[0]);const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este contato está sem número de WhatsApp. Exclua ou cadastre de novo com o número.');contarEnvioWhats();c.etapa=p+1;moverParaFimDaFila(estado.contatos,i);salvar();render();guardarSessao();window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(texto),'_blank')};
 window.salvarMsg=i=>{if(!estado.mensagens[i])return;estado.mensagens[i].titulo=document.getElementById('tit'+i).value;estado.mensagens[i].texto=document.getElementById('txt'+i).value;salvar();render()};
 window.excluirMsg=i=>{if(confirm('Excluir esta mensagem?')){estado.mensagens.splice(i,1);salvar();render()}};
 novaMsg.onclick=()=>{estado.mensagens.push({titulo:'Mensagem '+(estado.mensagens.length+1),texto:'Oi, {nome}!\n\n'});salvar();render()};
@@ -984,9 +984,8 @@ window.copiarDirectIg=i=>{
  const p=estado.instagram[i],prox=p.etapaIg;
  if(prox>=estado.mensagensIg.length)return;
  const texto=String(estado.mensagensIg[prox].texto||'').split('{nome}').join(String(p.nome||'').split(' ')[0]);
- const feito=()=>{p.etapaIg=prox+1;moverParaFimDaFila(estado.instagram,i);salvar();renderIg()};
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});
- else{copiaReserva(texto);feito()}
+ // Marca e move ANTES de sair para o Instagram: copiar assincrono perdia a marcacao na volta.
+ copiaReserva(texto);p.etapaIg=prox+1;moverParaFimDaFila(estado.instagram,i);salvar();renderIg();guardarSessao();
 };
 function copiaReserva(texto){const t=document.createElement('textarea');t.value=texto;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
 window.salvarMsgIg=i=>{if(!estado.mensagensIg[i])return;estado.mensagensIg[i].titulo=document.getElementById('titIg'+i).value;estado.mensagensIg[i].texto=document.getElementById('txtIg'+i).value;salvar();renderIg()};
@@ -1069,8 +1068,8 @@ function renderClientes(){
 }
 window.selecionarBolinha=(i,j)=>{const g=grupoCliente();if(!g||!g.clientes[i]||(j>=0&&!g.mensagens[j]))return;g.clientes[i].sel=j;salvar();renderClientes()};
 function marcarEnviadaCliente(c,j){if(!c.enviadas.includes(j))c.enviadas.push(j);c.sel=-1}
-window.enviarClienteWhats=i=>{if(!podeEnviarWhats())return;const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este cliente está sem número de WhatsApp. Edite e cadastre o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(textoCliente(c,g.mensagens[j])),'_blank');contarEnvioWhats();marcarEnviadaCliente(c,j);salvar();renderClientes()};
-window.enviarClienteDirect=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;if(!c.handle)return alert('Este cliente está sem @ do Instagram. Edite e cadastre o @.');const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const texto=textoCliente(c,g.mensagens[j]);const feito=()=>{marcarEnviadaCliente(c,j);salvar();renderClientes();window.open('https://ig.me/m/'+c.handle,'_blank')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});else{copiaReserva(texto);feito()}};
+window.enviarClienteWhats=i=>{if(!podeEnviarWhats())return;const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este cliente está sem número de WhatsApp. Edite e cadastre o número.');contarEnvioWhats();marcarEnviadaCliente(c,j);salvar();renderClientes();guardarSessao();window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(textoCliente(c,g.mensagens[j])),'_blank')};
+window.enviarClienteDirect=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;if(!c.handle)return alert('Este cliente está sem @ do Instagram. Edite e cadastre o @.');const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const texto=textoCliente(c,g.mensagens[j]);copiaReserva(texto);marcarEnviadaCliente(c,j);salvar();renderClientes();guardarSessao();window.open('https://ig.me/m/'+c.handle,'_blank')};
 window.copiarCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const texto=textoCliente(c,g.mensagens[j]);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).catch(()=>copiaReserva(texto));else copiaReserva(texto);alert('Mensagem '+(j+1)+' copiada.')};
 abrirNovoCliente.onclick=()=>{editandoCliente=-1;cliNome.value=cliTel.value=cliHandle.value=cliLink.value=cliObs.value='';formCliente.classList.remove('oculto');cliNome.focus()};
 cancelarCliente.onclick=()=>{editandoCliente=-1;formCliente.classList.add('oculto')};
@@ -1125,7 +1124,7 @@ function aplicarNavegacao(nav){
  restaurarRolagem();
 }
 navPronta=true;
-if(token&&navPendente){aplicarNavegacao(navPendente)}
+if(token&&navPendente){aplicarNavegacao(navPendente);document.documentElement.classList.remove('restaurando')}
 window.addEventListener('pageshow',e=>{
  if(!e.persisted)return;
  // Voltou do Instagram/WhatsApp com a pagina guardada na memoria:
