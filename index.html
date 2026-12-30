@@ -513,9 +513,9 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-ar
 <script>
 const LOGO='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="38%" r="85%"><stop offset="0%" stop-color="#191a20"/><stop offset="58%" stop-color="#0c0d10"/><stop offset="100%" stop-color="#060607"/></radialGradient><linearGradient id="raio" gradientUnits="userSpaceOnUse" x1="300" y1="72" x2="215" y2="440"><stop offset="0%" stop-color="#ffffff"/><stop offset="34%" stop-color="#ffffff"/><stop offset="55%" stop-color="#25d366"/><stop offset="80%" stop-color="#e1306c"/><stop offset="100%" stop-color="#f77737"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><polygon points="315,72 165,300 245,300 205,440 365,205 278,205" fill="url(#raio)"/></svg>';
 logoLogin.innerHTML=LOGO;logoTopo.innerHTML=LOGO;logoInicio.innerHTML=LOGO;logoProjeto.innerHTML=LOGO;
-const GRUPO='https://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2';
+const CANAL='https://whatsapp.com/channel/0029Vb9InAFDuMRYRk3A560X';
 const PADRAO={mensagens:[
-{titulo:"Mensagem 1 — Convite grupo Mentoria",texto:"Oi, {nome}! Tudo bem? 👋\n\nAqui é *José Raimundo Netto*, criador do *Neol Pro*.\n\nCriei um grupo fechado para profissionais da beleza, o *Neol Pro Mentoria* 💅\n\nLá eu compartilho conteúdo para você ter *controle de verdade* da sua agenda e do seu negócio, sem perder cliente enquanto atende.\n\nÉ só clicar no link abaixo e entrar no grupo:\nhttps://chat.whatsapp.com/GY0QMvE02hi8gKNBJ0Fhh8?s=cl&p=a&iam=2"},
+{titulo:"Mensagem 1 — Convite canal Neol Pro",texto:"Oi, {nome}! Tudo bem? 👋\n\nAqui é *José Raimundo Netto*, criador do *Neol Pro*.\n\nCriei um canal no WhatsApp para profissionais da beleza 💅\n\nLá eu compartilho conteúdo para você sair do improviso e ter *controle de verdade* da sua agenda, das suas clientes e do seu faturamento.\n\nÉ só clicar no link abaixo e seguir o canal:\nhttps://whatsapp.com/channel/0029Vb9InAFDuMRYRk3A560X"},
 {titulo:"Mensagem 2 — Conhecer Neol Pro e o criador",texto:"{nome}, quer conhecer mais o *Neol Pro*? 📲\n\nSegue a gente no Instagram, lá tem conteúdo feito para o seu dia a dia:\nhttps://www.instagram.com/neolproapp/\n\nE se quiser conhecer quem criou, eu sou *José Raimundo Netto*:\nhttps://www.instagram.com/joseraimundonetto/"},
 {titulo:"Mensagem 3 — Conteúdo: cliente chamando enquanto atende",texto:"{nome}, olha esse conteúdo que eu preparei para você 💅\n\n*Cliente chamando enquanto você atende outra?*\n\nQuem demora para responder, perde a cliente. Dá uma olhada:\nhttps://www.instagram.com/p/DheCPWNlKPn/"},
 {titulo:"Mensagem 4 — Conteúdo: seu Instagram é seu cartão digital",texto:"{nome}, esse aqui é para você pensar na sua imagem 📸\n\n*Seu Instagram é seu cartão digital.*\n\nQuem entra no seu perfil decide em segundos se confia em você:\nhttps://www.instagram.com/reel/DhcvjfguHsh/"},
@@ -802,11 +802,14 @@ function garantirWhatsApp(){
  if(projetoAtual!=='neolpro'){normalizarEstado();return false}
  normalizarEstado();
  if(!Array.isArray(estado.contatos))estado.contatos=[];estado.contatos=estado.contatos.filter(c=>c&&typeof c==='object');
- if(estado.versaoWhats===2&&estado.mensagens.length)return false;
- // Sequência aprovada de 14 mensagens: troca os textos sem apagar contatos nem bolinhas já marcadas.
+ if(estado.versaoWhats===3&&estado.mensagens.length)return false;
+ if(estado.versaoWhats===2&&estado.mensagens.length){
+  // Mensagem 1 vira convite para o canal; quem já enviou continua marcado, sem reenviar.
+  estado.mensagens[0]=clonar(PADRAO.mensagens[0]);estado.versaoWhats=3;return true;
+ }
  estado.mensagens=clonar(PADRAO.mensagens);
  for(const c of estado.contatos){if(typeof c.etapa!=='number'||c.etapa<0)c.etapa=0;if(c.etapa>estado.mensagens.length)c.etapa=estado.mensagens.length}
- estado.versaoWhats=2;
+ estado.versaoWhats=3;
  return true;
 }
 function garantirObjecoes(){
