@@ -1,4 +1,4 @@
-const CACHE='zapfull-v43-canal';
+const CACHE='zapfull-v44-trava';
 const ARQUIVOS=['.','index.html','config.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting())

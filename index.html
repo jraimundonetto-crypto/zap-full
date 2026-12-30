@@ -372,7 +372,7 @@ main{padding-bottom:118px}
 html,body{background-color:#070907}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#070907;pointer-events:none;z-index:39}
 </style></head><body>
-<section id="login">
+<script>try{var _s=JSON.parse(localStorage.getItem("zapfull-sessao")||"null");if(_s&&_s.token&&Date.now()-_s.em<240000)document.documentElement.classList.add("restaurando")}catch(e){}</script><style>.restaurando #login{display:none!important}</style><section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP <span>FULL</span></h1><span class="central">Central de funis</span>
  <div id="escolha">
   <p class="sub">Seus projetos e funis, num lugar só.</p>
@@ -610,6 +610,11 @@ let salvarTimer;function salvar(){clearTimeout(salvarTimer);salvarTimer=setTimeo
 async function rpc(fn,args){if(!cfg.supabaseUrl||!cfg.supabaseKey)return null;const r=await fetch(cfg.supabaseUrl+'/rest/v1/rpc/'+fn,{method:'POST',priority:'high',headers:{apikey:cfg.supabaseKey,Authorization:'Bearer '+cfg.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify(args)});if(!r.ok)throw new Error(await r.text());return r.json()}
 let token='';
 const GRACA_MS=4*60*1000;
+const LIMITE_WHATS_DIA=10;
+function hojeLocal(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function enviosWhatsHoje(){if(!raiz.enviosWhats||raiz.enviosWhats.data!==hojeLocal())raiz.enviosWhats={data:hojeLocal(),total:0};return raiz.enviosWhats}
+function podeEnviarWhats(){const e=enviosWhatsHoje();if(e.total>=LIMITE_WHATS_DIA){alert('Trava do dia: você já mandou '+LIMITE_WHATS_DIA+' mensagens no WhatsApp hoje. Amanhã libera de novo, para não tomar restrição.');return false}return true}
+function contarEnvioWhats(){enviosWhatsHoje().total++}
 let navPendente=null,navPronta=false,rolagemRestaurar=0,ocultoEm=0;
 function telaAtualNome(){if(!inicio.classList.contains('oculto'))return 'inicio';if(!projeto.classList.contains('oculto'))return 'projeto';if(!app.classList.contains('oculto'))return 'whats';if(!instagram.classList.contains('oculto'))return 'instagram';if(!objecoes.classList.contains('oculto'))return 'objecoes';if(!clientes.classList.contains('oculto'))return 'clientes';return 'inicio'}
 function capturarNavegacao(){
@@ -688,7 +693,7 @@ async function confirmarPinInterno(){
  }
 }
 async function entrar(){let mudou=false;if(!migracoesFeitas){for(const fn of [garantirWhatsApp,garantirInstagram,garantirObjecoes,garantirClientes]){try{mudou=fn()||mudou}catch(e){console.warn('migracao',e)}}migracoesFeitas=true}if(mudou&&!token)salvar();try{mostrarInicio()}catch(e){console.warn('inicio',e);login.classList.add('oculto');inicio.classList.remove('oculto')}}
-(function restaurarSessao(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');if(s&&s.token&&Date.now()-s.em<GRACA_MS){token=s.token;navPendente=(s.nav&&typeof s.nav==='object')?s.nav:null;if(navPendente&&PROJETOS.some(pr=>pr.id===navPendente.projeto))projetoAtual=navPendente.projeto;entrar();puxar().then(()=>{concluirPendenteSeguir();atualizarTelaAtual();restaurarRolagem();guardarSessao();setTimeout(()=>{rolagemRestaurar=0},1000)});return}limparSessao()}catch(e){limparSessao()}mostrarEscolha()})();
+(function restaurarSessao(){try{const s=JSON.parse(localStorage.getItem('zapfull-sessao')||'null');if(s&&s.token&&Date.now()-s.em<GRACA_MS){token=s.token;navPendente=(s.nav&&typeof s.nav==='object')?s.nav:null;if(navPendente&&PROJETOS.some(pr=>pr.id===navPendente.projeto))projetoAtual=navPendente.projeto;entrar();puxar().then(()=>{concluirPendenteSeguir();atualizarTelaAtual();restaurarRolagem();guardarSessao();setTimeout(()=>{rolagemRestaurar=0},1000)});return}limparSessao()}catch(e){limparSessao()}document.documentElement.classList.remove('restaurando');mostrarEscolha()})();
 function sairApp(){if(!confirm('Sair do Zap Full?'))return;token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();try{localStorage.removeItem('zapfull-hash');localStorage.removeItem('zapfull-estado')}catch(e){}app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');mostrarEscolha()}
 document.querySelectorAll('#app nav button').forEach(b=>b.onclick=()=>{if(b.dataset.aba==='sair')return sairApp();abaAtual=b.dataset.aba;document.querySelectorAll('#app nav button').forEach(x=>x.classList.toggle('ativo',x===b));['contatos','mensagens','gerenciar'].forEach(a=>document.getElementById('aba-'+a).classList.toggle('oculto',a!==abaAtual));render()});
 function moverParaFimDaFila(lista,i){const item=lista.splice(i,1)[0];if(item)lista.push(item);return item}
@@ -718,7 +723,7 @@ function render(){
 }
 window.opcoes=i=>{document.getElementById('op'+i).innerHTML='<div class="acoes"><button onclick="situacao('+i+',\'respondeu\')">Respondeu</button><button onclick="situacao('+i+',\'fechou\')">Fechou</button><button onclick="situacao('+i+',\'não quis\')">Não quis</button><button onclick="situacao('+i+',\'\')">Voltar ao funil</button></div>'};
 window.situacao=(i,s)=>{estado.contatos[i].situacao=s;salvar();render()};
-window.enviar=i=>{const c=estado.contatos[i],p=proxima(c);if(p<0)return;const texto=String(estado.mensagens[p].texto||'').split('{nome}').join(String(c.nome||'').split(' ')[0]);const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este contato está sem número de WhatsApp. Exclua ou cadastre de novo com o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(texto),'_blank');c.etapa=p+1;moverParaFimDaFila(estado.contatos,i);salvar();render()};
+window.enviar=i=>{if(!podeEnviarWhats())return;const c=estado.contatos[i],p=proxima(c);if(p<0)return;const texto=String(estado.mensagens[p].texto||'').split('{nome}').join(String(c.nome||'').split(' ')[0]);const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este contato está sem número de WhatsApp. Exclua ou cadastre de novo com o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(texto),'_blank');contarEnvioWhats();c.etapa=p+1;moverParaFimDaFila(estado.contatos,i);salvar();render()};
 window.salvarMsg=i=>{if(!estado.mensagens[i])return;estado.mensagens[i].titulo=document.getElementById('tit'+i).value;estado.mensagens[i].texto=document.getElementById('txt'+i).value;salvar();render()};
 window.excluirMsg=i=>{if(confirm('Excluir esta mensagem?')){estado.mensagens.splice(i,1);salvar();render()}};
 novaMsg.onclick=()=>{estado.mensagens.push({titulo:'Mensagem '+(estado.mensagens.length+1),texto:'Oi, {nome}!\n\n'});salvar();render()};
@@ -1059,7 +1064,7 @@ function renderClientes(){
 }
 window.selecionarBolinha=(i,j)=>{const g=grupoCliente();if(!g||!g.clientes[i]||(j>=0&&!g.mensagens[j]))return;g.clientes[i].sel=j;salvar();renderClientes()};
 function marcarEnviadaCliente(c,j){if(!c.enviadas.includes(j))c.enviadas.push(j);c.sel=-1}
-window.enviarClienteWhats=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este cliente está sem número de WhatsApp. Edite e cadastre o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(textoCliente(c,g.mensagens[j])),'_blank');marcarEnviadaCliente(c,j);salvar();renderClientes()};
+window.enviarClienteWhats=i=>{if(!podeEnviarWhats())return;const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const tel=String(c.telefone||'').replace(/\D/g,'');if(!tel)return alert('Este cliente está sem número de WhatsApp. Edite e cadastre o número.');window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(textoCliente(c,g.mensagens[j])),'_blank');contarEnvioWhats();marcarEnviadaCliente(c,j);salvar();renderClientes()};
 window.enviarClienteDirect=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;if(!c.handle)return alert('Este cliente está sem @ do Instagram. Edite e cadastre o @.');const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const texto=textoCliente(c,g.mensagens[j]);const feito=()=>{marcarEnviadaCliente(c,j);salvar();renderClientes();window.open('https://ig.me/m/'+c.handle,'_blank')};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).then(feito).catch(()=>{copiaReserva(texto);feito()});else{copiaReserva(texto);feito()}};
 window.copiarCliente=i=>{const g=grupoCliente(),c=g&&g.clientes[i];if(!c||!g.mensagens.length)return;const j=c.sel;if(j<0||!g.mensagens[j])return alert('Selecione uma mensagem na barra primeiro.');const texto=textoCliente(c,g.mensagens[j]);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto).catch(()=>copiaReserva(texto));else copiaReserva(texto);alert('Mensagem '+(j+1)+' copiada.')};
 abrirNovoCliente.onclick=()=>{editandoCliente=-1;cliNome.value=cliTel.value=cliHandle.value=cliLink.value=cliObs.value='';formCliente.classList.remove('oculto');cliNome.focus()};
