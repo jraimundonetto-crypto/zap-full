@@ -371,7 +371,12 @@ main{padding-bottom:118px}
 :root{color-scheme:dark}
 html,body{background-color:#070907}
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:env(safe-area-inset-bottom,0px);background:#070907;pointer-events:none;z-index:39}
-</style></head><body>
+<style>
+/* v45 velocidade: sem blur/sombra pesada, cards fora da tela nao desenham */
+*{backdrop-filter:none!important;animation:none!important;transition:none!important}
+.card,.contato,.msg{content-visibility:auto;contain-intrinsic-size:auto 120px}
+#login .logo,#inicio .logo{filter:none!important}
+</style></style></head><body>
 <script>try{var _s=JSON.parse(localStorage.getItem("zapfull-sessao")||"null");if(_s&&_s.token&&Date.now()-_s.em<240000)document.documentElement.classList.add("restaurando")}catch(e){}</script><style>.restaurando #login{display:none!important}</style><section id="login">
  <div class="logo" id="logoLogin"></div><h1>ZAP <span>FULL</span></h1><span class="central">Central de funis</span>
  <div id="escolha">
@@ -627,7 +632,7 @@ function sessaoDentroDaGraca(){try{const s=JSON.parse(localStorage.getItem('zapf
 function travarPorGraca(){token='';puxado=false;zerarEstado();migracoesFeitas=false;limparSessao();app.classList.add('oculto');instagram.classList.add('oculto');objecoes.classList.add('oculto');clientes.classList.add('oculto');inicio.classList.add('oculto');projeto.classList.add('oculto');login.classList.remove('oculto');modo='entrar';mostrarModo('Digite sua senha de 6 números para entrar de novo.')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ocultoEm=Date.now();guardarSessao()}else if(token&&ocultoEm&&Date.now()-ocultoEm>=GRACA_MS){travarPorGraca()}else if(token){guardarSessao()}});
 window.addEventListener('pagehide',guardarSessao);
-setInterval(()=>{if(token&&!document.hidden)guardarSessao()},30000);
+setInterval(()=>{if(token&&!document.hidden)guardarSessao()},60000);
 let puxado=false;async function sincronizar(){if(!token||!puxado)return;try{await rpc('zap_salvar',{p_token:token,p_dados:raiz})}catch(e){console.warn('sync',e)}}
 function atualizarTelaAtual(){try{if(!inicio.classList.contains('oculto'))mostrarInicio();else if(!projeto.classList.contains('oculto'))mostrarProjeto();else if(!app.classList.contains('oculto'))render();else if(!instagram.classList.contains('oculto'))renderIg();else if(!objecoes.classList.contains('oculto'))renderObj();else if(!clientes.classList.contains('oculto'))renderClientes()}catch(e){console.warn('tela',e)}}
 let syncNeolEm=0,syncNeolRodando=false;
