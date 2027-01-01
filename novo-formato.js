@@ -11,10 +11,10 @@ var painelProjeto=null;
 function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function digitos(s){return String(s||'').replace(/\D/g,'');}
 function norm(s){return String(s||'').trim().toLowerCase();}
-function produtoPadrao(){try{var id=projetoAtual&&projetoAtual.id;if(id==='neolpro')return'Neol Pro';if(id==='lojas'||id==='show')return'Lojas Show';if(id==='palestras')return'Palestras';}catch(e){}return'';}
+function produtoPadrao(){try{var id=(typeof projetoAtual==='string')?projetoAtual:(((typeof projetoAtual==='string')?projetoAtual:(projetoAtual&&projetoAtual.id)));if(id==='neolpro')return'Neol Pro';if(id==='lojas'||id==='show')return'Lojas Show';if(id==='palestras')return'Palestras';}catch(e){}return'';}
 function produtoDe(c){return c.produto||produtoPadrao();}
 function inicioSemana(){var d=new Date();d.setHours(0,0,0,0);var dia=(d.getDay()+6)%7;d.setDate(d.getDate()-dia);return d;}
-function telefonesSorteados(){var set={};try{Object.keys(dados.projetos||{}).forEach(function(k){var p=dados.projetos[k];(p&&p.contatos||[]).forEach(function(c){if(c&&c.sorteadoEm)set[digitos(c.telefone)]=1;});});}catch(e){}return set;}
+function telefonesSorteados(){var set={};try{Object.keys(raiz.projetos||{}).forEach(function(k){var p=raiz.projetos[k];(p&&p.contatos||[]).forEach(function(c){if(c&&c.sorteadoEm)set[digitos(c.telefone)]=1;});});}catch(e){}return set;}
 function salvarTudo(){try{salvar();}catch(e){}try{render();}catch(e){}renderPanel();}
 function valores(campo){var v={};estado.contatos.forEach(function(c){if(c[campo])v[String(c[campo]).trim()]=1;});return Object.keys(v).sort();}
 function combina(c){if(F.produto&&norm(produtoDe(c))!==norm(F.produto))return false;if(F.cidade&&norm(c.cidade)!==norm(F.cidade))return false;if(F.segmento&&norm(c.segmento)!==norm(F.segmento))return false;return true;}
@@ -26,7 +26,7 @@ function opcoes(lista,atual,todos){var h='<option value="">'+esc2(todos)+'</opti
 function selo(c){var p=[];if(produtoDe(c))p.push(produtoDe(c));if(c.cidade)p.push(c.cidade);if(c.segmento)p.push(c.segmento);return p.length?' <small style="opacity:.75">('+esc2(p.join(' · '))+')</small>':'';}
 function renderPanel(){
 var aba=document.getElementById('aba-contatos');if(!aba||typeof estado==='undefined'||!estado||!Array.isArray(estado.contatos))return;
-try{painelProjeto=projetoAtual&&projetoAtual.id;}catch(e){}
+try{painelProjeto=((typeof projetoAtual==='string')?projetoAtual:(projetoAtual&&projetoAtual.id));}catch(e){}
 var painel=document.getElementById('nf-painel');
 if(!painel){painel=document.createElement('section');painel.id='nf-painel';aba.insertBefore(painel,aba.firstChild);}
 var eleg=elegiveis(),bloco=blocoAtivo(),term=terminadosSemResponder(),semana=sorteadosNaSemana();
@@ -109,7 +109,7 @@ setInterval(function(){
 try{seloLogin();
 var app=document.getElementById('app');
 if(app&&app.style.display!=='none'&&typeof estado!=='undefined'&&estado&&Array.isArray(estado.contatos)){
-if(!document.getElementById('nf-painel')||painelProjeto!==(projetoAtual&&projetoAtual.id))renderPanel();
+if(!document.getElementById('nf-painel')||painelProjeto!==(((typeof projetoAtual==='string')?projetoAtual:(projetoAtual&&projetoAtual.id))))renderPanel();
 }
 }catch(e){}
 },700);
