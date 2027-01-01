@@ -1,5 +1,5 @@
-const CACHE='zapfull-v47-pente-fino';
-const ARQUIVOS=['.','index.html','config.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+const CACHE='zapfull-v48-novo-formato';
+const ARQUIVOS=['.','index.html','config.js','novo-formato.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting())
 ));
