@@ -796,7 +796,7 @@ function normalizarEstado(){
  if(!Array.isArray(estado.mensagens))estado.mensagens=[];
  estado.mensagens=estado.mensagens.filter(m=>m&&typeof m==='object').map((m,i)=>({titulo:txt(m.titulo)||('Mensagem '+(i+1)),texto:txt(m.texto)}));
  if(!Array.isArray(estado.contatos))estado.contatos=[];
- estado.contatos=estado.contatos.filter(c=>c&&typeof c==='object').map(c=>({nome:txt(c.nome)||'Sem nome',telefone:txt(c.telefone).replace(/\D/g,''),etapa:num(c.etapa,estado.mensagens.length||999),situacao:txt(c.situacao)}));
+ estado.contatos=estado.contatos.filter(c=>c&&typeof c==='object').map(c=>({nome:txt(c.nome)||'Sem nome',telefone:txt(c.telefone).replace(/\D/g,''),etapa:num(c.etapa,estado.mensagens.length||999),situacao:txt(c.situacao),produto:txt(c.produto),cidade:txt(c.cidade),segmento:txt(c.segmento),instagram:txt(c.instagram),sorteadoEm:txt(c.sorteadoEm),bloco:txt(c.bloco),directEm:txt(c.directEm)}));
  if(!Array.isArray(estado.mensagensIg))estado.mensagensIg=[];
  estado.mensagensIg=estado.mensagensIg.filter(m=>m&&typeof m==='object').map((m,i)=>({titulo:txt(m.titulo)||('Mensagem '+(i+1)),texto:txt(m.texto)}));
  if(!Array.isArray(estado.instagram))estado.instagram=[];
@@ -1133,4 +1133,4 @@ window.addEventListener('pageshow',e=>{
  if(token)travarPorGraca();
 });
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{});
-</script></body></html>
+</script><script src="novo-formato.js?v=1"></script></body></html>
