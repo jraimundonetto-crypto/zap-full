@@ -7,7 +7,7 @@
 if(window.__zapNovoFormato)return;window.__zapNovoFormato='v1';
 var PRODUTOS=['Neol Pro','Lojas Show','Palestras'];
 var F={produto:'',cidade:'',segmento:''};
-var painelProjeto=null;
+var painelProjeto=null;var painelEstado=null;
 function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function digitos(s){return String(s||'').replace(/\D/g,'');}
 function norm(s){return String(s||'').trim().toLowerCase();}
@@ -18,16 +18,16 @@ function telefonesSorteados(){var set={};try{Object.keys(raiz.projetos||{}).forE
 function salvarTudo(){try{salvar();}catch(e){}try{render();}catch(e){}renderPanel();}
 function valores(campo){var v={};estado.contatos.forEach(function(c){if(c[campo])v[String(c[campo]).trim()]=1;});return Object.keys(v).sort();}
 function combina(c){if(F.produto&&norm(produtoDe(c))!==norm(F.produto))return false;if(F.cidade&&norm(c.cidade)!==norm(F.cidade))return false;if(F.segmento&&norm(c.segmento)!==norm(F.segmento))return false;return true;}
-function elegiveis(){var sorteados=telefonesSorteados();var out=[];estado.contatos.forEach(function(c,i){var tel=digitos(c.telefone);if(!c.sorteadoEm&&(Number(c.etapa)||0)===0&&c.situacao==='aguardando'&&tel.length>=10&&!sorteados[tel]&&combina(c))out.push(i);});return out;}
-function blocoAtivo(){var out=[];estado.contatos.forEach(function(c,i){if(c.sorteadoEm&&(Number(c.etapa)||0)<5&&c.situacao==='aguardando')out.push(i);});return out;}
-function terminadosSemResponder(){var out=[];estado.contatos.forEach(function(c,i){if((Number(c.etapa)||0)>=5&&c.situacao==='aguardando'&&!c.directEm)out.push(i);});return out;}
+function elegiveis(){var sorteados=telefonesSorteados();var out=[];estado.contatos.forEach(function(c,i){var tel=digitos(c.telefone);if(!c.sorteadoEm&&(Number(c.etapa)||0)===0&&(!c.situacao||c.situacao==='aguardando')&&tel.length>=10&&!sorteados[tel]&&combina(c))out.push(i);});return out;}
+function blocoAtivo(){var out=[];estado.contatos.forEach(function(c,i){if(c.sorteadoEm&&(Number(c.etapa)||0)<5&&(!c.situacao||c.situacao==='aguardando'))out.push(i);});return out;}
+function terminadosSemResponder(){var out=[];estado.contatos.forEach(function(c,i){if((Number(c.etapa)||0)>=5&&(!c.situacao||c.situacao==='aguardando')&&!c.directEm)out.push(i);});return out;}
 function sorteadosNaSemana(){var ini=inicioSemana().getTime();var n=0;estado.contatos.forEach(function(c){if(c.sorteadoEm&&new Date(c.sorteadoEm).getTime()>=ini)n++;});return n;}
 function opcoes(lista,atual,todos){var h='<option value="">'+esc2(todos)+'</option>';lista.forEach(function(v){h+='<option value="'+esc2(v)+'"'+(v===atual?' selected':'')+'>'+esc2(v)+'</option>';});return h;}
 function selo(c){var p=[];if(produtoDe(c))p.push(produtoDe(c));if(c.cidade)p.push(c.cidade);if(c.segmento)p.push(c.segmento);return p.length?' <small style="opacity:.75">('+esc2(p.join(' · '))+')</small>':'';}
 function renderPanel(){
 var aba=document.getElementById('aba-contatos');if(!aba||typeof estado==='undefined'||!estado||!Array.isArray(estado.contatos))return;
 try{painelProjeto=((typeof projetoAtual==='string')?projetoAtual:(projetoAtual&&projetoAtual.id));}catch(e){}
-var painel=document.getElementById('nf-painel');
+painelEstado=estado;var painel=document.getElementById('nf-painel');
 if(!painel){painel=document.createElement('section');painel.id='nf-painel';aba.insertBefore(painel,aba.firstChild);}
 var eleg=elegiveis(),bloco=blocoAtivo(),term=terminadosSemResponder(),semana=sorteadosNaSemana();
 var vagas=Math.max(0,10-semana);
@@ -108,8 +108,8 @@ login.appendChild(d);
 setInterval(function(){
 try{seloLogin();
 var app=document.getElementById('app');
-if(app&&app.style.display!=='none'&&typeof estado!=='undefined'&&estado&&Array.isArray(estado.contatos)){
-if(!document.getElementById('nf-painel')||painelProjeto!==(((typeof projetoAtual==='string')?projetoAtual:(projetoAtual&&projetoAtual.id))))renderPanel();
+if(app&&!app.classList.contains('oculto')&&typeof estado!=='undefined'&&estado&&Array.isArray(estado.contatos)){
+if(!document.getElementById('nf-painel')||painelEstado!==estado||painelProjeto!==(((typeof projetoAtual==='string')?projetoAtual:(projetoAtual&&projetoAtual.id))))renderPanel();
 }
 }catch(e){}
 },700);
