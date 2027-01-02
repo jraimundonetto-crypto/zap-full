@@ -1,4 +1,4 @@
-const CACHE='zapfull-v48-novo-formato';
+const CACHE='zapfull-v49-tela-inicial';
 const ARQUIVOS=['.','index.html','config.js','novo-formato.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting())
@@ -16,13 +16,13 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const url=new URL(e.request.url);
   if(url.origin!==self.location.origin)return;
-  const critico=e.request.mode==='navigate'||url.pathname.endsWith('/manifest.webmanifest')||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/');
+  const critico=e.request.mode==='navigate'||url.pathname.endsWith('/manifest.webmanifest')||url.pathname.endsWith('/novo-formato.js')||url.pathname.endsWith('/index.html')||url.pathname.endsWith('/');
   e.respondWith(
     caches.open(CACHE).then(async cache=>{
       if(critico){
         const guardado=await cache.match(e.request,{ignoreSearch:true})
           ||(e.request.mode==='navigate'?await cache.match('index.html'):null);
-        const rede=fetch(e.request).then(r=>{
+        const rede=fetch(e.request,{cache:'no-store'}).then(r=>{
           if(r&&r.ok)cache.put(e.request,r.clone());
           return r;
         });
@@ -31,14 +31,14 @@ self.addEventListener('fetch',e=>{
         }
         const vencedor=await Promise.race([
           rede.catch(()=>null),
-          new Promise(res=>setTimeout(()=>res(null),700))
+          new Promise(res=>setTimeout(()=>res(null),4000))
         ]);
         if(vencedor)return vencedor;
         e.waitUntil(rede.catch(()=>null));
         return guardado;
       }
       const guardado=await cache.match(e.request,{ignoreSearch:true});
-      const rede=fetch(e.request).then(r=>{
+      const rede=fetch(e.request,{cache:'no-store'}).then(r=>{
         if(r&&r.ok)cache.put(e.request,r.clone());
         return r;
       }).catch(()=>null);
