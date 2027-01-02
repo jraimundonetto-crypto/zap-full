@@ -4,99 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Zap Full</title>
-<meta name="theme-color" content="#25D366">
-<link rel="manifest" href="manifest.webmanifest?v=4">
-<link rel="icon" href="icon.svg?v=4" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=4">
+<meta name="theme-color" content="#a3e635">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="icon" href="icon.svg?v=5" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=5">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden;max-width:100%}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f4fbf6;color:#07130c}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f2f5f0;color:#16211a}
 button{font:inherit;cursor:pointer}
 .oculto{display:none!important}
-#entrada,#pin{max-width:420px;margin:0 auto;padding:8vh 22px 40px;text-align:center}
-.logo-grande{width:132px;height:132px;border-radius:30px}
-#entrada h1{font-size:34px;letter-spacing:3px;margin:18px 0 28px}
-#entrada h1 span{color:#12b76a}
-.largo{display:block;width:100%;margin:10px 0;padding:17px;border:0;border-radius:18px;font-size:17px;font-weight:800;background:#fff;color:#07130c;box-shadow:0 2px 10px rgba(7,19,12,.06)}
-.largo.verde{background:#25D366;color:#04150a}
-.largo.branco{border:2px solid #d9f2e2}
-.largo.grande{padding:20px;font-size:18px}
-#pin h2{font-size:24px}
-#pontos{display:flex;gap:12px;justify-content:center;margin:28px 0}
-#pontos span{width:15px;height:15px;border-radius:50%;border:2px solid #9adbb4}
-#pontos span.cheio{background:#25D366;border-color:#25D366}
-#teclado{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:280px;margin:0 auto}
-#teclado button{padding:18px 0;border:0;border-radius:18px;background:#fff;font-size:24px;font-weight:800;box-shadow:0 2px 10px rgba(7,19,12,.06)}
-#pinErro{color:#d92d20;min-height:22px;font-weight:700}
-.voltar{background:none;border:0;font-weight:800;padding:14px;color:#067a37}
-#app{max-width:520px;margin:0 auto;padding:0 16px 104px}
-header{display:flex;align-items:center;gap:12px;padding:20px 2px 14px}
-header img{width:46px;height:46px;border-radius:13px}
-header h1{font-size:26px;margin:0}
-.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
-.card{border:0;border-radius:26px;padding:22px 18px;text-align:left;color:#fff;min-height:138px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 24px rgba(7,19,12,.14)}
-.card strong{font-size:24px}
-.card span{font-weight:700;opacity:.94}
-.rosa{background:linear-gradient(135deg,#ff2e88,#ff7ab6)}
-.laranja{background:linear-gradient(135deg,#ff7a00,#ffb020)}
-.azul{background:linear-gradient(135deg,#0077ff,#00c2ff)}
-.roxo{background:linear-gradient(135deg,#7c3aed,#c026d3)}
+#entrada,#pin{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px}
+.cartao{background:#fff;border-radius:28px;padding:34px 26px;width:100%;max-width:400px;text-align:center;box-shadow:0 18px 44px rgba(22,33,26,.10)}
+.logo{width:92px;height:92px}
+#entrada h1,#pin h1{font-size:34px;letter-spacing:3px;margin:16px 0 26px;color:#16211a}
+#entrada h1 span,#pin h1 span{color:#65a30d}
+.largo{display:block;width:100%;margin:10px 0;padding:16px;border:0;border-radius:18px;font-size:17px;font-weight:800;background:#fff;color:#16211a;box-shadow:0 2px 10px rgba(22,33,26,.06)}
+.largo small{display:block;font-size:13px;font-weight:600;opacity:.72;margin-top:2px}
+.largo.lima{background:linear-gradient(135deg,#bef264,#a3e635 55%,#65a30d);color:#111a06}
+.largo.verde{background:#22c55e;color:#fff}
+.largo.branco{border:2px solid #e3ead9}
+.largo.grande{padding:20px;font-size:17px}
+#pin h2{font-size:23px;margin:4px 0 0}
+#pontos{display:flex;gap:12px;justify-content:center;margin:26px 0 8px}
+#pontos span{width:15px;height:15px;border-radius:50%;border:2px solid #cbd8bd}
+#pontos span.cheio{background:#a3e635;border-color:#65a30d}
+#teclado{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:280px;margin:10px auto 0}
+#teclado button{padding:18px 0;border:0;border-radius:18px;background:#f2f5f0;font-size:24px;font-weight:800;color:#16211a}
+#pinErro{color:#d92d20;min-height:22px;font-weight:700;margin:6px 0 0}
+.voltar{background:none;border:0;font-weight:800;padding:14px;color:#65a30d}
+#app{max-width:520px;margin:0 auto;padding:0 16px 106px}
+.marca{display:flex;align-items:center;gap:8px;padding:18px 2px 4px;font-size:15px;letter-spacing:2px}
+.marca em{font-style:normal;color:#65a30d}
+.logo-mini{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#bef264,#a3e635 55%,#65a30d);display:inline-block;position:relative;flex:none}
+.logo-mini:after{content:'';position:absolute;left:13px;top:5px;border-left:7px solid #111a06;border-top:10px solid transparent;border-bottom:12px solid transparent;transform:skewY(-18deg)}
+.titulo{font-size:26px;margin:8px 0 16px}
+.passo{font-size:19px;margin:20px 0 12px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.card{position:relative;border:0;border-radius:24px;padding:20px 18px;text-align:left;color:#fff;min-height:126px;display:flex;flex-direction:column;gap:5px;box-shadow:0 12px 26px rgba(22,33,26,.16)}
+.card strong{font-size:23px}
+.card span{font-weight:700;opacity:.95}
+.card.apagado{opacity:.78}
+.card.escolhido{outline:4px solid #16211a;outline-offset:2px;box-shadow:0 0 0 7px rgba(163,230,53,.55),0 14px 30px rgba(22,33,26,.22)}
+.check{position:absolute;top:12px;right:14px;background:#fff;color:#16211a;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900}
+.rosa{background:linear-gradient(135deg,#ff2e93,#c4006b)}
+.laranja{background:linear-gradient(135deg,#ff8a00,#e65100)}
+.azul{background:linear-gradient(135deg,#00b4db,#0077b6)}
+.roxo{background:linear-gradient(135deg,#b04dff,#6d28d9)}
+.segmented{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#e7ede1;border-radius:16px;padding:4px;gap:4px;margin-bottom:14px}
+.segmented button{border:0;background:none;border-radius:12px;padding:11px 2px;font-weight:800;font-size:14px;color:#16211a;min-width:0}
+.segmented button.ativo{color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
-.chip{border:2px solid transparent;border-radius:999px;padding:12px 17px;font-weight:800;color:#fff;background:#94a39a}
-.chip.neutro{background:#fff;color:#07130c;border-color:#d9f2e2}
-.chip.ativo{outline:3px solid #07130c;outline-offset:2px}
-.chip.neutro.ativo{background:#25D366;border-color:#25D366}
-.linha{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:15px;margin:0 0 10px;box-shadow:0 2px 10px rgba(7,19,12,.05)}
-.linha>div{flex:1;min-width:0}
-.linha strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-small{display:block;color:#5b6f61;font-weight:600;margin-top:2px}
-.selo{background:#e9f9ef;color:#067a37;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800;white-space:nowrap}
-.icone{border:0;background:#e9f9ef;border-radius:50%;width:42px;height:42px;font-size:19px;flex:none}
-.bloco-card{background:#fff;border-radius:22px;padding:16px;margin:0 0 14px;box-shadow:0 2px 12px rgba(7,19,12,.06)}
+.chip{border:2px solid #e3ead9;border-radius:999px;padding:11px 16px;font-weight:800;background:#fff;color:#16211a}
+.chip.ativo-lima{background:linear-gradient(135deg,#bef264,#a3e635);border-color:#65a30d;color:#111a06}
+.busca{width:100%;border:2px solid #e3ead9;border-radius:16px;padding:15px;font:inherit;background:#fff;margin-bottom:4px}
+.contato{display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:15px;margin:0 0 12px;box-shadow:0 2px 12px rgba(22,33,26,.06)}
+.avatar{width:52px;height:52px;border-radius:50%;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.contato-info{flex:1;min-width:0}
+.contato-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+small{display:block;color:#68766a;font-weight:600;margin-top:2px}
+.selo{display:inline-block;background:#f2f5f0;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;margin-top:6px}
+.contato-acoes{display:grid;gap:6px;flex:none}
+.contato-acoes button{border:0;border-radius:12px;padding:9px 12px;font-weight:800;font-size:13px}
+.zap{background:#22c55e;color:#fff}
+.ig{background:#fff;color:#c4006b;border:2px solid #ffd3e8!important}
+.editar{background:#f2f5f0;color:#16211a}
+.hero{border-radius:26px;color:#fff;padding:22px;margin-bottom:16px;box-shadow:0 14px 30px rgba(22,33,26,.18)}
+.hero strong{display:block;font-size:26px}
+.hero span{font-weight:800;opacity:.95}
+.progresso{height:12px;background:rgba(255,255,255,.35);border-radius:999px;margin-top:16px;overflow:hidden}
+.progresso i{display:block;height:100%;background:#fff;border-radius:999px}
+.bloco-card{background:#fff;border-radius:24px;padding:16px;margin:0 0 14px;box-shadow:0 2px 12px rgba(22,33,26,.06)}
 .bloco-card p{white-space:pre-wrap}
-.sem-borda{box-shadow:none;padding:0;margin:0}
+.sem-cartao{box-shadow:none;padding:0;margin:0 0 12px}
+.bolinhas{display:flex;gap:6px;margin-top:8px}
+.bolinhas i{width:11px;height:11px;border-radius:50%;background:#dfe7d5}
+.bolinhas i.cheia{background:#a3e635}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tres button{border:2px solid #e3ead9;background:#fff;border-radius:14px;padding:13px 4px;font-weight:800}
+.data{display:flex;align-items:center;gap:12px;font-weight:800;background:#fff;border-radius:16px;padding:14px}
+.data input{flex:1;border:2px solid #e3ead9;border-radius:12px;padding:11px;font:inherit;min-width:0}
+.ate{font-weight:800;color:#65a30d}
+.direct-card{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid #ff8a00;border-radius:24px;padding:15px;margin:0 0 12px}
+.laranja-bg{background:linear-gradient(135deg,#ff8a00,#e65100)}
+.direct-btn{border:0;border-radius:16px;background:linear-gradient(135deg,#ff8a00,#e65100);color:#fff;font-weight:900;padding:14px 12px;line-height:1.25;flex:none}
+.expansivel{background:#fff;border-radius:18px;padding:6px 16px;margin:0 0 10px;box-shadow:0 2px 10px rgba(22,33,26,.05)}
+.expansivel summary{font-weight:900;padding:13px 0;cursor:pointer}
+.expansivel textarea{width:100%;border:2px solid #e3ead9;border-radius:14px;padding:13px;font:inherit;margin-bottom:14px}
 .form{display:grid;gap:10px;margin:0 0 16px}
-.form label{font-weight:800;margin-top:8px}
-.form input,.form textarea{width:100%;border:2px solid #d9f2e2;border-radius:16px;padding:15px;font:inherit;background:#fff;color:#07130c}
-.vazio{text-align:center;color:#5b6f61;font-weight:700;padding:28px 0}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d9f2e2;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
-nav button{flex:1;min-width:0;border:0;background:none;border-radius:16px;padding:9px 2px;font-size:12px;font-weight:800;color:#5b6f61}
+.form input,.form textarea{width:100%;border:2px solid #e3ead9;border-radius:16px;padding:15px;font:inherit;background:#fff;color:#16211a}
+.vazio{text-align:center;color:#68766a;font-weight:700;padding:28px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e3ead9;display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10}
+nav button{flex:1;min-width:0;border:0;background:none;border-radius:16px;padding:8px 2px;font-size:12px;font-weight:800;color:#68766a}
 nav button span{display:block;font-size:21px;margin-bottom:2px}
-nav button.ativo{background:#e9f9ef;color:#067a37}
+nav button.ativo{background:#f0f9d8;color:#3f6212}
 </style>
 </head>
 <body>
 <section id="entrada">
- <img class="logo-grande" src="icon.svg?v=4" alt="Zap Full">
- <h1>ZAP <span>FULL</span></h1>
- <button id="btnEntrar" class="largo verde grande">ENTRAR</button>
- <button id="btnCadastrar" class="largo branco">CADASTRAR CONTA</button>
+ <div class="cartao">
+  <svg class="logo" viewBox="0 0 512 512" aria-label="Zap Full"><defs><linearGradient id="lima" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset=".55" stop-color="#a3e635"/><stop offset="1" stop-color="#65a30d"/></linearGradient></defs><rect width="512" height="512" rx="118" fill="url(#lima)"/><path d="M128 96h256a64 64 0 0 1 64 64v128a64 64 0 0 1-64 64H250l-92 76v-76h-30a64 64 0 0 1-64-64V160a64 64 0 0 1 64-64z" fill="#f7fee7"/><polygon points="292,128 196,292 252,292 224,392 332,240 272,240" fill="#111a06"/></svg>
+  <h1>ZAP <span>FULL</span></h1>
+  <button id="btnEntrar" class="largo lima grande">ENTRAR<small>Já tenho senha</small></button>
+  <button id="btnCadastrar" class="largo branco">CADASTRAR CONTA<small>Criar senha 6 números</small></button>
+ </div>
 </section>
 <section id="pin" class="oculto">
- <img class="logo-grande" src="icon.svg?v=4" alt="Zap Full">
- <h2 id="pinTitulo">Sua senha</h2>
- <div id="pontos"></div>
- <p id="pinErro"></p>
- <div id="teclado">
-  <button data-tecla="1">1</button><button data-tecla="2">2</button><button data-tecla="3">3</button>
-  <button data-tecla="4">4</button><button data-tecla="5">5</button><button data-tecla="6">6</button>
-  <button data-tecla="7">7</button><button data-tecla="8">8</button><button data-tecla="9">9</button>
-  <span></span><button data-tecla="0">0</button><button data-tecla="apagar">⌫</button>
+ <div class="cartao">
+  <svg class="logo" viewBox="0 0 512 512" aria-label="Zap Full"><rect width="512" height="512" rx="118" fill="#a3e635"/><path d="M128 96h256a64 64 0 0 1 64 64v128a64 64 0 0 1-64 64H250l-92 76v-76h-30a64 64 0 0 1-64-64V160a64 64 0 0 1 64-64z" fill="#f7fee7"/><polygon points="292,128 196,292 252,292 224,392 332,240 272,240" fill="#111a06"/></svg>
+  <h2 id="pinTitulo">Sua senha</h2>
+  <div id="pontos"></div>
+  <p id="pinErro"></p>
+  <div id="teclado">
+   <button data-tecla="1">1</button><button data-tecla="2">2</button><button data-tecla="3">3</button>
+   <button data-tecla="4">4</button><button data-tecla="5">5</button><button data-tecla="6">6</button>
+   <button data-tecla="7">7</button><button data-tecla="8">8</button><button data-tecla="9">9</button>
+   <span></span><button data-tecla="0">0</button><button data-tecla="apagar">⌫</button>
+  </div>
+  <button id="pinVoltar" class="voltar">Voltar</button>
  </div>
- <button id="pinVoltar" class="voltar">Voltar</button>
 </section>
 <section id="app" class="oculto">
  <main id="tela"></main>
  <nav>
-  <button data-tela="inicio"><span>⌂</span>Início</button>
   <button data-tela="contatos"><span>👥</span>Contatos</button>
   <button data-tela="bloco"><span>🎲</span>Bloco</button>
+  <button data-tela="remarketing"><span>📩</span>Remarketing</button>
   <button data-tela="mensagens"><span>💬</span>Mensagens</button>
   <button data-tela="mais"><span>•••</span>Mais</button>
  </nav>
 </section>
 <script src="config.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
